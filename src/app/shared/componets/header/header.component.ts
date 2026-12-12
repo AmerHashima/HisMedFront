@@ -14,7 +14,7 @@ import { NavService } from 'src/app/shared/services/nav.service';
 import { Menu } from 'src/app/shared/models/menu.model';
 import { SidebarRightService } from '../../services/sidebar-right.service';
 import { SwitcherService } from '../../services/switcher.service';
-import { NgbOffcanvas, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownItem, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbOffcanvas, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { FullscreenDirective } from '../../directives/fullscreen.directive';
@@ -23,6 +23,8 @@ import { AppStateService } from '../../services/app-state.service';
 import { SwitcherComponent } from '../switcher/switcher.component';
 import { BreadcrumbService, BreadcrumbItem } from '../../services/breadcrumb.service';
 import { AuthService } from '../../services/auth.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
 interface Item {
   id: number;
   name: string;
@@ -35,7 +37,7 @@ interface Item {
   standalone: true,
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
-  imports: [RouterLink, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, FormsModule, NgbDropdownItem, FullscreenDirective, NgClass, CommonModule]
+  imports: [TranslatePipe, RouterLink, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, FormsModule, FullscreenDirective, NgClass, CommonModule]
 })
 export class HeaderComponent implements OnInit {
 
@@ -43,6 +45,7 @@ export class HeaderComponent implements OnInit {
   public isCollapsed = true;
   themeType = 'dark';
   breadcrumbs$: Observable<BreadcrumbItem[]>;
+  readonly i18n = inject(I18nService);
 
 
 
@@ -417,6 +420,23 @@ export class HeaderComponent implements OnInit {
 
   logout() {
     this.authServuce.logout();
+  }
+
+  /** Logged-in user shown in the profile dropdown. */
+  get currentUser() {
+    return this.authServuce.getUser();
+  }
+
+  /** Two-letter initials for the header avatar. */
+  get userInitials(): string {
+    const name = this.currentUser?.fullName || this.currentUser?.username || 'HIS';
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((n) => n[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
   }
 }
 

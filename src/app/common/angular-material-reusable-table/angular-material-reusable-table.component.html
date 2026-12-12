@@ -1,11 +1,11 @@
 @if (title != "lookup detail") {
   <div class="d-flex align-item-center justify-content-between">
     <mat-form-field *ngIf="showFilter" appearance="outline">
-      <input matInput placeholder="Search..." (keyup)="onFilter($event)" />
+      <input matInput [placeholder]="'Search...' | t" (keyup)="onFilter($event)" />
     </mat-form-field>
     <div class="d-flex align-item-center justify-content-between gap-2">
       <app-button
-        [btnLabel]="'Add new ' + title"
+        [btnLabel]="('Add new' | t) + ' ' + (title | t)"
         [mainBtn]="true"
         (click)="onAddNew()"
       />
@@ -28,7 +28,7 @@
   >
     <!-- Header -->
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
-      {{ col.header }}
+      {{ col.header | t }}
     </th>
 
     <!-- Cell -->
@@ -48,7 +48,7 @@
           class="clickable"
           (click)="onFirstCellClick(row, rowIndex, colIndex)"
         >
-          {{ row[col.field] | date: col.format || "mediumDate" }}
+          {{ formatDate(row[col.field], col.format) }}
         </span>
       </ng-container>
 
@@ -58,7 +58,7 @@
           {{ getCellValue(row, col) }}
         </span>
         <span *ngIf="col.type === 'date'">
-          {{ row[col.field] | date: col.format || "mediumDate" }}
+          {{ formatDate(row[col.field], col.format) }}
         </span>
       </ng-container>
 
@@ -91,7 +91,7 @@
 
   <tr class="mat-row" *matNoDataRow>
     <td class="mat-cell text-center" [attr.colspan]="columnKeys.length">
-      No data available
+      {{ 'No data available' | t }}
     </td>
   </tr>
 </table>

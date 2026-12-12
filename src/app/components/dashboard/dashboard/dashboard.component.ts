@@ -1,210 +1,325 @@
-import { Component,OnInit} from '@angular/core';
-import * as dashboardData from '../../../shared/data/dashboard/dashboard'
-import * as L from 'leaflet';
-import { NgApexchartsModule } from 'ng-apexcharts';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { LeafletModule } from '@bluehalo/ngx-leaflet';
-import { SpkDashboardCardComponent } from 'src/app/@spk/reusable-dashboard/spk-dashboard-card/spk-dashboard-card.component';
-import { apexSparkline, apexSparkline1, apexSparkline2, apexSparkline3, RecentCustomersData, RecentCustomersData1, RecentCustomersData2, RecentCustomersData3, RecentCustomersData4, RecentCustomersData5 } from '../../../shared/data/dashboard/dashboard';
-import { SpkDropdownsComponent } from 'src/app/@spk/reusable-ui-elements/spk-dropdowns/spk-dropdowns.component';
-import { ApexChartComponent } from 'src/app/@spk/reusable-charts/apex-chart/apex-chart.component';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SpkReusableTablesComponent } from 'src/app/@spk/spk-reusable-tables/spk-reusable-tables.component';
+import { RouterLink } from '@angular/router';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { catchError, forkJoin, of } from 'rxjs';
+import ApiService from 'src/app/shared/services/api.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
-@Component({
-    selector: 'app-dashboard',
-    standalone:true,
-    templateUrl: './dashboard.component.html',
-    styleUrls: ['./dashboard.component.scss'],
-    imports: [NgApexchartsModule, NgbModule, LeafletModule,SpkDashboardCardComponent,SpkDropdownsComponent,ApexChartComponent,CommonModule,SpkReusableTablesComponent]
-})
-export class DashboardComponent implements OnInit {
-  map!: L.Map;
+/* ------------------------------------------------------------------ *
+ * HIS dashboard
+ *  - LIVE widgets read the HIS API (patients, doctors, appointments).
+ *  - SAMPLE widgets (visits trend, ward occupancy, clinical alerts) use
+ *    placeholder data until the backend exposes those modules. Each one
+ *    is badged "Sample data" in the UI so nobody mistakes it for real.
+ * ------------------------------------------------------------------ */
 
-  ngOnInit() {
-  
-  }
-  
-  //Basic Map
-  options1 = {
-    layers: [
-      L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '',
-      }),
-    ],
-    zoom: 5,
-    center: L.latLng(20.5937, 78.9629),
-  };
+type Tone = 'critical' | 'serious' | 'warning' | 'good';
 
-  width = '100%';
-  height = 400;
-  type = 'usa';
-  dataFormat = 'json';
-  dataSource = dashboardData.data;
-  
-  public statusData: any = dashboardData.StatusData;
-  public orderData: any = dashboardData.OrderData;
-  public recentCustomersData = RecentCustomersData;
-  public recentCustomersData1 = RecentCustomersData1;
-  public recentCustomersData2 = RecentCustomersData2;
-  public recentCustomersData3 = RecentCustomersData3;
-  public recentCustomersData4 = RecentCustomersData4;
-  public recentCustomersData5 = RecentCustomersData5;
-
-  //Sparkline using ApexCharts
-  public apexSparkline = apexSparkline;
-  public apexSparkline1 = apexSparkline1;
-  public apexSparkline2 = apexSparkline2;
-  public apexSparkline3 = apexSparkline3;
-
-  cards = [
-    {
-      label: 'TODAY ORDERS',
-      amount: '$5,74.12',
-      comparisonText: 'Compared to last week',
-      change: '427',
-      icon: 'fas fa-arrow-circle-up',
-      bgClass: 'bg-primary-gradient',
-      isPositive: true,
-      chartId: 'compositeline1',
-      chartOptions: apexSparkline,
-    },
-    {
-      label: 'TODAY EARNINGS',
-      amount: '$1,230.17',
-      comparisonText: 'Compared to last week',
-      change: '23.09%',
-      icon: 'fas fa-arrow-circle-down',
-      bgClass: 'bg-danger-gradient',
-      isPositive: false,
-      chartId: 'compositeline2',
-      chartOptions: apexSparkline1,
-    },
-    {
-      label: 'TOTAL EARNINGS',
-      amount: '$7,125.70',
-      comparisonText: 'Compared to last week',
-      change: '52.09%',
-      icon: 'fas fa-arrow-circle-up',
-      bgClass: 'bg-success-gradient',
-      isPositive: true,
-      chartId: 'compositeline3',
-      chartOptions: apexSparkline2,
-    },
-    {
-      label: 'PRODUCT SOLD',
-      amount: '$4,820.50',
-      comparisonText: 'Compared to last week',
-      change: '152.3',
-      icon: 'fas fa-arrow-circle-down',
-      bgClass: 'bg-warning-gradient',
-      isPositive: false,
-      chartId: 'compositeline4',
-      chartOptions: apexSparkline3,
-    }
-  ]
-
-  users = [
-    {
-      name: 'Samantha Melon',
-      userId: '#1234',
-      status: 'Paid',
-      statusClass: 'text-success',
-      image: './assets/images/faces/3.jpg',
-      chartOptions: RecentCustomersData1
-    },
-    {
-      name: 'Jimmy Changa',
-      userId: '#1234',
-      status: 'Pending',
-      statusClass: 'text-danger',
-      image: './assets/images/faces/11.jpg',
-      chartOptions: RecentCustomersData2
-    },
-    {
-      name: 'Gabe Lackmen',
-      userId: '#1234',
-      status: 'Pending',
-      statusClass: 'text-danger',
-      image: './assets/images/faces/17.jpg',
-      chartOptions: RecentCustomersData3
-    },
-    {
-      name: 'Manuel Labor',
-      userId: '#1234',
-      status: 'Paid',
-      statusClass: 'text-success',
-      image: './assets/images/faces/15.jpg',
-      chartOptions: RecentCustomersData4
-    },
-    {
-      name: 'Sharon Needles',
-      userId: '#1234',
-      status: 'Paid',
-      statusClass: 'text-success',
-      image: './assets/images/faces/6.jpg',
-      chartOptions: RecentCustomersData5
-    }
-  ]
-
-  timelineItems = [
-    {
-      iconClass: 'fe fe-pie-chart bg-primary-gradient text-fixed-white',
-      title: 'Total Products',
-      timeAgo: '3 days ago',
-      description: '1.3k New Products',
-      marginBottom:''
-    },
-    {
-      iconClass: 'fe fe-shopping-cart bg-danger-gradient text-fixed-white',
-      title: 'Total Sales',
-      timeAgo: '35 mins ago',
-      description: '1k New Sales',
-       marginBottom:''
-    },
-    {
-      iconClass: 'fe fe-bar-chart bg-success-gradient text-fixed-white',
-      title: 'Total Revenue',
-      timeAgo: '50 mins ago',
-      description: '23.5K New Revenue',
-       marginBottom:''
-    },
-    {
-      iconClass: 'fe fe-box bg-warning-gradient text-fixed-white',
-      title: 'Total Profit',
-      timeAgo: '1 hour ago',
-      description: '3k New profit',
-       marginBottom:''
-    },
-    {
-      iconClass: 'fe fe-eye bg-purple-gradient text-fixed-white',
-      title: 'Customer Visits',
-      timeAgo: '1 day ago',
-      description: '15% increased',
-       marginBottom:''
-    },
-    {
-      iconClass: 'fe fe-edit bg-primary-gradient text-fixed-white',
-      title: 'Customer Reviews',
-      timeAgo: '1 day ago',
-      description: '1.5k reviews',
-       marginBottom:'mb-0'
-    }
-  ];
-
-  ProductsHeader = [
-      { tableHeadColumn:'wd-lg-25p' ,header:'Date'},
-      {tableHeadColumn:'wd-lg-25p' ,header:'Sales Count'},
-     { tableHeadColumn:'wd-lg-25p' ,header:'Earnings'},
-     { tableHeadColumn:'wd-lg-25p' ,header:'Tax Withholding '},
-  ]
-  tableData = [
-    { date: '05 Dec 2019', quantity: 34, amount: '$658.20', change: '-$45.10', isNegative: true },
-    { date: '06 Dec 2019', quantity: 26, amount: '$453.25', change: '-$15.02', isNegative: true },
-    { date: '07 Dec 2019', quantity: 34, amount: '$653.12', change: '-$13.45', isNegative: true },
-    { date: '08 Dec 2019', quantity: 45, amount: '$546.47', change: '-$24.22', isNegative: true },
-    { date: '09 Dec 2019', quantity: 31, amount: '$425.72', change: '-$25.01', isNegative: true }
-  ];
+interface ApptRow {
+  id: string;
+  date: Date;
+  patient: string;
+  mrn: string;
+  doctor: string;
+  specialty: string;
+  type: string;
+  status: string;
 }
 
+interface StatusSlice {
+  key: string;
+  label: string;
+  color: string;
+  count: number;
+  pct: number;
+}
+
+interface Ward {
+  name: string;
+  occupied: number;
+  total: number;
+}
+
+// Categorical slots (dataviz reference palette) – fixed order, light / dark steps.
+const SLOTS = {
+  light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'],
+  dark: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'],
+};
+
+// AppLookupDetail Oid for GENDER = FEMALE (seeded in HISDbContextSeed).
+const FEMALE_LOOKUP_ID = '10000000-0000-0000-0002-000000000002';
+
+// Appointment statuses always keep the same slot (colour follows the entity).
+const STATUS_ORDER = [
+  { key: 'scheduled', label: 'Scheduled' },
+  { key: 'confirmed', label: 'Confirmed' },
+  { key: 'completed', label: 'Completed' },
+  { key: 'cancelled', label: 'Cancelled' },
+  { key: 'noshow', label: 'No-show' },
+];
+
+@Component({
+  selector: 'app-dashboard',
+  standalone: true,
+  templateUrl: './dashboard.component.html',
+  styleUrls: ['./dashboard.component.scss'],
+  imports: [CommonModule, RouterLink, NgApexchartsModule, TranslatePipe],
+})
+export class DashboardComponent implements OnInit, OnDestroy {
+  private readonly api = inject(ApiService);
+  private readonly auth = inject(AuthService);
+  readonly i18n = inject(I18nService);
+  private themeObserver?: MutationObserver;
+
+  readonly today = new Date();
+  readonly userName = this.auth.getUser()?.fullName || this.auth.getUser()?.username || 'Doctor';
+  readonly greeting = this.buildGreeting();
+
+  isDark = false;
+  loading = true;
+  apiError = false;
+
+  // ---------- LIVE ----------
+  kpi = { patients: 0, doctors: 0, todayAppts: 0, todayDone: 0, todayPending: 0, totalAppts: 0 };
+  upcoming: ApptRow[] = [];
+  statusSlices: StatusSlice[] = [];
+  recentPatients: { name: string; mrn: string; age: number | null; gender: string; branch: string; created: Date | null }[] = [];
+  staff: { initials: string; name: string; specialty: string; branch: string; years: number | null; tone: number }[] = [];
+
+  // ---------- SAMPLE ----------
+  readonly wards: Ward[] = [
+    { name: 'Intensive Care (ICU)', occupied: 19, total: 20 },
+    { name: 'Emergency', occupied: 22, total: 24 },
+    { name: 'Internal Medicine', occupied: 31, total: 40 },
+    { name: 'General Surgery', occupied: 25, total: 32 },
+    { name: 'Pediatrics', occupied: 14, total: 24 },
+    { name: 'Maternity', occupied: 11, total: 20 },
+  ];
+  readonly occupancyAlert = 85; // % – reference line
+  readonly beds = this.wards.reduce(
+    (acc, w) => ({ occupied: acc.occupied + w.occupied, total: acc.total + w.total }),
+    { occupied: 0, total: 0 },
+  );
+  readonly bedPct = Math.round((this.beds.occupied / this.beds.total) * 100);
+
+  readonly alerts: { tone: Tone; icon: string; label: string; title: string; meta: string }[] = [
+    { tone: 'critical', icon: 'ri-flask-line', label: 'Critical', title: 'Potassium 6.4 mmol/L – Bed ICU-04', meta: 'Lab · 6 min ago' },
+    { tone: 'serious', icon: 'ri-hotel-bed-line', label: 'Capacity', title: 'ICU at 95% occupancy', meta: 'Bed management · 20 min ago' },
+    { tone: 'warning', icon: 'ri-capsule-line', label: 'Low stock', title: 'Amoxicillin 500mg below reorder level', meta: 'Pharmacy · 1 h ago' },
+    { tone: 'good', icon: 'ri-checkbox-circle-line', label: 'Done', title: '12 discharges completed today', meta: 'Inpatient · 2 h ago' },
+  ];
+
+  readonly visitDays = this.lastNDays(14);
+  readonly visitSeries = [
+    { name: 'Outpatient', data: [142, 156, 149, 171, 88, 64, 158, 167, 175, 162, 181, 97, 71, 169] },
+    { name: 'Emergency', data: [38, 42, 35, 47, 51, 56, 40, 44, 39, 46, 43, 58, 61, 45] },
+  ];
+  showVisitsTable = true;
+  visitsChart: any = {};
+
+  ngOnInit(): void {
+    this.isDark = this.readDark();
+    this.buildVisitsChart();
+    this.themeObserver = new MutationObserver(() => {
+      const dark = this.readDark();
+      if (dark !== this.isDark) {
+        this.isDark = dark;
+        this.buildVisitsChart();
+        this.statusSlices = this.statusSlices.map((s, i) => ({ ...s, color: this.slot(i) }));
+      }
+    });
+    this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-mode'] });
+    this.loadLive();
+  }
+
+  ngOnDestroy(): void {
+    this.themeObserver?.disconnect();
+  }
+
+  // ================= LIVE DATA =================
+  private loadLive(): void {
+    const page = { pageNumber: 1, pageSize: 500 };
+    forkJoin({
+      patients: this.api.post<any>('Patient/query', page).pipe(catchError(() => of(null))),
+      doctors: this.api.post<any>('Doctor/query', page).pipe(catchError(() => of(null))),
+      appts: this.api.get<any>('Appointment').pipe(catchError(() => of(null))),
+    }).subscribe(({ patients, doctors, appts }) => {
+      this.loading = false;
+      this.apiError = !patients && !doctors && !appts;
+
+      const patientList: any[] = patients?.data?.data ?? [];
+      const doctorList: any[] = doctors?.data?.data ?? [];
+      const apptList: any[] = appts?.data ?? [];
+
+      const patientById = new Map(patientList.map((p) => [p.oid, p]));
+      const doctorById = new Map(doctorList.map((d) => [d.oid, d]));
+
+      // KPIs
+      this.kpi.patients = patients?.data?.totalRecords ?? patientList.length;
+      this.kpi.doctors = doctorList.filter((d) => d.isActive !== false).length;
+      this.kpi.totalAppts = apptList.length;
+
+      const rows: ApptRow[] = apptList.map((a) => {
+        const p = patientById.get(a.patientId);
+        const d = doctorById.get(a.doctorId);
+        return {
+          id: a.oid,
+          date: this.parseApiDate(a.appointmentDate),
+          patient: a.patientName || p?.fullNameEn || '—',
+          mrn: a.patientMRN || p?.mrn || '',
+          doctor: a.doctorName || (d ? `Dr. ${d.firstNameEn ?? ''} ${d.lastNameEn ?? ''}`.trim() : '—'),
+          specialty: a.specialtyName || d?.specialtyNameEn || '',
+          type: a.appointmentType || 'Visit',
+          status: a.status || 'Scheduled',
+        };
+      });
+
+      const startOfToday = new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate());
+      const endOfToday = new Date(startOfToday.getTime() + 86_400_000);
+      const todays = rows.filter((r) => r.date >= startOfToday && r.date < endOfToday);
+      this.kpi.todayAppts = todays.length;
+      this.kpi.todayDone = todays.filter((r) => this.statusKey(r.status) === 'completed').length;
+      this.kpi.todayPending = todays.filter((r) => ['scheduled', 'confirmed'].includes(this.statusKey(r.status))).length;
+
+      this.upcoming = rows
+        .filter((r) => r.date >= startOfToday)
+        .sort((a, b) => a.date.getTime() - b.date.getTime())
+        .slice(0, 7);
+
+      // Status breakdown (all appointments)
+      const total = rows.length || 1;
+      this.statusSlices = STATUS_ORDER.map((s, i) => {
+        const count = rows.filter((r) => this.statusKey(r.status) === s.key).length;
+        return { ...s, color: this.slot(i), count, pct: Math.round((count / total) * 100) };
+      });
+
+      // Recent registrations
+      this.recentPatients = [...patientList]
+        .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
+        .slice(0, 5)
+        .map((p) => ({
+          name: p.fullNameEn || `${p.firstNameEn} ${p.lastNameEn}`,
+          mrn: p.mrn,
+          age: p.age ?? null,
+          // genderName is not populated by Patient/query, so fall back to the GENDER lookup id
+          gender: p.genderName || (p.genderLookupId === FEMALE_LOOKUP_ID ? 'Female' : p.genderLookupId ? 'Male' : ''),
+          branch: p.branchName || '',
+          created: p.createdAt ? this.parseApiDate(p.createdAt) : null,
+        }));
+
+      // Medical staff
+      this.staff = doctorList.slice(0, 6).map((d, i) => {
+        const name = `${d.firstNameEn ?? ''} ${d.lastNameEn ?? ''}`.trim();
+        return {
+          initials: name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase(),
+          name: `Dr. ${name}`,
+          specialty: d.specialtyNameEn || '—',
+          branch: d.branchName || '',
+          years: d.yearsOfExperience ?? null,
+          tone: i % 5,
+        };
+      });
+    });
+  }
+
+  // ================= helpers =================
+  statusKey(status: string): string {
+    return (status || '').toLowerCase().replace(/[^a-z]/g, '');
+  }
+
+  statusClass(status: string): string {
+    return 'st-' + this.statusKey(status);
+  }
+
+  wardPct(w: Ward): number {
+    return Math.round((w.occupied / w.total) * 100);
+  }
+
+  wardTone(w: Ward): Tone | null {
+    const pct = this.wardPct(w);
+    if (pct >= 95) return 'critical';
+    if (pct >= this.occupancyAlert) return 'serious';
+    return null;
+  }
+
+  trackById = (_: number, r: ApptRow) => r.id;
+
+  private slot(i: number): string {
+    return (this.isDark ? SLOTS.dark : SLOTS.light)[i];
+  }
+
+  /** API returns UTC timestamps without a zone suffix. */
+  private parseApiDate(v: string): Date {
+    return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(v) ? v : v + 'Z');
+  }
+
+  private readDark(): boolean {
+    return document.documentElement.getAttribute('data-theme-mode') === 'dark';
+  }
+
+  private buildGreeting(): string {
+    const h = new Date().getHours();
+    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  }
+
+  private lastNDays(n: number): string[] {
+    const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+    return Array.from({ length: n }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (n - 1 - i));
+      return fmt.format(d);
+    });
+  }
+
+  private buildVisitsChart(): void {
+    const c = this.isDark
+      ? { text: 'rgba(255,255,255,0.6)', grid: 'rgba(255,255,255,0.08)', surface: '#19202f' }
+      : { text: '#7987a1', grid: '#edf0f5', surface: '#ffffff' };
+    const colors = (this.isDark ? SLOTS.dark : SLOTS.light).slice(0, 2);
+
+    this.visitsChart = {
+      series: this.visitSeries,
+      chart: {
+        type: 'area',
+        height: 300,
+        toolbar: { show: false },
+        zoom: { enabled: false },
+        fontFamily: 'inherit',
+        foreColor: c.text,
+        animations: { enabled: true, speed: 500 },
+      },
+      colors,
+      stroke: { width: 2, curve: 'smooth', lineCap: 'round' },
+      fill: { type: 'solid', opacity: 0.1 },
+      dataLabels: { enabled: false },
+      markers: { size: 0, strokeColors: c.surface, strokeWidth: 2, hover: { size: 5 } },
+      grid: {
+        borderColor: c.grid,
+        strokeDashArray: 0,
+        xaxis: { lines: { show: false } },
+        padding: { left: 8, right: 8 },
+      },
+      xaxis: {
+        categories: this.visitDays,
+        axisBorder: { show: false },
+        axisTicks: { show: false },
+        crosshairs: { show: true, stroke: { color: c.text, width: 1, dashArray: 0 } },
+        labels: { style: { fontSize: '11px' }, rotate: 0, hideOverlappingLabels: true },
+        tooltip: { enabled: false },
+      },
+      yaxis: { min: 0, tickAmount: 4, labels: { style: { fontSize: '11px' }, formatter: (v: number) => Math.round(v).toString() } },
+      legend: {
+        position: 'top',
+        horizontalAlign: 'left',
+        fontSize: '12px',
+        markers: { size: 5, shape: 'circle' },
+        itemMargin: { horizontal: 10 },
+        labels: { colors: c.text },
+      },
+      tooltip: { shared: true, intersect: false, theme: this.isDark ? 'dark' : 'light', y: { formatter: (v: number) => `${v} visits` } },
+    };
+  }
+}

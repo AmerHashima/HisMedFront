@@ -8,7 +8,7 @@ import { AppointmentService } from "../../Services/appointment.service";
 import { rxMethod } from "@ngrx/signals/rxjs-interop";
 import { catchError, finalize, of, pipe, switchMap, tap } from "rxjs";
 import { activateLoading, deactivateLoading, deleteItem, setError, setItems, setPageUpdater, setSearchUpdater, setSelectedItem, setSortUpdater, setSuccess } from "src/app/common/store/generic-updaters";
-import { mapApiAppointmentToAppointmentVM } from "./appointment.mapper";
+import { mapApiAppointmentToAppointmentVM, mapApiAppointmentsToAppointmentVMs } from "./appointment.mapper";
 import { ToastingMessagesService } from "src/app/common/service/toasting.service";
 import { LoadingService } from "src/app/common/service/loading.service";
 
@@ -84,6 +84,22 @@ export const AppointmentStore = signalStore(
   // })),
 
   withMethods((store,loader=inject(LoadingService), toast=inject(ToastingMessagesService),service = inject(AppointmentService)) => ({
+
+    loadAppointments: rxMethod<void>(
+      pipe(
+        tap(() => patchState(store, activateLoading<AppointmentVM>())),
+        switchMap(() => service.getAppointments().pipe(
+          tap(items => patchState(store,
+            setItems<AppointmentVM>(mapApiAppointmentsToAppointmentVMs(items ?? []), items?.length ?? 0)
+          )),
+          catchError(err => {
+            patchState(store, setError<AppointmentVM>(err?.message ?? 'Failed to load appointments'));
+            return of([]);
+          }),
+          finalize(() => patchState(store, deactivateLoading<AppointmentVM>()))
+        ))
+      )
+    ),
 
 
     // 📄 GET BY ID

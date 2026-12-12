@@ -133,8 +133,20 @@ export class AllAppointmentsComponent {
   private router = inject(Router);
 
   // 🔹 state
-  appointments = computed(() => this.store.items());
-  total = computed(() => this.store.total());
+  appointments = computed(() => {
+    const search = this.store.search().trim().toLowerCase();
+    const filtered = search
+      ? this.store.items().filter(item => Object.values(item).some(value => String(value ?? '').toLowerCase().includes(search)))
+      : this.store.items();
+    const start = (this.store.page() - 1) * this.store.pageSize();
+    return filtered.slice(start, start + this.store.pageSize());
+  });
+  total = computed(() => {
+    const search = this.store.search().trim().toLowerCase();
+    return search
+      ? this.store.items().filter(item => Object.values(item).some(value => String(value ?? '').toLowerCase().includes(search))).length
+      : this.store.items().length;
+  });
   pageSize = computed(() => this.store.pageSize());
   loading = computed(() => this.store.loading());
 
@@ -143,11 +155,11 @@ export class AllAppointmentsComponent {
 
   // 🔹 columns
   columns = [
-    { field: 'patientMRN', header: 'Patient Mrn', type: 'text' },
+    { field: 'patientMRN', header: 'Patient MRN', type: 'text' },
     { field: 'patientName', header: 'Patient Name', type: 'text' },
     { field: 'doctorName', header: 'Doctor Name', type: 'text' },
     { field: 'specialtyName', header: 'Specialty Name', type: 'text' },
-    { field: 'appointmentDate', header: 'Appointment Date', type: 'text' },
+    { field: 'appointmentDate', header: 'Appointment Date', type: 'date', format: 'medium' },
     { field: 'appointmentType', header: 'Appointment Type', type: 'text' },
     { field: 'branchName', header: 'Branch Name', type: 'text' },
     { field: 'actions', header: 'Actions', type: 'buttons' }
@@ -158,6 +170,7 @@ export class AllAppointmentsComponent {
   // 🔥 ROUTE → STATE
   ngOnInit() {
     this.breadcrumb.resetToRoute();
+    this.store.loadAppointments();
 
     this.route.queryParams.subscribe(params => {
       console.log('QUERY PARAMS:', params);
@@ -187,7 +200,7 @@ export class AllAppointmentsComponent {
 
   // 🔹 table events
   onPageChange(event: PageEvent) {
-    console.log('pagination', event);
+    this.store.setPage(event.pageIndex + 1, event.pageSize);
   }
 
   onFilterChange(value: string) {

@@ -3,7 +3,8 @@ import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } fr
 import { provideRouter } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { routes } from "./app.routes"
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { languageInterceptor } from './shared/i18n/language.interceptor';
 import { ToastrModule } from 'ngx-toastr';
 import { FlatpickrDefaults } from 'angularx-flatpickr';
 import { ColorPickerModule } from 'ngx-color-picker';
@@ -16,7 +17,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([languageInterceptor])),
     AngularFireModule,
     AngularFireDatabaseModule,
     AngularFireAuthModule,

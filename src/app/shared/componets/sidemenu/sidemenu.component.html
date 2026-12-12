@@ -8,22 +8,22 @@
   <div class="main-sidebar-header">
     <a routerLink="/dashboard" class="header-logo">
       <img
-        src="./assets/images/brand-logos/desktop-logo.png"
+        src="./assets/images/brand-logos/hismed-logo-white.svg"
         alt="logo"
         class="desktop-logo"
         />
       <img
-        src="./assets/images/brand-logos/toggle-logo.png"
+        src="./assets/images/brand-logos/hismed-mark.svg"
         alt="logo"
         class="toggle-logo"
         />
       <img
-        src="./assets/images/brand-logos/desktop-white.png"
+        src="./assets/images/brand-logos/hismed-logo-white.svg"
         alt="logo"
         class="desktop-white"
         />
       <img
-        src="./assets/images/brand-logos/toggle-white.png"
+        src="./assets/images/brand-logos/hismed-mark.svg"
         alt="logo"
         class="toggle-white"
         />
@@ -53,7 +53,7 @@
           <!-- head title  -->
           <!-- has-Link -->
           @if(menuItem.headTitle){
-          <span class="category-name">{{ menuItem.headTitle }}</span>
+          <span class="category-name">{{ menuItem.headTitle | t }}</span>
           } @if (menuItem.type === 'link') {
           <a
             class="side-menu__item"
@@ -65,7 +65,7 @@
             <span class="iconclick" [innerHTML]="getSanitizedSVG(menuItem.icon)"></span>
           }
             <span class="side-menu__label"
-              >{{ menuItem.title }}
+              >{{ menuItem.title | t }}
              </span
             >
             <span class="badge bg-{{menuItem.badgeClass}} ms-auto menu-badge">{{menuItem.badgeValue}}</span>
@@ -81,7 +81,7 @@
           @if (menuItem.icon) {
             <span class="iconclick" [innerHTML]="getSanitizedSVG(menuItem.icon)"></span>
           }
-            <span class="side-menu__label">{{ menuItem.title }}</span>
+            <span class="side-menu__label">{{ menuItem.title | t }}</span>
           </a>
           }
           <!-- has-Sub -->
@@ -98,7 +98,7 @@
               }
             <!-- </span> -->
             <span class="side-menu__label"
-              >{{ menuItem.title }}
+              >{{ menuItem.title | t }}
              </span>
             <i class="ri-arrow-down-s-line side-menu__angle"></i>
           </a>
@@ -115,7 +115,7 @@
             [ngStyle]="{ display: menuItem.active ? 'block' : 'none' }"
           >
             <li class="slide side-menu__label1">
-              <a href="javascript:void(0)">{{ menuItem.title }}</a>
+              <a href="javascript:void(0)">{{ menuItem.title | t }}</a>
             </li>
             @for (childrenItem of menuItem.children; track childrenItem) {
             <li
@@ -137,7 +137,7 @@
                 [routerLinkActiveOptions]="{ exact: true }"
                 (click)="setNavActive($event, childrenItem.path ?? '')"
               >
-                {{ childrenItem.title }}
+                {{ childrenItem.title | t }}
               </a>
               }
               <!-- empty -->
@@ -147,7 +147,7 @@
                 href="javascript:;"
                 (click)="setNavActive($event, childrenItem.path ?? '')"
               >
-                {{ childrenItem.title }}
+                {{ childrenItem.title | t }}
               </a>
               }
               <!-- sub -->
@@ -158,7 +158,7 @@
                 [routerLink]="!childrenItem.path ? null : [childrenItem.path]"
                 (click)="toggleNavActive($event, childrenItem)"
               >
-                <span class="">{{ childrenItem.title }}</span>
+                <span class="">{{ childrenItem.title | t }}</span>
                 <i class="ri-arrow-down-s-line side-menu__angle"></i>
               </a>
               }
@@ -189,11 +189,11 @@
                     [routerLinkActiveOptions]="{ exact: true }"
                     (click)="setNavActive($event, childrenSubItem.path ?? '')"
                   >
-                    {{ childrenSubItem.title }}
+                    {{ childrenSubItem.title | t }}
                   </a>
                   } @if (childrenSubItem.type === 'empty') {
                   <a class="side-menu__item" href="javascript:;">
-                    {{ childrenSubItem.title }}
+                    {{ childrenSubItem.title | t }}
                   </a>
                   } @if (childrenSubItem.type === 'sub') {
                   <a
@@ -202,7 +202,7 @@
                     [routerLink]="childrenSubItem.path ? [childrenSubItem.path] : null"
                     (click)="toggleNavActive($event, childrenSubItem)"
                   >
-                    <span class="">{{ childrenSubItem.title }}</span>
+                    <span class="">{{ childrenSubItem.title | t }}</span>
                     <i class="ri-arrow-down-s-line side-menu__angle"></i>
                   </a>
                   }
@@ -230,11 +230,11 @@
                         "
                         [routerLinkActiveOptions]="{ exact: true }"
                       >
-                        {{ childrenSubItem1.title }}
+                        {{ childrenSubItem1.title | t }}
                       </a>
                       } @if (childrenSubItem1.type === 'empty') {
                       <a class="side-menu__item" href="javascript:;">
-                        {{ childrenSubItem1.title }}
+                        {{ childrenSubItem1.title | t }}
                       </a>
                       }
                     </li>

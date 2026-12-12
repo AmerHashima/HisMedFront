@@ -16,15 +16,20 @@
     (ngModelChange)="handleSelectionChange($event)"
     [multiple]="multiple() || multi()"
     [placeholder]="placeholder()"
-    [disabled]="disabled()"
+    [notFoundText]="notFoundText()"
+    [loading]="loading()"
+    [disabled]="isDisabled()"
     [clearable]="clearable()"
     [searchable]="searchable()"
     [hideSelected]="hideSelected()"
+    [closeOnSelect]="closeOnSelect()"
     [addTag]="addTag()"
     [maxSelectedItems]="maxSelectedItems()"
-    appendTo="body"
+    [groupBy]="$any(groupBy())"
+    [selectableGroup]="selectableGroup()"
+    [appendTo]="appendTo()"
     (blur)="onTouched()"
-    [virtualScroll]="options().length > 150"
+    [virtualScroll]="useVirtualScroll()"
   >
     <ng-content></ng-content>
   </ng-select>
@@ -39,4 +44,3 @@
   </div>
 }
 </div>
-

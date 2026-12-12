@@ -1,0 +1,308 @@
+{
+  "Welcome back": "مرحباً بعودتك",
+  "Sign in to your HIS workspace to continue.": "سجّل الدخول إلى نظام المستشفى للمتابعة.",
+  "Username": "اسم المستخدم",
+  "Password": "كلمة المرور",
+  "Enter your username": "أدخل اسم المستخدم",
+  "Enter your password": "أدخل كلمة المرور",
+  "Remember me on this device": "تذكرني على هذا الجهاز",
+  "Forgot password?": "هل نسيت كلمة المرور؟",
+  "Sign in": "تسجيل الدخول",
+  "Signing in…": "جارٍ تسجيل الدخول…",
+  "Username is required.": "اسم المستخدم مطلوب.",
+  "Password is required.": "كلمة المرور مطلوبة.",
+  "Authorized hospital staff only. Activity on this system is monitored.": "للعاملين المصرح لهم فقط. تتم مراقبة النشاط على هذا النظام.",
+  "Hospital Information System": "نظام معلومات المستشفى",
+  "Connected care, one platform": "رعاية مترابطة في منصة واحدة",
+  "Better care starts with": "الرعاية الأفضل تبدأ من",
+  "better information.": "معلومات أفضل.",
+  "JWT secured": "محمي بنظام JWT",
+  "Arabic & English": "العربية والإنجليزية",
+  "Today's appointments": "مواعيد اليوم",
+  "Registered patients": "المرضى المسجلون",
+  "Active doctors": "الأطباء النشطون",
+  "Bed occupancy": "إشغال الأسرّة",
+  "Appointments by status": "المواعيد حسب الحالة",
+  "Patient visits": "زيارات المرضى",
+  "Outpatient and emergency visits, last 14 days": "زيارات العيادات والطوارئ خلال آخر 14 يوماً",
+  "Upcoming appointments": "المواعيد القادمة",
+  "Next visits from today onwards": "الزيارات القادمة ابتداءً من اليوم",
+  "Recent registrations": "أحدث التسجيلات",
+  "Newest patient files": "أحدث ملفات المرضى",
+  "Clinical alerts": "التنبيهات السريرية",
+  "Items that need attention": "عناصر تحتاج إلى المتابعة",
+  "Ward occupancy": "إشغال الأقسام",
+  "View all": "عرض الكل",
+  "View": "عرض",
+  "No data available": "لا توجد بيانات متاحة",
+  "No upcoming appointments.": "لا توجد مواعيد قادمة.",
+  "Could not reach the HIS API – live widgets are empty. Check that the backend is running.": "تعذر الاتصال بخادم النظام؛ البيانات المباشرة غير متاحة. تأكد من تشغيل الخادم.",
+  "All appointments": "كل المواعيد",
+  "New appointment": "موعد جديد",
+  "Book an appointment": "حجز موعد",
+  "Choose a doctor": "اختر طبيباً",
+  "Choose a doctor, then pick any open slot on their calendar.": "اختر طبيباً ثم اختر موعداً متاحاً من جدوله.",
+  "Search doctor or specialty": "ابحث باسم الطبيب أو التخصص",
+  "Search doctors": "البحث عن الأطباء",
+  "Across all branches": "جميع الفروع",
+  "Show cancelled": "إظهار المواعيد الملغاة",
+  "Free slots": "المواعيد المتاحة",
+  "Working days": "أيام العمل",
+  "Working Hours": "ساعات العمل",
+  "No working hours added yet": "لم تتم إضافة ساعات عمل بعد",
+  "No doctors match these filters.": "لا يوجد أطباء مطابقون لخيارات البحث.",
+  "Loading schedules…": "جارٍ تحميل الجداول…",
+  "Loading visits…": "جارٍ تحميل الزيارات…",
+  "No schedule": "لا يوجد جدول",
+  "Available — click to book": "متاح — اضغط للحجز",
+  "Booked": "محجوز",
+  "Leave / blocked": "إجازة / غير متاح",
+  "This day is fully booked — try another date.": "هذا اليوم محجوز بالكامل — جرّب تاريخاً آخر.",
+  "Appointment booked": "تم حجز الموعد",
+  "Patient, doctor & time, then details": "المريض والطبيب والوقت ثم التفاصيل",
+  "Doctor & time": "الطبيب والوقت",
+  "Visit details": "تفاصيل الزيارة",
+  "Choose Doctor": "اختر الطبيب",
+  "Choose Date": "اختر التاريخ",
+  "No time selected": "لم يتم اختيار وقت",
+  "Search patient": "ابحث عن مريض",
+  "Name, MRN, mobile or ID number": "الاسم أو الرقم الطبي أو الجوال أو رقم الهوية",
+  "New patient": "مريض جديد",
+  "Register a new patient": "تسجيل مريض جديد",
+  "Back to search": "العودة إلى البحث",
+  "Book a different patient": "حجز لمريض آخر",
+  "Reason for visit (optional)": "سبب الزيارة (اختياري)",
+  "Suggested from history": "مقترح من السجل السابق",
+  "Patient confirmed attendance": "أكد المريض حضوره",
+  "Done": "تم",
+  "Cancel": "إلغاء",
+  "Change": "تغيير",
+  "Previous": "السابق",
+  "Next": "التالي",
+  "Earlier": "أبكر",
+  "Later": "لاحقاً",
+  "Today": "اليوم",
+  "Week": "الأسبوع",
+  "Day": "اليوم",
+  "Time": "الوقت",
+  "Status": "الحالة",
+  "Type": "النوع",
+  "Total": "الإجمالي",
+  "All": "الكل",
+  "Search...": "بحث...",
+  "Dismiss": "إخفاء",
+  "Remove": "إزالة",
+  "Add Working Day": "إضافة يوم عمل",
+  "Add Working Hours": "إضافة ساعات عمل",
+  "Choose Working Day": "اختر يوم العمل",
+  "Choose Start Time": "اختر وقت البداية",
+  "Choose End Time": "اختر وقت النهاية",
+  "Choose Slot Duration": "اختر مدة الموعد",
+  "Choose Start Date": "اختر تاريخ البداية",
+  "Choose End Date": "اختر تاريخ النهاية",
+  "Start Date": "تاريخ البداية",
+  "Expiry Date": "تاريخ الانتهاء",
+  "All branches": "كل الفروع",
+  "All specialties": "كل التخصصات",
+  "Clinic Information": "معلومات العيادة",
+  "Contact Information": "معلومات التواصل",
+  "Identity Information": "معلومات الهوية",
+  "License Information": "معلومات الترخيص",
+  "Hospital Information": "معلومات المستشفى",
+  "Nphies Information": "معلومات نفيس",
+  "Professonal Information": "المعلومات المهنية",
+  "First name": "الاسم الأول",
+  "Middle name": "الاسم الأوسط",
+  "Last name": "اسم العائلة",
+  "First name (EN)": "الاسم الأول (بالإنجليزية)",
+  "Last name (EN)": "اسم العائلة (بالإنجليزية)",
+  "Date of birth": "تاريخ الميلاد",
+  "Gender": "الجنس",
+  "Nationality": "الجنسية",
+  "Mobile": "رقم الجوال",
+  "Phone": "الهاتف",
+  "ID number": "رقم الهوية",
+  "ID type": "نوع الهوية",
+  "Street": "الشارع",
+  "District": "الحي",
+  "Postal Code": "الرمز البريدي",
+  "Building Number": "رقم المبنى",
+  "Additional Number": "الرقم الإضافي",
+  "Addresses": "العناوين",
+  "Contacts": "جهات الاتصال",
+  "Attachments": "المرفقات",
+  "Insurances": "التأمينات",
+  "Add Address": "إضافة عنوان",
+  "Add Contact": "إضافة جهة اتصال",
+  "Add Attachment": "إضافة مرفق",
+  "Add Insurance": "إضافة تأمين",
+  "Contact Name": "اسم جهة الاتصال",
+  "File Name": "اسم الملف",
+  "File Path": "مسار الملف",
+  "Policy Number": "رقم الوثيقة",
+  "Member Id": "رقم العضو",
+  "Insurance Class": "فئة التأمين",
+  "Choose gender": "اختر الجنس",
+  "Choose Country": "اختر الدولة",
+  "Choose State": "اختر المنطقة",
+  "Choose City": "اختر المدينة",
+  "Choose Identity Type": "اختر نوع الهوية",
+  "Choose Relationship": "اختر صلة القرابة",
+  "Choose Attachment Type": "اختر نوع المرفق",
+  "Choose Insurance Company": "اختر شركة التأمين",
+  "Choose provider": "اختر مقدم الخدمة",
+  "Choose Branch": "اختر الفرع",
+  "Choose Speciality": "اختر التخصص",
+  "Choose sub speciality": "اختر التخصص الفرعي",
+  "Choose department": "اختر القسم",
+  "Choose license type": "اختر نوع الترخيص",
+  "Choose Active Status": "اختر حالة التفعيل",
+  "Choose Status": "اختر الحالة",
+  "Choose Priority": "اختر الأولوية",
+  "Choose Role": "اختر الدور",
+  "Choose user": "اختر المستخدم",
+  "Choose Master Lookup": "اختر القائمة الرئيسية",
+  "Add New Detail": "إضافة قيمة جديدة",
+  "lookup master": "القائمة الرئيسية",
+  "lookup detail": "تفاصيل القائمة",
+  "Active": "نشط",
+  "Inactive": "غير نشط",
+  "Male": "ذكر",
+  "Female": "أنثى",
+  "Emergency": "طوارئ",
+  "Outpatient": "عيادات خارجية",
+  "Routine check-up": "فحص دوري",
+  "Follow-up on lab results": "متابعة نتائج التحاليل",
+  "Fever & cough": "حمى وسعال",
+  "Back pain": "ألم الظهر",
+  "Medication refill": "إعادة صرف الدواء",
+  "Appointments": "المواعيد",
+  "Medical staff": "الطاقم الطبي",
+  "Specialty": "التخصص",
+  "Doctor schedules": "جداول الأطباء",
+  "Next available": "أقرب موعد متاح",
+  "Multi-branch": "متعدد الفروع",
+  "No appointments yet.": "لا توجد مواعيد حتى الآن.",
+  "Cancelled / no-show": "ملغي / لم يحضر",
+  "Already booked on this day at": "يوجد حجز بالفعل في هذا اليوم الساعة",
+  "Has an upcoming visit with this doctor on": "لديه زيارة قادمة مع هذا الطبيب بتاريخ",
+  "(saves as Confirmed)": "(يُحفظ كمؤكد)",
+  "Legend": "دليل الحالات",
+  "Navigate": "التنقل",
+  "Live": "مباشر",
+  "Free": "متاح",
+  "free": "متاح",
+  "appointment": "موعد",
+  "appointments scheduled and": "مواعيد مجدولة و",
+  "doctor": "طبيب",
+  "branch": "فرع",
+  "patient": "مريض",
+  "schedule": "جدول",
+  "speciality": "تخصص",
+  "user": "مستخدم",
+  "Choose Clinic Number": "اختر رقم العيادة",
+  "Nphies license": "ترخيص نفيس",
+  "Type to search · ↑ ↓ to move · Enter to select": "اكتب للبحث · استخدم ↑ ↓ للتنقل · Enter للاختيار",
+  "Create New Event": "إنشاء حدث جديد",
+  "Calendar Events": "أحداث التقويم",
+  "Timeline Events": "أحداث الخط الزمني",
+  "Holiday Calendar": "تقويم الإجازات",
+  "Birthday EVents": "أعياد الميلاد",
+  "Festival Events": "المناسبات",
+  "Office Events": "أحداث العمل",
+  "Other Events": "أحداث أخرى",
+  "Full Calendar": "التقويم الكامل",
+  "Chart": "رسم بياني",
+  "Table": "جدول",
+  "Sample data": "بيانات تجريبية",
+  "Sample": "مثال",
+  "edit": "تعديل",
+  "delete": "حذف"
+  ,"Manage patients, doctors, appointments and clinical encounters across all your branches from a single, secure workspace.": "أدِر المرضى والأطباء والمواعيد والزيارات السريرية في جميع الفروع من مساحة عمل واحدة وآمنة."
+  ,"Patients & EMR": "المرضى والسجل الطبي"
+  ,"Registration, medical records and history in one place": "التسجيل والسجلات الطبية والتاريخ المرضي في مكان واحد"
+  ,"Doctor schedules, time slots and bookings": "جداول الأطباء والأوقات المتاحة والحجوزات"
+  ,"Clinical encounters": "الزيارات السريرية"
+  ,"Diagnoses, ICD-10 coding and prescriptions": "التشخيصات وترميز ICD-10 والوصفات الطبية"
+  ,"Secure access": "دخول آمن"
+  ,"Role-based accounts for every department": "حسابات بصلاحيات مناسبة لكل قسم"
+  ,"Show password": "إظهار كلمة المرور"
+  ,"Hide password": "إخفاء كلمة المرور"
+  ,"Sign in failed. Please try again.": "فشل تسجيل الدخول. حاول مرة أخرى."
+  ,"Cannot reach the HIS server. Make sure the API is running.": "تعذر الاتصال بخادم النظام. تأكد من تشغيل الـAPI."
+  ,"Invalid username or password.": "اسم المستخدم أو كلمة المرور غير صحيحة."
+  ,"Something went wrong. Please try again.": "حدث خطأ ما. حاول مرة أخرى."
+  ,"Good morning": "صباح الخير"
+  ,"Good afternoon": "مساء الخير"
+  ,"Good evening": "مساء الخير"
+  ,"Here is what is happening across your hospital today": "إليك ملخص ما يحدث في المستشفى اليوم"
+  ,"of beds occupied.": "من الأسرّة مشغولة."
+  ,"completed ·": "مكتمل ·"
+  ,"waiting": "قيد الانتظار"
+  ,"appointments on record": "موعداً مسجلاً"
+  ,"of": "من"
+  ,"beds in use": "سريراً مستخدماً"
+  ,"Chart view is temporarily unavailable": "عرض الرسم البياني غير متاح مؤقتاً"
+  ,"Scheduled": "مجدول"
+  ,"Confirmed": "مؤكد"
+  ,"Completed": "مكتمل"
+  ,"Cancelled": "ملغي"
+  ,"No-show": "لم يحضر"
+  ,"Patient": "المريض"
+  ,"Doctor": "الطبيب"
+  ,"Critical": "حرج"
+  ,"Capacity": "السعة"
+  ,"Low stock": "مخزون منخفض"
+  ,"Occupied beds per ward · alert at": "الأسرّة المشغولة لكل قسم · التنبيه عند"
+  ,"Intensive Care (ICU)": "العناية المركزة"
+  ,"Internal Medicine": "الباطنة"
+  ,"General Surgery": "الجراحة العامة"
+  ,"Pediatrics": "طب الأطفال"
+  ,"Maternity": "النساء والولادة"
+  ,"Full": "ممتلئ"
+  ,"High": "مرتفع"
+  ,"Capacity alert": "تنبيه السعة"
+  ,"active doctors": "أطباء نشطون"
+  ,"yrs": "سنوات"
+  ,"Loading…": "جارٍ التحميل…"
+  ,"No doctors yet.": "لا يوجد أطباء حتى الآن."
+  ,"No patients yet.": "لا يوجد مرضى حتى الآن."
+  ,"Visit": "زيارة"
+  ,"Potassium 6.4 mmol/L – Bed ICU-04": "البوتاسيوم 6.4 مليمول/لتر — سرير العناية ICU-04"
+  ,"Lab · 6 min ago": "المختبر · منذ 6 دقائق"
+  ,"ICU at 95% occupancy": "إشغال العناية المركزة 95%"
+  ,"Bed management · 20 min ago": "إدارة الأسرّة · منذ 20 دقيقة"
+  ,"Amoxicillin 500mg below reorder level": "أموكسيسيلين 500 مجم أقل من حد إعادة الطلب"
+  ,"Pharmacy · 1 h ago": "الصيدلية · منذ ساعة"
+  ,"12 discharges completed today": "اكتملت 12 حالة خروج اليوم"
+  ,"Inpatient · 2 h ago": "التنويم · منذ ساعتين"
+  ,"Add new": "إضافة"
+  ,"Patient MRN": "الرقم الطبي"
+  ,"Patient Name": "اسم المريض"
+  ,"Doctor Name": "اسم الطبيب"
+  ,"Specialty Name": "التخصص"
+  ,"Appointment Date": "تاريخ الموعد"
+  ,"Appointment Type": "نوع الموعد"
+  ,"Branch Name": "الفرع"
+  ,"Actions": "الإجراءات"
+  ,"Items per page:": "عدد العناصر في الصفحة:"
+  ,"Next page": "الصفحة التالية"
+  ,"Previous page": "الصفحة السابقة"
+  ,"First page": "الصفحة الأولى"
+  ,"Last page": "الصفحة الأخيرة"
+  ,"Procedure": "إجراء طبي"
+  ,"Consultation": "استشارة"
+  ,"Jeddah Branch": "فرع جدة"
+  ,"Dammam Branch": "فرع الدمام"
+  ,"doctors": "أطباء"
+  ,"yrs exp.": "سنوات خبرة"
+  ,"SAR": "ر.س"
+  ,"Cardiology": "أمراض القلب"
+  ,"Dermatology": "الأمراض الجلدية"
+  ,"ENT": "الأنف والأذن والحنجرة"
+  ,"General Practice": "طب عام"
+  ,"Obstetrics & Gynecology": "النساء والولادة"
+  ,"Orthopedics": "جراحة العظام"
+  ,"Off": "إجازة"
+  ,"Past": "منتهي"
+}

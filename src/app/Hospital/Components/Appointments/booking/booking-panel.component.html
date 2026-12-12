@@ -1,0 +1,256 @@
+<div class="bp-backdrop" (click)="close()"></div>
+
+<aside class="bp" role="dialog" [attr.aria-label]="'New appointment' | t" (keydown.escape)="close()">
+  <header class="bp__head">
+    <div class="bp__head-icon"><i class="ri-calendar-schedule-line"></i></div>
+    <div class="bp__head-text">
+      <h5>{{ 'New appointment' | t }}</h5>
+      <span>{{ 'Patient, doctor & time, then details' | t }}</span>
+    </div>
+    <button type="button" class="bp-x" (click)="close()" [attr.aria-label]="'Close' | t"><i class="ri-close-line"></i></button>
+  </header>
+
+  @if (success(); as s) {
+    <!-- ================= Booked ================= -->
+    <div class="bp__body bp-done">
+      <div class="bp-done__icon"><i class="ri-check-line"></i></div>
+      <h4>{{ 'Appointment booked' | t }}</h4>
+      <p>{{ '{patient} is booked with {doctor}.' | t: { patient: s.patientName, doctor: doctorName(s.doctorId, s.doctorName) } }}</p>
+      <div class="bp-done__card">
+        <div><i class="ri-calendar-line"></i><span>{{ fmtDateTime(s.appointmentDate) }}</span></div>
+        <div><i class="ri-stethoscope-line"></i><span>{{ doctorName(s.doctorId, s.doctorName) }} · {{ i18n.pick(doctor()?.specialty, doctor()?.specialtyAr) }}</span></div>
+        <div><i class="ri-hospital-line"></i><span>{{ (s.branchName || selectedSlot()?.branchName || doctor()?.branch) | t }}</span></div>
+        <div><i class="ri-file-list-3-line"></i><span>{{ s.appointmentType | t }}@if (s.reason) { · {{ s.reason | t }} }</span></div>
+        <div><i [class]="statusMeta(s.status).icon"></i><span>{{ statusMeta(s.status).label | t }} · {{ 'MRN' | t }} {{ s.patientMRN }}</span></div>
+      </div>
+      <div class="bp-done__actions">
+        <button type="button" class="btn btn-primary" (click)="bookAnother()"><i class="ri-repeat-line"></i> {{ 'Another time for {name}' | t: { name: s.patientName.split(' ')[0] } }}</button>
+        <button type="button" class="btn btn-light" (click)="newBooking()"><i class="ri-user-add-line"></i> {{ 'Book a different patient' | t }}</button>
+        <button type="button" class="btn btn-link" (click)="close()">{{ 'Done' | t }}</button>
+      </div>
+    </div>
+  } @else {
+    <div class="bp__body">
+      <!-- ================= 1. Patient ================= -->
+      <section class="bp-sec" [class.done]="!!patient()">
+        <div class="bp-sec__title"><span class="bp-num">1</span>{{ 'Patient' | t }}</div>
+
+        @if (patient(); as p) {
+          <div class="bp-patient">
+            <span class="bp-avatar">{{ initials(p.name) }}</span>
+            <div class="bp-patient__main">
+              <strong>{{ patientName(p) }}</strong>
+              <span>{{ p.mrn }}@if (p.gender) { · {{ p.gender | t }}}@if (p.age !== null) {, {{ '{n} y' | t: { n: p.age } }}}@if (p.mobile) { · <span dir="ltr">{{ p.mobile }}</span>}</span>
+            </div>
+            <button type="button" class="bp-link" (click)="clearPatient()">{{ 'Change' | t }}</button>
+          </div>
+          <div class="bp-context">
+            @if (historyLoading()) {
+              <span class="bp-context__item text-muted"><span class="spinner-border spinner-border-sm"></span> {{ 'Loading visits…' | t }}</span>
+            } @else {
+              <span class="bp-context__item">
+                <i class="ri-history-line"></i>
+                @if (lastVisit(); as v) { {{ 'Last visit {date} · {doctor}' | t: { date: fmtShortDate(v.appointmentDate), doctor: doctorName(v.doctorId, v.doctorName) } }} }
+                @else { {{ 'First visit' | t }} }
+              </span>
+              @if (upcoming().length) {
+                <span class="bp-context__item">
+                  <i class="ri-calendar-check-line"></i>{{ '{n} upcoming · next {date}, {time}' | t: { n: upcoming().length, date: fmtShortDate(upcoming()[0].appointmentDate), time: clock(upcoming()[0].appointmentDate) } }}
+                </span>
+              }
+            }
+          </div>
+          @if (sameDay(); as c) {
+            <div class="bp-warn"><i class="ri-alert-line"></i>
+              <span>{{ 'Already booked on this day at' | t }} <b>{{ clock(c.appointmentDate) }}</b> {{ 'with {doctor}.' | t: { doctor: doctorName(c.doctorId, c.doctorName) } }}</span>
+            </div>
+          } @else if (sameDoctorUpcoming()) {
+            <div class="bp-warn bp-warn--info"><i class="ri-information-line"></i>
+              <span>{{ 'Has an upcoming visit with this doctor on' | t }} <b>{{ fmtShortDate(sameDoctorUpcoming()!.appointmentDate) }}</b>.</span>
+            </div>
+          }
+        } @else if (!registering()) {
+          <div class="bp-search">
+            <i class="ri-search-line"></i>
+            <input #patientSearch class="form-control" type="search" autocomplete="off"
+              [placeholder]="'Name, MRN, mobile or ID number' | t" [ngModel]="patientQuery()" (ngModelChange)="setQuery($event)"
+              (keydown)="onPatientKey($event)" [attr.aria-label]="'Search patient' | t" />
+          </div>
+          @if (patientQuery().trim()) {
+            <ul class="bp-results" role="listbox">
+              @for (p of patientResults(); track p.oid; let i = $index) {
+                <li role="option" [class.active]="i === activeIndex()" (mouseenter)="activeIndex.set(i)" (click)="choosePatient(p)">
+                  <span class="bp-avatar bp-avatar--sm">{{ initials(p.name) }}</span>
+                  <span class="bp-results__main">
+                    <strong>{{ patientName(p) }}</strong>
+                    <small>{{ p.mrn }} · {{ p.gender | t }}@if (p.age !== null) {, {{ '{n} y' | t: { n: p.age } }}} · <span dir="ltr">{{ p.mobile }}</span></small>
+                  </span>
+                  <i class="ri-corner-down-left-line bp-results__enter"></i>
+                </li>
+              } @empty {
+                <li class="bp-results__empty">{{ 'No patient matches “{q}”.' | t: { q: patientQuery() } }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="bp-hint"><i class="ri-keyboard-line"></i> {{ 'Type to search · ↑ ↓ to move · Enter to select' | t }}</p>
+          }
+          <button type="button" class="bp-add" (click)="openRegister()"><i class="ri-user-add-line"></i> {{ 'Register a new patient' | t }}</button>
+        } @else {
+          <!-- quick registration -->
+          <div class="bp-reg">
+            <div class="bp-reg__head">
+              <strong>{{ 'New patient' | t }}</strong>
+              <button type="button" class="bp-link" (click)="registering.set(false)">{{ 'Back to search' | t }}</button>
+            </div>
+            <div class="bp-grid">
+              <label>{{ 'First name (EN)' | t }}<input class="form-control" dir="ltr" [(ngModel)]="reg.firstNameEn" /></label>
+              <label>{{ 'Last name (EN)' | t }}<input class="form-control" dir="ltr" [(ngModel)]="reg.lastNameEn" /></label>
+              <label>الاسم الأول<input class="form-control" dir="rtl" [(ngModel)]="reg.firstNameAr" /></label>
+              <label>اسم العائلة<input class="form-control" dir="rtl" [(ngModel)]="reg.lastNameAr" /></label>
+              <label>{{ 'ID type' | t }}
+                <select class="form-select" [(ngModel)]="reg.identityTypeId">
+                  @for (o of identityTypes(); track o.oid) { <option [ngValue]="o.oid">{{ o.name }}</option> }
+                </select>
+              </label>
+              <label>{{ 'ID number' | t }}<input class="form-control" [(ngModel)]="reg.identityNumber" /></label>
+              <label>{{ 'Mobile' | t }}<input class="form-control" type="tel" dir="ltr" [(ngModel)]="reg.mobile" placeholder="05xxxxxxxx" /></label>
+              <label>{{ 'Date of birth' | t }}<input class="form-control" type="date" [(ngModel)]="reg.birthDate" /></label>
+              <label>{{ 'Gender' | t }}
+                <span class="bp-seg">
+                  @for (g of genders(); track g.oid) {
+                    <button type="button" [class.active]="reg.genderId === g.oid" (click)="reg.genderId = g.oid">{{ g.name }}</button>
+                  }
+                </span>
+              </label>
+              <label>{{ 'Nationality' | t }}
+                <select class="form-select" [(ngModel)]="reg.nationalityId">
+                  @for (o of nationalities(); track o.oid) { <option [ngValue]="o.oid">{{ o.name }}</option> }
+                </select>
+              </label>
+            </div>
+            @if (regError()) { <div class="bp-error"><i class="ri-error-warning-line"></i>{{ regError() }}</div> }
+            <div class="bp-reg__foot">
+              <button type="button" class="btn btn-primary btn-sm" (click)="saveRegister()" [disabled]="regSaving()">
+                @if (regSaving()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                {{ 'Save & select patient' | t }}
+              </button>
+            </div>
+          </div>
+        }
+      </section>
+
+      <!-- ================= 2. Doctor & time ================= -->
+      <section class="bp-sec" [class.done]="!!selectedSlot()">
+        <div class="bp-sec__title"><span class="bp-num">2</span>{{ 'Doctor & time' | t }}</div>
+
+        <ng-select class="bp-select" [items]="doctorOptions()" bindValue="id" bindLabel="label" [clearable]="false"
+          [ngModel]="doctorId()" (ngModelChange)="setDoctor($event)" groupBy="specialty" [placeholder]="'Choose a doctor' | t"
+          [notFoundText]="'No results' | t" [searchFn]="doctorSearchFn">
+          <ng-template ng-optgroup-tmp let-item="item"><span class="bp-optgroup">{{ item.specialty }}</span></ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            <span class="bp-opt">
+              <span class="bp-avatar bp-avatar--xs" [class.f]="item.gender === 'Female'">{{ item.initials }}</span>
+              <span>{{ item.label }} <small>· {{ item.branch }}@if (item.fee) { · {{ item.fee }} {{ 'SAR' | t }}}</small></span>
+            </span>
+          </ng-template>
+          <ng-template ng-label-tmp let-item="item">
+            <span class="bp-opt">
+              <span class="bp-avatar bp-avatar--xs" [class.f]="item.gender === 'Female'">{{ item.initials }}</span>
+              <span>{{ item.label }} <small>· {{ item.specialty }} · {{ item.branch }}</small></span>
+            </span>
+          </ng-template>
+        </ng-select>
+
+        <!-- date strip -->
+        <div class="bp-strip">
+          <button type="button" class="bp-strip__nav" (click)="shiftStrip(-7)" [attr.aria-label]="'Earlier' | t"><i class="ri-arrow-left-s-line"></i></button>
+          <div class="bp-strip__days">
+            @for (d of stripDays(); track d.ds) {
+              <button type="button" class="bp-day" [class.active]="d.ds === date()" [class.today]="d.isToday"
+                [class.off]="!d.works" [class.leave]="!!d.leave" [disabled]="!d.works" (click)="setDate(d.ds)"
+                [title]="d.leave ? (d.leave | t) : d.works ? '' : ('Doctor not working' | t)">
+                <span class="bp-day__dow">{{ d.dow }}</span>
+                <span class="bp-day__num">{{ d.num }}</span>
+                <span class="bp-day__dot"></span>
+              </button>
+            }
+          </div>
+          <button type="button" class="bp-strip__nav" (click)="shiftStrip(7)" [attr.aria-label]="'Later' | t"><i class="ri-arrow-right-s-line"></i></button>
+        </div>
+
+        <!-- slots -->
+        <div class="bp-slots">
+          <div class="bp-slots__head">
+            <strong>{{ fmtShortDate(date() + 'T00:00:00') }}</strong>
+            @if (dayLoading()) { <span class="spinner-border spinner-border-sm text-primary"></span> }
+            @else if (daySlots().length) { <span class="bp-pill" [class.zero]="!freeCount()">{{ '{n} free' | t: { n: freeCount() } }}</span> }
+          </div>
+          @for (g of slotGroups(); track g.key) {
+            <div class="bp-slots__group">
+              <span class="bp-slots__label"><i [class]="g.icon"></i>{{ g.key | t }}</span>
+              <div class="bp-slots__grid">
+                @for (s of g.slots; track s.time) {
+                  <button type="button" class="bp-slot bp-slot--{{ s.state }}" [class.active]="s.time === slotTime() && s.state === 'free'"
+                    [disabled]="s.state !== 'free'" (click)="pickSlot(s)"
+                    [title]="(s.state === 'booked' ? 'Already booked' : s.state === 'blocked' ? 'Doctor unavailable' : s.state === 'past' ? 'Time has passed' : 'Available') | t">
+                    {{ fmtClock(s.start) }}
+                  </button>
+                }
+              </div>
+            </div>
+          } @empty {
+            @if (!dayLoading()) {
+              <p class="bp-hint mb-0"><i class="ri-calendar-close-line"></i> {{ (doctor() ? 'The doctor has no clinic on this day — pick another date.' : 'Choose a doctor to see free times.') | t }}</p>
+            }
+          }
+          @if (daySlots().length && !freeCount() && !dayLoading()) {
+            <p class="bp-hint mb-0"><i class="ri-information-line"></i> {{ 'This day is fully booked — try another date.' | t }}</p>
+          }
+        </div>
+      </section>
+
+      <!-- ================= 3. Visit ================= -->
+      <section class="bp-sec">
+        <div class="bp-sec__title"><span class="bp-num">3</span>{{ 'Visit details' | t }}</div>
+        <div class="bp-seg bp-seg--block">
+          @for (vt of visitTypes; track vt) {
+            <button type="button" [class.active]="type() === vt" (click)="setType(vt)">
+              {{ vt | t }}@if (vt === suggestedType() && patient()) { <i class="ri-sparkling-line" [title]="'Suggested from history' | t"></i> }
+            </button>
+          }
+        </div>
+        <input class="form-control mt-2" maxlength="255" [ngModel]="reason() | t" (ngModelChange)="reason.set($event)" [placeholder]="'Reason for visit (optional)' | t" />
+        <div class="bp-chips">
+          @for (r of quickReasons; track r) {
+            <button type="button" [class.active]="reason() === r" (click)="reason.set(r)">{{ r | t }}</button>
+          }
+        </div>
+        <label class="bp-check">
+          <input type="checkbox" [ngModel]="confirmed()" (ngModelChange)="confirmed.set($event)" />
+          <span>{{ 'Patient confirmed attendance' | t }} <small>{{ '(saves as Confirmed)' | t }}</small></span>
+        </label>
+      </section>
+    </div>
+
+    <!-- ================= Footer ================= -->
+    <footer class="bp__foot">
+      <div class="bp-summary">
+        @if (selectedSlot(); as s) {
+          <strong>{{ fmtShortDate(s.start) }} · {{ fmtClock(s.start) }}</strong>
+          <span>{{ doctorName(s.doctorId) }} · {{ '{n} min' | t: { n: (s.end.getTime() - s.start.getTime()) / 60000 } }}@if (doctor()?.fee) { · {{ doctor()?.fee }} {{ 'SAR' | t }}}</span>
+        } @else {
+          <strong class="text-muted">{{ 'No time selected' | t }}</strong>
+          <span>{{ (patient() ? 'Pick a free time above' : 'Start with the patient') | t }}</span>
+        }
+      </div>
+      @if (error()) { <div class="bp-error bp-error--foot"><i class="ri-error-warning-line"></i>{{ error() }}</div> }
+      <div class="bp__foot-actions">
+        <button type="button" class="btn btn-light" (click)="close()">{{ 'Cancel' | t }}</button>
+        <button type="button" class="btn btn-primary" (click)="book()" [disabled]="!canBook()">
+          @if (saving()) { <span class="spinner-border spinner-border-sm me-1"></span> } @else { <i class="ri-check-line me-1"></i> }
+          {{ 'Book' | t }}
+        </button>
+      </div>
+    </footer>
+  }
+</aside>

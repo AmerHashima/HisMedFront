@@ -221,7 +221,12 @@ export class AppStateService {
     html?.setAttribute('data-vertical-style','overlay');
     this.stateSubject.next(this.initialState);
     this.updateStateAndEmit(this.initialState);
+    // Clear the template's UI settings but keep the HIS session (token, user, remembered username);
+    // a plain localStorage.clear() here used to log the user out.
+    const keep = ['auth_token', 'auth_user', 'his_remember_username', 'his_lang'];
+    const saved = keep.map((k) => [k, localStorage.getItem(k)] as const);
     localStorage.clear();
+    saved.forEach(([k, v]) => v !== null && localStorage.setItem(k, v));
   }
 
   private updateStateAndEmit(state: any) {   

@@ -1,193 +1,250 @@
-<!-- <form
-  [formGroup]="form"
-  (ngSubmit)="onSubmit()"
-  class="d-flex flex-column gap-4 p-3"
->
-  <div class="row flex-wrap gy-2">
-    <div class="col-lg-3">
-      <spk-ng-select
-        formControlName="patientId"
-        label="Patient Id"
-        [options]="patients()"
-        bindLabel="fullNameEn"
-        bindValue="oid"
-        [multiple]="false"
-        placeholder="Choose Patient"
-        selectClass="form-control"
-      />
+<div class="his-book">
+  <!-- ===== Page head ===== -->
+  <div class="his-book__head">
+    <div>
+      <h4 class="his-book__title">{{ 'Book an appointment' | t }}</h4>
+      <p class="his-book__sub">{{ 'Choose a doctor, then pick any open slot on their calendar.' | t }}</p>
     </div>
-    <div class="col-lg-3">
-      <spk-ng-select
-        formControlName="doctorId"
-        label="Doctor Id"
-        [options]="doctors()"
-        bindLabel="doctorFullName"
-        bindValue="oid"
-        [multiple]="false"
-        placeholder="Choose Doctor"
-        selectClass="form-control"
-      />
-    </div>
-    <div class="col-lg-3">
-      <spk-flatpickr
-        formControlName="appointmentDate"
-        [enableTime]="true"
-        [dateFormat]="'Y-m-d H:i'"
-        placeholder="Choose Date"
-        label="Appointment Date"
-      ></spk-flatpickr>
-    </div>
-    <div class="col-lg-3">
-     <spk-ng-select
-        formControlName="appointmentType"
-        label="Appointment Type"
-        [options]="$any((appointmentTypes$ | async)?.lookupDetails ?? [])"
-        bindLabel="valueNameEn"
-        bindValue="valueNameEn"
-        [multiple]="false"
-        placeholder="Choose Status"
-        selectClass="form-control"
-      />
-    </div>
-    <div class="col-lg-3">
-      <spk-ng-select
-        formControlName="status"
-        label="Appointment Status"
-        [options]="$any((appointmentStatues$ | async)?.lookupDetails ?? [])"
-        bindLabel="valueNameEn"
-        bindValue="valueNameEn"
-        [multiple]="false"
-        placeholder="Choose Status"
-        selectClass="form-control"
-      />
-    </div>
-    <div class="col-lg-3">
-      <spk-ng-select
-        formControlName="branchId"
-        label="Branch Id"
-        [options]="$any(branches())"
-        bindLabel="name"
-        bindValue="oid"
-        [multiple]="false"
-        placeholder="Choose Branch"
-        selectClass="form-control"
-      />
-    </div>
-    <div class="col-lg-3">
-        <spk-ng-select
-        formControlName="reason"
-        label="Reason"
-        [options]="$any((appointmentReasons$ | async)?.lookupDetails ?? [])"
-        bindLabel="valueNameEn"
-        bindValue="valueNameEn"
-        [multiple]="false"
-        placeholder="Choose Reason"
-        selectClass="form-control"
-      />
+    <div class="his-book__head-actions">
+      <button type="button" class="btn btn-light his-btn-soft" (click)="back()">
+        <i class="ri-list-check-2"></i> {{ 'All appointments' | t }}
+      </button>
+      <button type="button" class="btn btn-primary his-btn-new" (click)="openNewBooking()" [disabled]="loading()">
+        <i class="ri-add-line"></i> {{ 'New appointment' | t }}
+      </button>
     </div>
   </div>
-  <div class="d-flex justify-content-end gap-2">
-    <app-button btnLabel="Cancel" [mainBtn]="false" (click)="cancel()" />
-    <app-button btnLabel="Save Appointment" buttonType="submit" />
-  </div>
-</form> -->
 
-<div class="card custom-card">
-  <div class="card-header">
-    <div class="card-title">Doctor Appointments</div>
-  </div>
+  @if (loadError()) {
+    <div class="alert alert-danger d-flex align-items-center gap-2"><i class="ri-error-warning-line fs-18"></i>{{ loadError() }}</div>
+  }
 
-  <div class="card-body">
-    <full-calendar [options]="calendarOptions"></full-calendar>
-  </div>
-</div>
-
-<!--
-<div class="container py-3">
-
-  <div class="card custom-card mb-3">
-    <div class="card-body row g-2">
-
-      <div class="col-md-4">
-        <spk-ng-select
-          label="Doctor"
-          [options]="doctors()"
-          bindLabel="username"
-          bindValue="oid"
-          formControlName="doctorId"
-          (change)="selectDoctor($event)"
-          placeholder="Select Doctor"
-        />
+  <div class="his-book__grid">
+    <!-- ===== Doctors ===== -->
+    <aside class="his-card his-docs">
+      <div class="his-docs__filters">
+        <div class="his-input-icon">
+          <i class="ri-search-line"></i>
+          <input class="form-control" type="search" placeholder="Search doctor or specialty"
+            [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search doctors" />
+        </div>
+        <div class="his-docs__selects">
+          <spk-ng-select
+            id="appt-specialty-filter"
+            [options]="specialtyOptions()"
+            [ngModel]="specialtyFilter()"
+            (ngModelChange)="specialtyFilter.set($event ?? [])"
+            [multiple]="true"
+            [closeOnSelect]="false"
+            [placeholder]="'All specialties' | t"
+            [notFoundText]="'No results' | t"
+            [hideSelected]="false"
+            [additionalProperties]="{ 'aria-label': 'Specialty' }"
+          />
+          <spk-ng-select
+            id="appt-branch-filter"
+            [options]="branchOptions()"
+            [ngModel]="branchFilter()"
+            (ngModelChange)="branchFilter.set($event ?? [])"
+            [multiple]="true"
+            [closeOnSelect]="false"
+            [placeholder]="'All branches' | t"
+            [notFoundText]="'No results' | t"
+            [hideSelected]="false"
+            [additionalProperties]="{ 'aria-label': 'Branch' }"
+          />
+        </div>
       </div>
 
-      <div class="col-md-3">
-        <spk-flatpickr
-          label="Date"
-          [enableTime]="false"
-          [dateFormat]="'Y-m-d'"
-          (change)="selectDate($event)"
-        />
+      <div class="his-docs__count">
+        <span>{{ filteredDoctors().length }} {{ 'doctors' | t }}</span>
+        @if (rangeTitle()) { <span class="text-muted">· {{ rangeTitle() }}</span> }
+        @if (doctorGroups().length > 1 && !search().trim()) {
+          <button type="button" class="his-docs__toggle-all" (click)="toggleAllGroups()">
+            <i [class]="allGroupsCollapsed() ? 'ri-expand-up-down-line' : 'ri-contract-up-down-line'"></i>
+            {{ (allGroupsCollapsed() ? 'Expand all' : 'Collapse all') | t }}
+          </button>
+        }
       </div>
 
-    </div>
+      <div class="his-docs__list">
+        @if (loading()) {
+          @for (i of [1, 2, 3, 4, 5]; track i) { <div class="his-doc his-doc--skeleton"></div> }
+        }
+        @for (g of doctorGroups(); track g.key) {
+          <div class="his-docs__group">
+            <button type="button" class="his-docs__group-head" [class.open]="isGroupOpen(g.key)"
+              (click)="toggleGroup(g.key)" [attr.aria-expanded]="isGroupOpen(g.key)">
+              <i class="ri-arrow-down-s-line his-docs__chevron"></i>
+              <span class="his-docs__group-name">{{ g.label }}</span>
+              <span class="his-docs__group-count">{{ g.doctors.length }}</span>
+            </button>
+            @if (isGroupOpen(g.key)) {
+              @for (d of g.doctors; track d.id) {
+                <button type="button" class="his-doc" [class.active]="d.id === selectedDoctorId()" (click)="selectDoctor(d.id)">
+                  <span class="his-doc__avatar" [class.f]="d.gender === 'Female'">{{ d.initials }}</span>
+                  <span class="his-doc__main">
+                    <span class="his-doc__name">{{ 'Doctor title' | t }} {{ doctorDisplayName(d) }}</span>
+                    <span class="his-doc__meta"><i class="ri-hospital-line"></i> {{ d.branch | t }}</span>
+                    <span class="his-doc__days" aria-label="Working days">
+                      @for (dow of weekOrder; track dow) {
+                        <span class="his-doc__day" [class.on]="workDays(d).has(dow)" [title]="dayLabel(dow)">{{ dayLabel(dow) }}</span>
+                      }
+                      @if (d.blocks.length) { <span class="his-doc__hours">{{ hoursSummary(d) }}</span> }
+                      @else { <span class="his-doc__hours text-muted">{{ 'No schedule' | t }}</span> }
+                    </span>
+                  </span>
+                  @if (doctorLoad()[d.id]; as load) {
+                    <span class="his-doc__load" [class.zero]="!load.free">
+                      <strong>{{ load.free }}</strong><small>{{ 'free' | t }}</small>
+                    </span>
+                  }
+                </button>
+              }
+            }
+          </div>
+        } @empty {
+          @if (!loading()) {
+            <div class="his-empty"><i class="ri-stethoscope-line"></i><span>No doctors match these filters.</span></div>
+          }
+        }
+      </div>
+    </aside>
+
+    <!-- ===== Calendar ===== -->
+    <section class="his-card his-cal">
+      @if (selectedDoctor(); as d) {
+        <div class="his-cal__doctor">
+          <span class="his-doc__avatar his-doc__avatar--lg" [class.f]="d.gender === 'Female'">{{ d.initials }}</span>
+          <div class="his-cal__doctor-text">
+            <h5>{{ 'Doctor title' | t }} {{ doctorDisplayName(d) }}</h5>
+            <span>{{ doctorSpecialty(d) | t }} · {{ d.branch | t }}@if (d.years) { · {{ d.years }} {{ 'yrs exp.' | t }} }@if (d.fee) { · {{ d.fee }} {{ 'SAR' | t }} }</span>
+          </div>
+          <div class="his-cal__stats">
+            <div class="his-stat"><strong>{{ stats().free }}</strong><span>{{ 'Free slots' | t }}</span></div>
+            <div class="his-stat"><strong>{{ stats().upcoming }}</strong><span>{{ 'Booked' | t }}</span></div>
+            <div class="his-stat"><strong>{{ stats().completed }}</strong><span>{{ 'Completed' | t }}</span></div>
+            <div class="his-stat"><strong>{{ stats().missed }}</strong><span>{{ 'Cancelled / no-show' | t }}</span></div>
+          </div>
+        </div>
+      }
+
+      <div class="his-cal__toolbar">
+        <div class="btn-group his-nav" role="group" aria-label="Navigate">
+          <button type="button" class="btn" (click)="prev()" aria-label="Previous"><i class="ri-arrow-left-s-line"></i></button>
+          <button type="button" class="btn" (click)="today()">{{ 'Today' | t }}</button>
+          <button type="button" class="btn" (click)="next()" aria-label="Next"><i class="ri-arrow-right-s-line"></i></button>
+        </div>
+        <h6 class="his-cal__range">{{ rangeTitle() }}
+          @if (apptLoading()) { <span class="spinner-border spinner-border-sm text-primary ms-2" role="status"></span> }
+        </h6>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <button type="button" class="btn btn-primary his-btn-next" (click)="goToNextAvailable()" [disabled]="!selectedDoctor()">
+            <i class="ri-flashlight-line"></i> {{ 'Next available' | t }}
+          </button>
+          <div class="his-seg" role="tablist">
+            <button type="button" [class.active]="view() === 'timeGridDay'" (click)="setView('timeGridDay')">{{ 'Day' | t }}</button>
+            <button type="button" [class.active]="view() === 'timeGridWeek'" (click)="setView('timeGridWeek')">{{ 'Week' | t }}</button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="his-legend" aria-label="Legend">
+        <li><span class="his-legend__sw his-legend__sw--free"></span>{{ 'Available — click to book' | t }}</li>
+        @for (k of ['Scheduled', 'Confirmed', 'Completed', 'No Show', 'Cancelled']; track k) {
+          <li class="his-chip his-chip--{{ statusMeta[k].cls }}"><i [class]="statusMeta[k].icon"></i>{{ statusMeta[k].label | t }}</li>
+        }
+        <li><span class="his-legend__sw his-legend__sw--exc"></span>{{ 'Leave / blocked' | t }}</li>
+        <li class="ms-auto">
+          <label class="his-toggle">
+            <input type="checkbox" [ngModel]="showCancelled()" (ngModelChange)="showCancelled.set($event)" />
+            <span>{{ 'Show cancelled' | t }}</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="his-cal__body" [class.is-loading]="loading()" [style.--slot-h.px]="rowPx()" [class.his-cal__body--compact]="rowPx() <= 30">
+        @if (!loading()) {
+          <full-calendar [options]="calendarOptions"></full-calendar>
+        } @else {
+          <div class="his-cal__placeholder"><span class="spinner-border text-primary"></span><span>{{ 'Loading schedules…' | t }}</span></div>
+        }
+      </div>
+    </section>
   </div>
 
+  <!-- ===== New appointment panel ===== -->
+  @if (bookingPreset(); as preset) {
+    <app-booking-panel [doctors]="doctors()" [patients]="patients()" [exceptions]="exceptions()"
+      [knownAppointments]="appointments()" [preset]="preset"
+      (booked)="onBooked($event)" (patientCreated)="onPatientCreated($event)" (closed)="onBookingClosed()" />
+  }
 
-  <div class="card custom-card">
+  <!-- ===== Appointment details ===== -->
+  @if (details()) {
+    <div class="his-drawer-backdrop" (click)="closeDrawers()"></div>
+  }
 
-    <div class="card-header">
-      <h6 class="mb-0">Available Time Slots</h6>
-    </div>
+  @if (details(); as a) {
+    <aside class="his-drawer" role="dialog" [attr.aria-label]="'Appointment details' | t">
+      <div class="his-drawer__head">
+        <div>
+          <span class="his-drawer__eyebrow">{{ 'Appointment' | t }}</span>
+          <h5>{{ appointmentDate(a.appointmentDate) }}</h5>
+        </div>
+        <button type="button" class="his-x" (click)="closeDrawers()" [attr.aria-label]="'Close' | t"><i class="ri-close-line"></i></button>
+      </div>
 
-    <div class="card-body">
+      <div class="his-drawer__body">
+        @let m = meta(a.status);
+        <span class="his-chip his-chip--lg his-chip--{{ m.cls }}"><i [class]="m.icon"></i>{{ m.label | t }}</span>
 
-      <div class="slot-grid">
+        <div class="his-pcard">
+          <span class="his-pcard__avatar">{{ initials(a.patientName) }}</span>
+          <div>
+            <strong>{{ a.patientName }}</strong>
+            <span>{{ a.patientMRN }}</span>
+          </div>
+        </div>
 
-        <button
-          *ngFor="let slot of slots()"
-          class="slot-btn"
-          [class.selected]="slot === selectedSlot()"
-          [class.booked]="slot.booked"
-          (click)="selectSlot(slot)"
-        >
-          {{ slot.time }}
+        <dl class="his-dl">
+          <dt>{{ 'Doctor' | t }}</dt><dd>{{ 'Doctor title' | t }} {{ doctorDisplayName(selectedDoctor()) }} <small>· {{ doctorSpecialty(selectedDoctor()) | t }}</small></dd>
+          <dt>{{ 'Visit type' | t }}</dt><dd>{{ (a.appointmentType | t) || '—' }}</dd>
+          <dt>{{ 'Reason' | t }}</dt><dd>{{ (a.reason | t) || '—' }}</dd>
+          <dt>{{ 'Branch' | t }}</dt><dd>{{ (a.branchName | t) || '—' }}</dd>
+        </dl>
+
+        @if (a.status !== 'Cancelled' && a.status !== 'Completed' && a.status !== 'No Show') {
+          <label class="his-label">{{ 'Update status' | t }}</label>
+          <div class="his-actions-grid">
+            @if (a.status === 'Scheduled') {
+              <button type="button" class="his-act his-act--confirmed" (click)="setStatus(a, 'Confirmed')" [disabled]="saving()">
+                <i class="ri-checkbox-circle-line"></i>{{ 'Confirm' | t }}
+              </button>
+            }
+            <button type="button" class="his-act his-act--completed" (click)="setStatus(a, 'Completed')" [disabled]="saving()">
+              <i class="ri-check-double-line"></i>{{ 'Mark completed' | t }}
+            </button>
+            @if (isPast(a)) {
+              <button type="button" class="his-act his-act--noshow" (click)="setStatus(a, 'No Show')" [disabled]="saving()">
+                <i class="ri-user-unfollow-line"></i>{{ 'No show' | t }}
+              </button>
+            }
+            <button type="button" class="his-act his-act--cancelled" (click)="setStatus(a, 'Cancelled')" [disabled]="saving()">
+              <i class="ri-close-circle-line"></i>{{ 'Cancel appointment' | t }}
+            </button>
+          </div>
+        } @else {
+          <p class="text-muted fs-12 mb-0"><i class="ri-information-line"></i> {{ 'This appointment is closed; book a new slot to see the patient again.' | t }}</p>
+        }
+      </div>
+
+      <div class="his-drawer__foot">
+        <button type="button" class="btn btn-light" (click)="closeDrawers()">{{ 'Close' | t }}</button>
+        <button type="button" class="btn btn-primary" (click)="openNewBooking(a.patientId)">
+          <i class="ri-calendar-schedule-line me-1"></i> {{ 'Book another visit' | t }}
         </button>
-
       </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="card custom-card mt-3">
-
-    <div class="card-header">
-      <h6 class="mb-0">Patient Information</h6>
-    </div>
-
-    <div class="card-body row g-2">
-
-      <div class="col-md-4">
-        <spk-ng-select
-          label="Patient"
-          [options]="patients()"
-          bindLabel="name"
-          bindValue="oid"
-          formControlName="patientId"
-          placeholder="Select Patient"
-        />
-      </div>
-
-      <div class="col-md-4 d-flex align-items-end">
-        <app-button
-          btnLabel="Book Appointment"
-          (click)="bookAppointment()"
-        />
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->
+    </aside>
+  }
+</div>

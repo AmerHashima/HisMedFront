@@ -7,7 +7,7 @@ import { ToggleBtnComponent } from 'src/app/common/toggle-btn/toggle-btn.compone
 import { Branch } from 'src/app/Hospital/models/branch';
 import { BranchStore } from 'src/app/Hospital/Store/Branch/branch.store';
 import { LookupService } from 'src/app/common/service/lookup.service';
-import { SpkNgSelectComponent } from 'src/app/@spk/spk-ng-select/spk-ng-select.component';
+import { SpkNgSelectComponent } from 'src/app/common/spk-ng-select/spk-ng-select.component';
 import { AsyncPipe } from '@angular/common';
 
 @Component({

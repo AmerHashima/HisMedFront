@@ -6,8 +6,8 @@ const routes: Routes = [
       path: '',
       children: [
           {
-              path: 'signin', title:"Valex - Signin",
-              loadComponent: () => import('./sign-in/sign-in.component').then(m => m.SignInComponent)
+              // The real HIS sign-in lives at /login (AuthenticationComponent)
+              path: 'signin', redirectTo: '/login', pathMatch: 'full'
           },
           {
               path: 'sign-up', title:"Valex - Sign Up",

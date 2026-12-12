@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'http://50.6.228.16:5000/api',
+  baseUrl: 'http://localhost:5236/api',
   firebase: {
     apiKey: '********************************',
     authDomain: '********************************',

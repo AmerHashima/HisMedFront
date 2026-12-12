@@ -1,324 +1,310 @@
-<!-- src\app\components\dashboard\dashboard\dashboard.component.html -->
-
-<div
-  class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb"
->
-  <div>
-    <h4 class="mb-0">Hi, Welcome back!</h4>
-    <p class="mb-0 text-muted">Sales monitoring dashboard template.</p>
-    <p class="mb-0 text-muted">hallo my team we need you to deploy this project</p>
-  </div>
-  <div class="main-dashboard-header-right">
-    <div>
-      <label class="fs-13 text-muted">Customer Ratings</label>
-      <div class="main-star">
-        <i class="bi bi-star-fill fs-13 text-warning me-1"></i>
-        <i class="bi bi-star-fill fs-13 text-warning me-1"></i>
-        <i class="bi bi-star-fill fs-13 text-warning me-1"></i>
-        <i class="bi bi-star-fill fs-13 text-warning me-1"></i>
-        <i class="bi bi-star-fill fs-13 text-muted op-8 me-1"></i>
-        <span>(14,873)</span>
-      </div>
-    </div>
-    <div>
-      <label class="fs-13 text-muted">Online Sales</label>
-      <h5 class="mb-0 fw-semibold">563,275</h5>
-    </div>
-    <div>
-      <label class="fs-13 text-muted">Offline Sales</label>
-      <h5 class="mb-0 fw-semibold">783,675</h5>
-    </div>
-  </div>
-</div>
-<!-- End Page Header -->
-
-<!-- row -->
-<div class="row">
-  @for (card of cards; track $index) {
-  <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
-    <spk-dashboard-card
-      [label]="card.label"
-      [amount]="card.amount"
-      [comparisonText]="card.comparisonText"
-      [change]="card.change"
-      [icon]="card.icon"
-      [bgClass]="card.bgClass"
-      [isPositive]="card.isPositive"
-      [chartId]="card.chartId"
-      [chartOptions]="card.chartOptions"
-    ></spk-dashboard-card>
-  </div>
-}
-</div>
-
-<!-- row closed -->
-
-<!-- row opened -->
-<div class="row">
-  <div class="col-md-12 col-lg-12 col-xl-7">
-    <div class="card">
-      <div class="card-header pb-0">
-        <div class="d-flex justify-content-between">
-          <h4 class="card-title mb-0">Order status</h4>
-          <spk-dropdowns [Customclass]="'dropdown'" [Icon]="true" [IconClass]="'fe fe-more-horizontal'"
-          [class]="'btn btn-icon btn-sm btn-light bg-transparent rounded-pill no-caret'" [Menuclass]="'dropdown-menu'">
-            <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);">Action</a>
-            <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);"
-              >Another Action</a
-            >
-            <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);"
-              >Something Else Here</a
-            >
-          </spk-dropdowns>
-        </div>
-        <p class="fs-12 text-muted mb-0">
-          Order Status and Tracking. Track your order from ship date to arrival.
-          To begin, enter your order number.
-        </p>
-      </div>
-      <div class="card-body pb-1">
-        <div class="total-revenue">
-          <div>
-            <h4>120,750</h4>
-            <label><span class="bg-primary"></span>success</label>
-          </div>
-          <div>
-            <h4>56,108</h4>
-            <label><span class="bg-danger"></span>Pending</label>
-          </div>
-          <div>
-            <h4>32,895</h4>
-            <label><span class="bg-warning"></span>Failed</label>
-          </div>
-        </div>
-        <div id="Sales-bar" class="sales-bar mt-4">
-          <spk-apexcharts [chartOptions]="statusData"></spk-apexcharts>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-12 col-xl-5">
-    <div class="card card-dashboard-map-one">
-      <h4 class="card-title">Sales Revenue by Customers in USA</h4>
-      <p class="fs-12 text-muted">
-        Sales Performance of all states in the United States.
-      </p>
-      <div id="us-map1" class="pt-1" leaflet [leafletOptions]="options1"></div>
-    </div>
-  </div>
-</div>
-<!-- row closed -->
-
-<!-- row opened -->
-<div class="row">
-  <div class="col-xl-4 col-md-12 col-lg-12">
-    <div class="card overflow-hidden">
-      <div class="card-header pb-1">
-        <h3 class="card-title mb-2">Recent Customers</h3>
-        <p class="fs-12 mb-0 text-muted">
-          A customer is an individual or business that purchases the goods
-          service has evolved to include real-time
-        </p>
-      </div>
-      <div class="card-body p-0 customers mt-1">
-        <div class="list-group list-lg-group list-group-flush">
-          @for (user of users; track $index) {
-          <div class="list-group-item list-group-item-action" [class.br-t-1]="user !== users[0]">
-            <div class="d-flex">
-              <img
-                class="avatar avatar-md rounded-circle my-auto me-3"
-                [src]="user.image"
-                alt="Image description"
-              />
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center">
-                  <div class="mt-1">
-                    <h5 class="mb-1 fs-15">{{ user.name }}</h5>
-                    <p class="mb-0 fs-13 text-muted">
-                      User ID: {{ user.userId }}
-                      <span [ngClass]="user.statusClass" class="ms-2 d-inline-block">{{ user.status }}</span>
-                    </p>
-                  </div>
-                  <div class="ms-auto w-45 fs-16 mt-2">
-                    <div class="w-100 recent-customers-charts">
-                      <spk-apexcharts [chartOptions]="user.chartOptions"></spk-apexcharts>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="his-dash">
+  <!-- ================= Welcome banner ================= -->
+  <section class="his-hero">
+    <div class="his-hero__text">
+      <span class="his-hero__date"><i class="ri-calendar-2-line"></i> {{ today | date: 'EEEE, d MMMM y' }}</span>
+      <h1>{{ greeting | t }}، {{ userName }}</h1>
+      <p>
+        Here is what is happening across your hospital today
+        @if (!loading && !apiError) {
+          — <strong>{{ kpi.todayAppts }}</strong> appointments scheduled and
+          <strong>{{ bedPct }}%</strong> of beds occupied.
         }
-        </div>
-
-      </div>
+      </p>
     </div>
-  </div>
-  <div class="col-xl-4 col-md-12 col-lg-6">
-    <div class="card">
-      <div class="card-header pb-1">
-        <h3 class="card-title mb-2">Sales Activity</h3>
-        <p class="fs-12 mb-0 text-muted">
-          Sales activities are the tactics that salespeople use to achieve their
-          goals and objective
-        </p>
+    <div class="his-hero__actions">
+      <a routerLink="/patients/create" class="his-action his-action--solid"><i class="ri-user-add-line"></i> New patient</a>
+      <a routerLink="/hospital/appointments" class="his-action"><i class="ri-calendar-event-line"></i> Appointments</a>
+      <a routerLink="/doctors/schedules" class="his-action"><i class="ri-time-line"></i> Doctor schedules</a>
+    </div>
+    <svg class="his-hero__ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 H140 L155 40 L165 18 L178 66 L190 8 L202 52 L212 40 H330 L345 40 L355 22 L368 62 L380 12 L392 50 L402 40 H600" />
+    </svg>
+  </section>
+
+  @if (apiError) {
+    <div class="his-banner-error" role="alert">
+      <i class="ri-wifi-off-line"></i>
+      Could not reach the HIS API – live widgets are empty. Check that the backend is running.
+    </div>
+  }
+
+  <!-- ================= KPI tiles ================= -->
+  <section class="his-kpis">
+    <article class="his-kpi">
+      <span class="his-kpi__icon ic-blue"><i class="ri-calendar-check-line"></i></span>
+      <div class="his-kpi__body">
+        <span class="his-kpi__label">Today's appointments <em class="tag tag--live">Live</em></span>
+        <strong class="his-kpi__value">{{ loading ? '–' : kpi.todayAppts }}</strong>
+        <span class="his-kpi__meta">{{ kpi.todayDone }} completed · {{ kpi.todayPending }} waiting</span>
       </div>
-      <div class="product-timeline card-body pt-2 mt-1">
-        <ul class="timeline-1 mb-0">
-          @for (item of timelineItems; track $index) {
-          <li class="mt-0 {{item.marginBottom}}">
-            <i [class]="item.iconClass" class="product-icon"></i>
-            <span class="fw-medium mb-4 fs-14">{{ item.title }}</span>
-            <a href="javascript:void(0);" class="float-end fs-11 text-muted">{{ item.timeAgo }}</a>
-            <p class="mb-0 text-muted fs-12">{{ item.description }}</p>
+    </article>
+
+    <article class="his-kpi">
+      <span class="his-kpi__icon ic-teal"><i class="ri-user-heart-line"></i></span>
+      <div class="his-kpi__body">
+        <span class="his-kpi__label">Registered patients <em class="tag tag--live">Live</em></span>
+        <strong class="his-kpi__value">{{ loading ? '–' : (kpi.patients | number) }}</strong>
+        <span class="his-kpi__meta">Across all branches</span>
+      </div>
+    </article>
+
+    <article class="his-kpi">
+      <span class="his-kpi__icon ic-violet"><i class="ri-stethoscope-line"></i></span>
+      <div class="his-kpi__body">
+        <span class="his-kpi__label">Active doctors <em class="tag tag--live">Live</em></span>
+        <strong class="his-kpi__value">{{ loading ? '–' : kpi.doctors }}</strong>
+        <span class="his-kpi__meta">{{ kpi.totalAppts }} appointments on record</span>
+      </div>
+    </article>
+
+    <article class="his-kpi">
+      <span class="his-kpi__icon ic-orange"><i class="ri-hotel-bed-line"></i></span>
+      <div class="his-kpi__body">
+        <span class="his-kpi__label">Bed occupancy <em class="tag">Sample</em></span>
+        <strong class="his-kpi__value">{{ bedPct }}%</strong>
+        <span class="his-kpi__meta">{{ beds.occupied }} of {{ beds.total }} beds in use</span>
+      </div>
+      <div class="his-kpi__meter" role="img" [attr.aria-label]="bedPct + '% of beds occupied'">
+        <span [style.width.%]="bedPct"></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= Visits trend + appointment status ================= -->
+  <section class="his-grid his-grid--8-4">
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Patient visits <em class="tag">Sample data</em></h2>
+          <p>Outpatient and emergency visits, last 14 days</p>
+        </div>
+        <div class="his-seg" role="tablist" aria-label="View">
+          <button type="button" disabled title="Chart view is temporarily unavailable"><i class="ri-line-chart-line"></i> Chart</button>
+          <button type="button" [class.on]="showVisitsTable" (click)="showVisitsTable = true"><i class="ri-table-line"></i> Table</button>
+        </div>
+      </header>
+      @if (!showVisitsTable) {
+        <apx-chart
+          [series]="visitsChart.series"
+          [chart]="visitsChart.chart"
+          [colors]="visitsChart.colors"
+          [stroke]="visitsChart.stroke"
+          [fill]="visitsChart.fill"
+          [dataLabels]="visitsChart.dataLabels"
+          [markers]="visitsChart.markers"
+          [grid]="visitsChart.grid"
+          [xaxis]="visitsChart.xaxis"
+          [yaxis]="visitsChart.yaxis"
+          [legend]="visitsChart.legend"
+          [tooltip]="visitsChart.tooltip"
+        ></apx-chart>
+      } @else {
+        <div class="his-table-wrap his-table-wrap--scroll">
+          <table class="his-table">
+            <thead><tr><th>Day</th><th class="num">Outpatient</th><th class="num">Emergency</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              @for (d of visitDays; track d; let i = $index) {
+                <tr>
+                  <td>{{ d }}</td>
+                  <td class="num">{{ visitSeries[0].data[i] }}</td>
+                  <td class="num">{{ visitSeries[1].data[i] }}</td>
+                  <td class="num"><strong>{{ visitSeries[0].data[i] + visitSeries[1].data[i] }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </article>
+
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Appointments by status <em class="tag tag--live">Live</em></h2>
+          <p>{{ kpi.totalAppts }} appointments on record</p>
+        </div>
+      </header>
+      @if (loading) {
+        <div class="his-skeleton" style="height: 14px"></div>
+      } @else if (kpi.totalAppts === 0) {
+        <p class="his-empty">No appointments yet.</p>
+      } @else {
+        <div class="his-stack" role="img" aria-label="Appointments by status">
+          @for (s of statusSlices; track s.key) {
+            @if (s.count > 0) {
+              <span class="his-stack__seg" [style.flex-grow]="s.count" [style.background]="s.color"
+                [attr.data-tip]="s.label + ': ' + s.count + ' (' + s.pct + '%)'"></span>
+            }
+          }
+        </div>
+        <ul class="his-legend">
+          @for (s of statusSlices; track s.key) {
+            <li [class.muted]="s.count === 0">
+              <span class="dot" [style.background]="s.color"></span>
+              <span class="name">{{ s.label | t }}</span>
+              <span class="val">{{ s.count }}</span>
+              <span class="pct">{{ s.pct }}%</span>
+            </li>
+          }
+        </ul>
+      }
+    </article>
+  </section>
+
+  <!-- ================= Upcoming appointments + alerts ================= -->
+  <section class="his-grid his-grid--8-4">
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Upcoming appointments <em class="tag tag--live">Live</em></h2>
+          <p>Next visits from today onwards</p>
+        </div>
+        <a routerLink="/hospital/appointments" class="his-link">View all <i class="ri-arrow-right-s-line"></i></a>
+      </header>
+      <div class="his-table-wrap">
+        <table class="his-table">
+          <thead>
+            <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            @if (loading) {
+              @for (i of [1, 2, 3, 4]; track i) {
+                <tr><td colspan="5"><div class="his-skeleton"></div></td></tr>
+              }
+            } @else {
+              @for (a of upcoming; track a.id) {
+                <tr>
+                  <td class="nowrap">
+                    <strong>{{ a.date | date: 'HH:mm' }}</strong>
+                    <small>{{ a.date | date: 'EEE d MMM' }}</small>
+                  </td>
+                  <td>
+                    <strong>{{ a.patient }}</strong>
+                    <small>{{ a.mrn }}</small>
+                  </td>
+                  <td>
+                    <strong>{{ a.doctor }}</strong>
+                    <small>{{ a.specialty }}</small>
+                  </td>
+                  <td><span class="his-type">{{ a.type | t }}</span></td>
+                  <td><span class="his-pill" [ngClass]="statusClass(a.status)">{{ a.status | t }}</span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5" class="his-empty">No upcoming appointments.</td></tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Clinical alerts <em class="tag">Sample data</em></h2>
+          <p>Items that need attention</p>
+        </div>
+      </header>
+      <ul class="his-alerts">
+        @for (al of alerts; track al.title) {
+          <li [ngClass]="'tone-' + al.tone">
+            <span class="his-alerts__icon"><i [class]="al.icon"></i></span>
+            <div>
+              <span class="his-alerts__label">{{ al.label | t }}</span>
+              <strong>{{ al.title | t }}</strong>
+              <small>{{ al.meta | t }}</small>
+            </div>
           </li>
         }
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="col-xl-4 col-md-12 col-lg-6">
-    <div class="card">
-      <div class="card-header pb-0">
-        <h3 class="card-title mb-2">Recent Orders</h3>
-        <p class="fs-12 mb-0 text-muted">
-          An order is an investor's instructions to a broker or brokerage firm
-          to purchase or sell
-        </p>
-      </div>
-      <div class="card-body sales-info pb-0 pt-0">
-        <div id="chart" class="ht-150 mb-0">
-          <spk-apexcharts [chartOptions]="orderData"></spk-apexcharts>
-        </div>
-        <div class="row sales-infomation pb-0 mb-0 mx-auto w-100">
-          <div class="col-md-6 col">
-            <p class="mb-0 d-flex">
-              <span class="legend bg-primary brround"></span>Delivered
-            </p>
-            <h3 class="mb-1">5238</h3>
-            <div class="d-flex">
-              <p class="text-muted">Last 6 months</p>
-            </div>
-          </div>
-          <div class="col-md-6 col">
-            <p class="mb-0 d-flex">
-              <span class="legend bg-info brround"></span>Cancelled
-            </p>
-            <h3 class="mb-1">3467</h3>
-            <div class="d-flex">
-              <p class="text-muted">Last 6 months</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-6">
-            <div class="d-flex align-items-center pb-2">
-              <p class="mb-0">Total Sales</p>
-            </div>
-            <h4 class="fw-bold mb-2">$7,590</h4>
-            <div class="progress progress-style progress-sm">
-              <div
-                class="progress-bar bg-primary-gradient"
-                style="width: 80%"
-                role="progressbar"
-                aria-valuenow="78"
-                aria-valuemin="0"
-                aria-valuemax="78"
-              ></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-4 mt-md-0">
-            <div class="d-flex align-items-center pb-2">
-              <p class="mb-0">Active Users</p>
-            </div>
-            <h4 class="fw-bold mb-2">$5,460</h4>
-            <div class="progress progress-style progress-sm">
-              <div
-                class="progress-bar bg-danger-gradient"
-                style="width: 45%"
-                role="progressbar"
-                aria-valuenow="45"
-                aria-valuemin="0"
-                aria-valuemax="45"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<!-- row close -->
+      </ul>
+    </article>
+  </section>
 
-<!-- row opened -->
-<div class="row">
-  <div class="col-md-12 col-lg-4 col-xl-4">
-    <div class="card top-countries-card">
-      <div class="card-header p-0">
-        <h6 class="card-title fs-13 mb-2">Your Top Countries</h6>
-        <span class="d-block mg-b-10 text-muted fs-12 mb-2"
-          >Sales performance revenue based by country</span
-        >
-      </div>
-      <div class="list-group border border-top-0">
-        <div class="list-group-item" id="br-t-0">
-          <p>United States</p>
-          <span>$1,671.10</span>
+  <!-- ================= Wards + staff + registrations ================= -->
+  <section class="his-grid his-grid--3">
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Ward occupancy <em class="tag">Sample data</em></h2>
+          <p>Occupied beds per ward · alert at {{ occupancyAlert }}%</p>
         </div>
-        <div class="list-group-item">
-          <p>Netherlands</p>
-          <span>$1,064.75</span>
-        </div>
-        <div class="list-group-item">
-          <p>United Kingdom</p>
-          <span>$1,055.98</span>
-        </div>
-        <div class="list-group-item">
-          <p>Canada</p>
-          <span>$1,045.49</span>
-        </div>
-        <div class="list-group-item">
-          <p>India</p>
-          <span>$1,930.12</span>
-        </div>
-        <div class="list-group-item border-bottom-0 mb-0">
-          <p>Australia</p>
-          <span>$1,042.00</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-12 col-lg-8 col-xl-8">
-    <div class="card card-table">
-      <div ngbDropdown class="card-header p-0 d-flex justify-content-between">
-        <h4 class="card-title mb-1">Your Most Recent Earnings</h4>
-        <spk-dropdowns [Customclass]="'dropdown'" [Icon]="true" [IconClass]="'fe fe-more-horizontal'"
-        [class]="'btn btn-icon btn-sm btn-light bg-transparent rounded-pill no-caret'" [Menuclass]="'dropdown-menu'">
-          <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);">Action</a>
-          <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);">Another Action</a>
-           <a ngbDropdownItem class="dropdown-item" href="javascript:void(0);">Something Else Here</a>
-           </spk-dropdowns>
-      </div>
-      <span class="fs-12 text-muted mb-3"
-        >This is your most recent earnings for today's date.</span
-      >
-      <div class="table-responsive country-table custom-country-table">
-        <spk-reusable-tables [columns]="ProductsHeader"  tableClass="table table-striped table-bordered mb-0 text-nowrap"  [showCheckbox]="false">
-         @for (row of tableData; track $index) {
-          <tr>
-            <td>{{ row.date }}</td>
-            <td class="fw-medium">{{ row.quantity }}</td>
-            <td class="fw-medium">{{ row.amount }}</td>
-            <td [ngClass]="{'text-danger': row.isNegative}" class="fw-medium">{{ row.change }}</td>
-          </tr>
+      </header>
+      <ul class="his-wards">
+        @for (w of wards; track w.name) {
+          <li>
+            <div class="his-wards__row">
+              <span class="name">{{ w.name | t }}</span>
+              <span class="val">
+                @if (wardTone(w); as tone) {
+                  <span class="his-flag" [ngClass]="'tone-' + tone">
+                    <i [class]="tone === 'critical' ? 'ri-error-warning-fill' : 'ri-alert-fill'"></i>
+                    {{ (tone === 'critical' ? 'Full' : 'High') | t }}
+                  </span>
+                }
+                {{ wardPct(w) }}%
+              </span>
+            </div>
+            <div class="his-wards__track" [attr.data-tip]="w.occupied + ' of ' + w.total + ' beds'">
+              <span class="bar" [style.width.%]="wardPct(w)"></span>
+              <span class="ref" [style.left.%]="occupancyAlert"></span>
+            </div>
+          </li>
         }
-        </spk-reusable-tables>
-      </div>
-    </div>
-  </div>
+      </ul>
+      <p class="his-note"><span class="ref-key"></span> Capacity alert {{ occupancyAlert }}%</p>
+    </article>
+
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Medical staff <em class="tag tag--live">Live</em></h2>
+          <p>{{ kpi.doctors }} active doctors</p>
+        </div>
+        <a routerLink="/doctors" class="his-link">All <i class="ri-arrow-right-s-line"></i></a>
+      </header>
+      <ul class="his-people">
+        @for (d of staff; track d.name) {
+          <li>
+            <span class="his-avatar" [ngClass]="'av-' + d.tone">{{ d.initials }}</span>
+            <div>
+              <strong>{{ d.name }}</strong>
+              <small>{{ d.specialty }}@if (d.branch) { <span> · {{ d.branch }}</span> }</small>
+            </div>
+            @if (d.years !== null) {
+              <span class="his-people__meta">{{ d.years }} yrs</span>
+            }
+          </li>
+        } @empty {
+          <li class="his-empty">{{ (loading ? 'Loading…' : 'No doctors yet.') | t }}</li>
+        }
+      </ul>
+    </article>
+
+    <article class="his-card">
+      <header class="his-card__head">
+        <div>
+          <h2>Recent registrations <em class="tag tag--live">Live</em></h2>
+          <p>Newest patient files</p>
+        </div>
+        <a routerLink="/patients" class="his-link">All <i class="ri-arrow-right-s-line"></i></a>
+      </header>
+      <ul class="his-people">
+        @for (p of recentPatients; track p.mrn) {
+          <li>
+            <span class="his-avatar his-avatar--soft"><i [class]="p.gender === 'Female' ? 'ri-women-line' : 'ri-men-line'"></i></span>
+            <div>
+              <strong>{{ p.name }}</strong>
+              <small>{{ p.mrn }}@if (p.age !== null) { <span> · {{ p.age }} y</span> }@if (p.branch) { <span> · {{ p.branch }}</span> }</small>
+            </div>
+            @if (p.created) {
+              <span class="his-people__meta">{{ p.created | date: 'd MMM' }}</span>
+            }
+          </li>
+        } @empty {
+          <li class="his-empty">{{ (loading ? 'Loading…' : 'No patients yet.') | t }}</li>
+        }
+      </ul>
+    </article>
+  </section>
 </div>
-<!-- /row -->

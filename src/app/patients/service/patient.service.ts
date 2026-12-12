@@ -24,7 +24,7 @@ export class PatientService {
 
   createPatient(body: Patient): Observable<ApiPatient> {
     return this.apiService
-      .post<ApiResponse<ApiPatient>>('https://localhost:7294/api/Patient/full', body)
+      .post<ApiResponse<ApiPatient>>('Patient/full', body) // was hard-coded to https://localhost:7294, ignoring environment.baseUrl
       .pipe(
         map((response: ApiResponse<ApiPatient>) => response.data)
       );

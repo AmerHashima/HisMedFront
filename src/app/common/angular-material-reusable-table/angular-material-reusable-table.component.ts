@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, AfterViewInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, ViewChild, AfterViewInit, Output, EventEmitter, effect, inject } from '@angular/core';
 import { ButtonComponent } from 'src/app/common/button/button.component';
 import { CommonModule } from '@angular/common'; // <-- Needed for *ngIf and *ngFor
 import { MatTableModule } from '@angular/material/table';
@@ -8,8 +8,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
 // import { MatTableDataSource } from '@angular/material/table';
 @Component({
   selector: 'app-reusable-material-table',
@@ -22,7 +24,8 @@ import { MatSort } from '@angular/material/sort';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    ButtonComponent
+    ButtonComponent,
+    TranslatePipe
   ],
   standalone: true,
   templateUrl: './angular-material-reusable-table.component.html',
@@ -30,6 +33,8 @@ import { MatSort } from '@angular/material/sort';
 })
 
 export class ReusableMaterialTableComponent implements AfterViewInit {
+  private readonly i18n = inject(I18nService);
+  private readonly paginatorIntl = inject(MatPaginatorIntl);
   @Input() columns: any[] = [];
   @Input() data: any[] = [];
 
@@ -53,6 +58,24 @@ export class ReusableMaterialTableComponent implements AfterViewInit {
   @Output() onAddNewDeatilsChange = new EventEmitter<any>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
+
+  constructor() {
+    effect(() => {
+      this.i18n.lang();
+      this.paginatorIntl.itemsPerPageLabel = this.i18n.t('Items per page:');
+      this.paginatorIntl.nextPageLabel = this.i18n.t('Next page');
+      this.paginatorIntl.previousPageLabel = this.i18n.t('Previous page');
+      this.paginatorIntl.firstPageLabel = this.i18n.t('First page');
+      this.paginatorIntl.lastPageLabel = this.i18n.t('Last page');
+      this.paginatorIntl.getRangeLabel = (page, pageSize, length) => {
+        if (!length || !pageSize) return `0 ${this.i18n.t('of')} ${length}`;
+        const start = page * pageSize;
+        const end = Math.min(start + pageSize, length);
+        return `${start + 1}–${end} ${this.i18n.t('of')} ${length}`;
+      };
+      this.paginatorIntl.changes.next();
+    });
+  }
 
   ngAfterViewInit(): void {
     if (this.sort) {
@@ -97,6 +120,13 @@ export class ReusableMaterialTableComponent implements AfterViewInit {
       return col.formatter(value, row);
     }
     return value ?? '-';
+  }
+
+  formatDate(value: string | Date | null | undefined, format?: string): string {
+    const options: Intl.DateTimeFormatOptions = format === 'medium'
+      ? { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }
+      : { year: 'numeric', month: 'short', day: 'numeric' };
+    return this.i18n.date(value, options) || '-';
   }
 
   getBadgeLabel(value: boolean, col: any): string {

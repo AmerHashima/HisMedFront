@@ -7,23 +7,23 @@ import {
 } from '@angular/core';
 import { NavService } from 'src/app/shared/services/nav.service';
 import { SwitcherService } from '../../services/switcher.service';
-import {
-  NgbNav, NgbNavItem, NgbNavLinkButton, NgbNavLinkBase,
-  NgbNavContent, NgbNavOutlet, NgbActiveOffcanvas, NgbOffcanvasModule
-} from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveOffcanvas, NgbOffcanvasModule } from '@ng-bootstrap/ng-bootstrap';
 import { ColorPickerModule } from 'ngx-color-picker';
 import { AppStateService } from '../../services/app-state.service';
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
 @Component({
   selector: 'app-switcher',
   standalone: true,
   templateUrl: './switcher.component.html',
   styleUrls: ['./switcher.component.scss'],
-  imports: [NgbNav, NgbNavItem, NgbOffcanvasModule, NgbNavLinkButton, NgbNavLinkBase, NgbNavContent, ColorPickerModule, NgbNavOutlet],
+  imports: [TranslatePipe, NgbOffcanvasModule, ColorPickerModule],
 
 })
 export class SwitcherComponent {
   activeOffcanvas = inject(NgbActiveOffcanvas);
+  readonly i18n = inject(I18nService);
   active = 1;
   public localdata: any;
   constructor(
@@ -207,7 +207,41 @@ export class SwitcherComponent {
   }
 
 
-  defaultPrimary = '#6c5ffc';
+  // ---------- HisMed settings panel ----------
+  readonly defaultPrimaryRgb = '11, 122, 143';
+  readonly primaryPresets = [
+    { name: 'HisMed teal', rgb: '11, 122, 143' },
+    { name: 'Ocean blue', rgb: '37, 99, 235' },
+    { name: 'Indigo', rgb: '79, 70, 229' },
+    { name: 'Emerald', rgb: '5, 150, 105' },
+    { name: 'Rose', rgb: '225, 29, 72' },
+    { name: 'Slate', rgb: '51, 65, 85' },
+  ];
+  readonly sidebarLayouts = [
+    { key: 'default', label: 'Full', icon: 'ri-layout-left-line' },
+    { key: 'closed', label: 'Hidden', icon: 'ri-layout-left-2-line' },
+    { key: 'icontext', label: 'Icon + text', icon: 'ri-layout-column-line' },
+    { key: 'overlay', label: 'Icons only', icon: 'ri-layout-grid-line' },
+  ];
+
+  private norm(rgb: string | null | undefined): string {
+    return (rgb || '').replace(/\s+/g, '');
+  }
+
+  isPrimary(rgb: string): boolean {
+    const current = this.localdata?.themePrimary || this.defaultPrimaryRgb;
+    return this.norm(current) === this.norm(rgb);
+  }
+
+  get isCustomPrimary(): boolean {
+    return !this.primaryPresets.some((p) => this.isPrimary(p.rgb));
+  }
+
+  pickPrimary(rgb: string): void {
+    this.updateprimary(rgb);
+  }
+
+  defaultPrimary = '#0b7a8f';
   public dynamicLightPrimary(data: any): void {
     this.defaultPrimary = data.color;
     let primaryColor = this.convertRgbToIndividual1(this.defaultPrimary)
@@ -250,6 +284,7 @@ export class SwitcherComponent {
 
   reset() {
     this.appStateService.applyReset();
+    this.i18n.reapply();
   }
 
 

@@ -17,7 +17,7 @@
     >
     </app-reusable-material-table>
   </div>
-  <div>
-    <app-appointment-form [hidden]="!hidden()" (cancalEvent)="onCancal()" [oid]="oid"/>
-  </div>
+  @if (hidden()) {
+    <app-appointment-form (cancalEvent)="onCancal()" [oid]="oid" />
+  }
 </div>

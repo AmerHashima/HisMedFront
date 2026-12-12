@@ -1,29 +1,25 @@
-import { Component, ElementRef, input, output, Renderer2 } from '@angular/core';
-import { ControlValueAccessor, FormsModule } from '@angular/forms';
+import { AfterViewInit, Component, computed, ElementRef, input, Optional, output, Renderer2, Self, signal } from '@angular/core';
+import { ControlValueAccessor, FormsModule, NgControl } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CommonModule } from '@angular/common';
-import { Optional, Self } from '@angular/core';
-import { NgControl } from '@angular/forms';
 
-// interface Option {
-//   label: string;
-//   value: any;
-// }
-
+/**
+ * The app's one shared dropdown (wraps ng-select). Searchable by default and works with
+ * formControlName / ngModel, or standalone through (change).
+ */
 @Component({
   selector: 'spk-ng-select',
   standalone: true,
   imports: [NgSelectModule, FormsModule, CommonModule],
   templateUrl: './spk-ng-select.component.html',
   styleUrl: './spk-ng-select.component.scss',
-
 })
-export class SpkNgSelectComponent implements ControlValueAccessor {
+export class SpkNgSelectComponent<T = any> implements ControlValueAccessor, AfterViewInit {
   // ────────────────────────────────────────────────
   // Signal Inputs
   // ────────────────────────────────────────────────
   label = input<string>('');
-  options = input<any[]>([]);
+  options = input<T[]>([]);
   id = input<string>('');
   mainClass = input<string>('');
   selectClass = input<string>('');
@@ -31,14 +27,24 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
   disabled = input<boolean>(false);
   clearable = input<boolean>(true);
   multiple = input<boolean>(false);
+  multi = input<boolean>(false, { alias: 'multi' });
   addTag = input<boolean | ((term: string) => any)>(false);
   searchable = input<boolean>(true);
   hideSelected = input<boolean>(true);
+  closeOnSelect = input<boolean>(true);
   placeholder = input<string>('Select...');
+  notFoundText = input<string>('No items found');
+  loading = input<boolean>(false);
   additionalProperties = input<Record<string, any>>({});
   bindLabel = input<string>('label');
   bindValue = input<string>('value');
-  multi = input<boolean>(false, { alias: 'multi' });
+  /** Property (or function) to group options by, e.g. groupBy="specialty". */
+  groupBy = input<string | ((item: T) => any) | undefined>(undefined);
+  /** When grouping, allow picking a whole group. */
+  selectableGroup = input<boolean>(false);
+  appendTo = input<string>('body');
+  /** Virtual scrolling kicks in automatically above this many options. */
+  virtualScrollThreshold = input<number>(150);
 
   // ────────────────────────────────────────────────
   // Outputs
@@ -47,14 +53,15 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
   selectedChange = output<any>();
 
   // ────────────────────────────────────────────────
-  // Public properties for template access
+  // State
   // ────────────────────────────────────────────────
-  value: any = null;           // public – used in template with ngModel
+  value: any = null;
+  private disabledByForm = signal(false);
+  isDisabled = computed(() => this.disabled() || this.disabledByForm());
+  useVirtualScroll = computed(() => (this.options()?.length ?? 0) > this.virtualScrollThreshold());
 
-  // CVA callbacks (public so template can call onTouched())
   onChange: (value: any) => void = () => { };
   onTouched: () => void = () => { };
-
 
   constructor(
     private renderer: Renderer2,
@@ -65,6 +72,7 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
       this.ngControl.valueAccessor = this;
     }
   }
+
   // ────────────────────────────────────────────────
   // ControlValueAccessor
   // ────────────────────────────────────────────────
@@ -81,6 +89,7 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
+    this.disabledByForm.set(isDisabled);
   }
 
   // ────────────────────────────────────────────────
@@ -95,7 +104,7 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
   }
 
   // ────────────────────────────────────────────────
-  // Additional properties (unchanged)
+  // Additional properties
   // ────────────────────────────────────────────────
   ngAfterViewInit() {
     this.applyAdditionalProperties();
@@ -117,6 +126,9 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
     return !invalid.some(char => name.includes(char));
   }
 
+  // ────────────────────────────────────────────────
+  // Validation messages
+  // ────────────────────────────────────────────────
   get control() {
     return this.ngControl?.control;
   }
@@ -127,25 +139,19 @@ export class SpkNgSelectComponent implements ControlValueAccessor {
 
   get errorMessages(): string[] {
     if (!this.control?.errors) return [];
-    return Object.keys(this.control.errors).map(key => {
-      const err = this.control!.errors![key];
-      return this.getFriendlyError(key, err);
-    });
+    return Object.keys(this.control.errors).map(key => this.getFriendlyError(key));
   }
-  private getFriendlyError(key: string, errorObj: any): string {
+
+  private getFriendlyError(key: string): string {
     switch (key) {
       case 'required':
         return 'Selection is required';
-
       case 'duplicateDay':
         return 'This day is already scheduled for the doctor';
-
       case 'invalidTimeRange':
         return 'End time must be after start time';
-
-      case 'invalidPeriod': // 🔥 ADD THIS
+      case 'invalidPeriod':
         return 'Cannot cross AM/PM in same schedule';
-
       default:
         return 'Invalid selection';
     }

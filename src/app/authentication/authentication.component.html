@@ -1,232 +1,152 @@
 <!-- src\app\authentication\authentication.component.html -->
-<div class="container-fluid custom-page">
-    <div class="row bg-white authentication-basic h-100">
-      <!-- The image half -->
-      <div
-        class="col-md-6 col-lg-6 col-xl-7 d-none d-md-flex bg-primary-transparent-3"
-      >
-        <div class="row w-100 mx-auto text-center">
-          <div class="col-md-12 col-lg-12 col-xl-12 my-auto mx-auto w-100">
-            <img
-              src="./assets/images/media/pngs/5.png"
-              class="my-auto ht-xl-80p wd-md-100p wd-xl-80p mx-auto"
-              alt="logo"
-            />
-          </div>
-        </div>
-      </div>
-      <!-- The content half -->
-      <div class="col-md-6 col-lg-6 col-xl-5 bg-white py-4">
-        <div class="login d-flex align-items-center py-2">
-          <!-- Demo content-->
-          <div class="container p-0">
-            <div class="row">
-              <div class="col-md-10 col-lg-10 col-xl-9 mx-auto">
-                <ul ngbNav #nav="ngbNav" [(activeId)]="active"
-                class="nav-tabs rounded-2 justify-content-center  border-bottom-0">
-                <li ngbNavItem="Firebase">
-                    <a ngbNavLink class="firebase-img">
-                        <img src="./assets/images/firebase.svg" class="firebase" alt="" />
-                    </a>
-                    <ng-template ngbNavContent>
-                <div class="card-sigin">
-                  <div class="mb-5 d-flex">
-                    <a href="javascript:void(0);" class="header-logo"
-                      ><img
-                        src="./assets/images/brand-logos/desktop-logo.png"
-                        class="desktop-logo ht-40"
-                        alt="logo"
-                      />
-                      <img
-                        src="./assets/images/brand-logos/desktop-white.png"
-                        class="desktop-white ht-40"
-                        alt="logo"
-                      />
-                    </a>
-                  </div>
-                  <div class="card-sigin">
-                    <div class="main-signup-header">
-                      <h3>Welcome back Shimaa!</h3>
-                      <h6 class="fw-medium mb-4 fs-17">
-                        Please sign in to continue.
-                      </h6>
-                      <form [formGroup]="loginForm" (ngSubmit)="login()">
-                        @if(errorMessage.length > 0){
-                        <p class="text-danger">
-                            {{errorMessage}}</p>
-                        }
-                        @if(_error.message.length > 0){
-                        <p class="text-danger">
-                            {{_error.message}} </p>
-                        }
-                        <div class="form-group mb-3">
-                          <label class="form-label">Email</label>
-                          <input
-                            class="form-control"
-                            placeholder="Enter your email"
-                            type="text"
-                            autocomplete formControlName="username"
-                            [ngModel]="email" required
-                          />
-                        </div>
-                        <div class="form-group mb-3">
-                          <label class="form-label">Password</label>
-                          <input
-                            class="form-control"
-                            placeholder="Enter your password"
-                            type="password"
-                            autocomplete placeholder="password"
-                            [type]="showPassword ? 'text' : 'password'" autocomplete
-                            placeholder="Password" formControlName="password"
-                            [ngModel]="password" required
-                          />
-                        </div>
-                        <button
-                          type="submit"
-                          class="btn btn-primary btn-block w-100"
-                          [disabled]="!loginForm.valid || authservice.showLoader" autofocus
-                          [class.loader--text]="authservice.showLoader"
-                        >
-                          Sign In
-                        </button>
-                      </form>
-                      <div class="row mt-3">
-                        <div class="col-sm-6">
-                          <button class="btn btn-block w-100 btn-facebook">
-                            <i class="ri-facebook-fill me-2"></i> Signup with
-                            Facebook
-                          </button>
-                        </div>
-                        <div class="col-sm-6 mt-2 mt-sm-0">
-                          <button class="btn btn-info btn-block w-100">
-                            <i class="ri-twitter-x-fill me-2"></i> Signup with
-                            Twitter
-                          </button>
-                        </div>
-                      </div>
-                      <div class="main-signin-footer mt-5">
-                        <p class="mb-1">
-                          <a routerLink="/custompages/forgot-password"
-                            >Forgot password?</a
-                          >
-                        </p>
-                        <p>
-                          Don't have an account?
-                          <a routerLink="/custompages/signin"
-                            >Create an Account</a
-                          >
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </ng-template>
-                </li>
-                <li ngbNavItem="Angular">
-                  <a ngbNavLink class="firebase-img">
-                      <img src="./assets/images/favicon.svg" class="firebase" alt="" />
-                  </a>
-                  <ng-template ngbNavContent>
-              <div class="card-sigin">
-                <div class="mb-5 d-flex">
-                  <a href="javascript:void(0);" class="header-logo"
-                    ><img
-                      src="./assets/images/brand-logos/desktop-logo.png"
-                      class="desktop-logo ht-40"
-                      alt="logo"
-                    />
-                    <img
-                      src="./assets/images/brand-logos/desktop-white.png"
-                      class="desktop-white ht-40"
-                      alt="logo"
-                    />
-                  </a>
-                </div>
-                <div class="card-sigin">
-                  <div class="main-signup-header">
-                    <h3>Welcome back!</h3>
-                    <h6 class="fw-medium mb-4 fs-17">
-                      Please sign in to continue.
-                    </h6>
-                    <form [formGroup]="loginForm" (ngSubmit)="Submit()">
-                      @if(errorMessage.length > 0){
-                      <p class="text-danger">
-                          {{errorMessage}}</p>
-                      }
-                      @if(_error.message.length > 0){
-                      <p class="text-danger">
-                          {{_error.message}} </p>
-                      }
-                      <div class="form-group mb-3">
-                        <label class="form-label">Email</label>
-                        <input
-                          class="form-control"
-                          placeholder="Enter your email"
-                          type="text"
-                          autocomplete formControlName="username"
-                          [ngModel]="email" required
-                        />
-                      </div>
-                      <div class="form-group mb-3">
-                        <label class="form-label">Password</label>
-                        <input
-                          class="form-control"
-                          placeholder="Enter your password"
-                          type="password"
-                          autocomplete placeholder="password"
-                          [type]="showPassword ? 'text' : 'password'" autocomplete
-                          placeholder="Password" formControlName="password"
-                          [ngModel]="password" required
-                        />
-                      </div>
-                      <button
-                        class="btn btn-primary btn-block w-100 {{disabled}}"
-                        [disabled]="!loginForm.valid || authservice.showLoader" autofocus
-                        [class.loader--text]="authservice.showLoader"
-                      >
-                        Sign In
-                      </button>
-                    </form>
-                    <div class="row mt-3">
-                      <div class="col-sm-6">
-                        <button class="btn btn-block w-100 btn-facebook">
-                          <i class="ri-facebook-fill me-2"></i> Signup with
-                          Facebook
-                        </button>
-                      </div>
-                      <div class="col-sm-6 mt-2 mt-sm-0">
-                        <button class="btn btn-info btn-block w-100">
-                          <i class="ri-twitter-x-fill me-2"></i> Signup with
-                          Twitter
-                        </button>
-                      </div>
-                    </div>
-                    <div class="main-signin-footer mt-5">
-                      <p class="mb-1">
-                        <a routerLink="/custompages/forgot-password"
-                          >Forgot password?</a
-                        >
-                      </p>
-                      <p>
-                        Don't have an account?
-                        <a routerLink="/custompages/signin"
-                          >Create an Account</a
-                        >
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              </ng-template>
-              </li>
-                </ul>
-                <div [ngbNavOutlet]="nav"></div>
-              </div>
-            </div>
-          </div>
-          <!-- End -->
-        </div>
-      </div>
-      <!-- End -->
+<div class="his-login">
+  <!-- ============ Brand / hospital panel ============ -->
+  <aside class="his-brand">
+    <div class="his-brand__bg" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="grid"></span>
     </div>
-  </div>
+
+    <div class="his-brand__inner">
+      <div class="his-logo">
+        <span class="his-logo__mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <div class="his-logo__name">HisMed</div>
+          <div class="his-logo__sub">{{ 'Hospital Information System' | t }}</div>
+        </div>
+      </div>
+
+      <div class="his-brand__hero">
+        <span class="his-chip"><i class="ri-pulse-line"></i> {{ 'Connected care, one platform' | t }}</span>
+        <h1>{{ 'Better care starts with' | t }}<br /><span>{{ 'better information.' | t }}</span></h1>
+        <p>
+          {{ 'Manage patients, doctors, appointments and clinical encounters across all your branches from a single, secure workspace.' | t }}
+        </p>
+      </div>
+
+      <!-- Animated ECG line -->
+      <div class="his-ecg" aria-hidden="true">
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+          <path class="his-ecg__base"
+            d="M0 40 H140 L155 40 L165 18 L178 66 L190 8 L202 52 L212 40 H330 L345 40 L355 22 L368 62 L380 12 L392 50 L402 40 H600" />
+          <path class="his-ecg__pulse"
+            d="M0 40 H140 L155 40 L165 18 L178 66 L190 8 L202 52 L212 40 H330 L345 40 L355 22 L368 62 L380 12 L392 50 L402 40 H600" />
+        </svg>
+      </div>
+
+      <ul class="his-features">
+        @for (item of features; track item.title) {
+          <li>
+            <span class="his-features__icon"><i [class]="item.icon"></i></span>
+            <div>
+              <strong>{{ item.title | t }}</strong>
+              <small>{{ item.text | t }}</small>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <div class="his-brand__foot">
+        <span><i class="ri-hospital-line"></i> {{ 'Multi-branch' | t }}</span>
+        <span><i class="ri-translate-2"></i> {{ 'Arabic & English' | t }}</span>
+        <span><i class="ri-lock-2-line"></i> {{ 'JWT secured' | t }}</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Sign-in panel ============ -->
+  <main class="his-auth">
+    <div class="his-card">
+      <div class="his-login-lang" role="group" [attr.aria-label]="'Change language' | t">
+        <button type="button" [class.active]="!i18n.isAr()" (click)="i18n.setLang('en')">EN</button>
+        <button type="button" [class.active]="i18n.isAr()" (click)="i18n.setLang('ar')">ع</button>
+      </div>
+      <div class="his-card__logo d-lg-none">
+        <span class="his-logo__mark his-logo__mark--sm">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="his-card__brand">HisMed</span>
+      </div>
+
+      <div class="his-card__head">
+        <h2>{{ 'Welcome back' | t }}</h2>
+        <p>{{ 'Sign in to your HIS workspace to continue.' | t }}</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="his-alert" role="alert">
+          <i class="ri-error-warning-line"></i>
+          <span>{{ errorMessage }}</span>
+          <button type="button" class="his-alert__close" (click)="clearError()" [attr.aria-label]="'Dismiss' | t">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+        <div class="his-field" [class.is-invalid]="hasError('username')">
+          <label for="username">{{ 'Username' | t }}</label>
+          <div class="his-input">
+            <i class="ri-user-3-line his-input__icon"></i>
+            <input id="username" type="text" formControlName="username" [placeholder]="'Enter your username' | t"
+              autocomplete="username" autofocus (input)="clearError()" />
+          </div>
+          @if (hasError('username')) {
+            <small class="his-field__error">{{ 'Username is required.' | t }}</small>
+          }
+        </div>
+
+        <div class="his-field" [class.is-invalid]="hasError('password')">
+          <div class="his-field__row">
+            <label for="password">{{ 'Password' | t }}</label>
+            <a routerLink="/custompages/forgot-password" class="his-link">{{ 'Forgot password?' | t }}</a>
+          </div>
+          <div class="his-input">
+            <i class="ri-lock-password-line his-input__icon"></i>
+            <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+              [placeholder]="'Enter your password' | t" autocomplete="current-password" (input)="clearError()" />
+            <button type="button" class="his-input__toggle" (click)="togglePassword()"
+              [attr.aria-label]="(showPassword ? 'Hide password' : 'Show password') | t">
+              <i [class]="showPassword ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
+            </button>
+          </div>
+          @if (hasError('password')) {
+            <small class="his-field__error">{{ 'Password is required.' | t }}</small>
+          }
+        </div>
+
+        <label class="his-check">
+          <input type="checkbox" formControlName="rememberMe" />
+          <span class="his-check__box"><i class="ri-check-line"></i></span>
+          <span>{{ 'Remember me on this device' | t }}</span>
+        </label>
+
+        <button type="submit" class="his-btn" [disabled]="loading">
+          @if (loading) {
+            <span class="his-spinner" aria-hidden="true"></span>
+            <span>{{ 'Signing in…' | t }}</span>
+          } @else {
+            <span>{{ 'Sign in' | t }}</span>
+            <i class="ri-arrow-right-line"></i>
+          }
+        </button>
+      </form>
+
+      <div class="his-secure">
+        <i class="ri-shield-keyhole-line"></i>
+        <span>{{ 'Authorized hospital staff only. Activity on this system is monitored.' | t }}</span>
+      </div>
+    </div>
+
+    <footer class="his-footer">
+      © {{ year }} HisMed · {{ 'Hospital Information System' | t }}
+    </footer>
+  </main>
+</div>

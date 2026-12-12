@@ -12,6 +12,15 @@ export interface User {
   photoURL: string;
   emailVerified: boolean;
 }
+export interface LoggedInUser {
+  oid: string;
+  username: string;
+  fullName: string;
+  email?: string | null;
+  roleId?: string;
+  roleName?: string | null;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -158,6 +167,9 @@ export class AuthService {
   }
 
   private TOKEN_KEY = 'auth_token';
+  private REFRESH_TOKEN_KEY = 'auth_refresh_token';
+  private TOKEN_EXPIRES_KEY = 'auth_token_expires';
+  private USER_KEY = 'auth_user';
 
   setToken(token: string): void {
     localStorage.setItem(this.TOKEN_KEY, token);
@@ -173,10 +185,38 @@ export class AuthService {
 
   removeToken(): void {
     localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.REFRESH_TOKEN_KEY);
+    localStorage.removeItem(this.TOKEN_EXPIRES_KEY);
+  }
+
+  setSession(token: string, refreshToken: string, expires: string): void {
+    localStorage.setItem(this.TOKEN_KEY, token);
+    localStorage.setItem(this.REFRESH_TOKEN_KEY, refreshToken);
+    localStorage.setItem(this.TOKEN_EXPIRES_KEY, expires);
+  }
+
+  /** Logged-in HIS user (from api/Auth/login → data.user). */
+  setUser(user: LoggedInUser | null | undefined): void {
+    if (user) {
+      localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(this.USER_KEY);
+    }
+  }
+
+  getUser(): LoggedInUser | null {
+    const raw = localStorage.getItem(this.USER_KEY);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw) as LoggedInUser;
+    } catch {
+      return null;
+    }
   }
 
   logout() {
     this.removeToken();
+    this.setUser(null);
     this.router.navigate(['/login']);
   }
 

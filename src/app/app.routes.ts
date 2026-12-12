@@ -7,20 +7,11 @@ export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   {
     path: 'login',
-    title: 'Valex - Login',
+    title: 'HisMed - Sign In',
     loadComponent: () => import('./authentication/authentication.component').then(m => m.AuthenticationComponent),
   },
   { path: '', loadComponent: () => import('./shared/layouts/full-layout/full-layout.component').then(m => m.FullLayoutComponent), children: Full_Content_Routes },
   { path: '', loadComponent: () => import('./shared/layouts/content-layout/content-layout.component').then(m => m.ContentLayoutComponent), children: Content_Routes },
-  {
-    path: '',
-    title: 'Valex - login',
-    loadComponent: () =>
-      import('./authentication/authentication.component').then(
-        m => m.AuthenticationComponent
-      ),
-  },
-
   { path: '**', redirectTo: '/custompages/error404' },
 ];
 

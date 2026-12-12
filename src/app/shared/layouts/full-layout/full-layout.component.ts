@@ -15,6 +15,7 @@ import { TapToTopComponent } from '../../componets/tap-to-top/tap-to-top.compone
 import { NgbOffcanvas, NgbOffcanvasModule, NgbActiveOffcanvas } from '@ng-bootstrap/ng-bootstrap'; import { filter, Subscription } from 'rxjs';
 import { LoadingService } from 'src/app/common/service/loading.service';
 import { AsyncPipe } from '@angular/common';
+import { I18nService } from '../../i18n/i18n.service';
 @Component({
   selector: 'app-full-layout',
   standalone: true,
@@ -25,6 +26,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class FullLayoutComponent implements OnInit {
   private loadingService = inject(LoadingService);
+  private readonly i18n = inject(I18nService);
   loading$ = this.loadingService.loading$;
 
   menuItems!: Menu[];
@@ -47,6 +49,8 @@ export class FullLayoutComponent implements OnInit {
       filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         window.scrollTo(0, 0);
+        this.i18n.refreshDocument();
+        setTimeout(() => this.i18n.refreshDocument(), 250);
       });
   }
 

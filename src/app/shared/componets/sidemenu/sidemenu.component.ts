@@ -9,12 +9,13 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { NgClass, NgStyle } from '@angular/common';
 import { OverlayscrollbarsModule } from 'overlayscrollbars-ngx';
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 @Component({
   selector: 'app-sidemenu',
   standalone: true,
   templateUrl: './sidemenu.component.html',
   styleUrls: ['./sidemenu.component.scss'],
-  imports: [NgClass, RouterLink, OverlayscrollbarsModule, RouterLinkActive, NgStyle]
+  imports: [TranslatePipe, NgClass, RouterLink, OverlayscrollbarsModule, RouterLinkActive, NgStyle]
 })
 export class SidemenuComponent implements OnInit {
   public localdata = localStorage;
