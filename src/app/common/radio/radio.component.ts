@@ -7,9 +7,11 @@ export interface RadioOption<T = string> {
   disabled?: boolean;
 }
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+
 @Component({
   selector: 'app-radio',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './radio.component.html',
   styleUrl: './radio.component.scss'
   providers: [

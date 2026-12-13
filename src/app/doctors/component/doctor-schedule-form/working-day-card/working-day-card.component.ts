@@ -40,17 +40,20 @@
 
 
 import { JsonPipe, NgFor, NgIf } from '@angular/common';
-import { Component, EventEmitter, input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, inject, input, Output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-working-day-card',
   standalone: true,
-  imports:[NgFor,FormsModule,NgIf,JsonPipe],
+  imports:[TranslatePipe, NgFor,FormsModule,NgIf,JsonPipe],
   templateUrl: './working-day-card.component.html',
   styleUrl: './working-day-card.component.scss'
 })
 export class WorkingDayCardComponent {
+  private readonly i18n = inject(I18nService);
   editingSlotId = input<string | null>(null);
 
   @Output() editSchedule = new EventEmitter<any>();
@@ -74,7 +77,7 @@ export class WorkingDayCardComponent {
     let hours = Number(hoursStr);
     const minutes = Number(minutesStr);
 
-    const modifier = hours >= 12 ? 'PM' : 'AM';
+    const modifier = this.i18n.t(hours >= 12 ? 'PM' : 'AM');
 
     hours = hours % 12;
     hours = hours === 0 ? 12 : hours;

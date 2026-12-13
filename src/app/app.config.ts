@@ -1,10 +1,11 @@
 // src\app\app.config.ts
 import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, TitleStrategy } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { routes } from "./app.routes"
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { languageInterceptor } from './shared/i18n/language.interceptor';
+import { TranslatedTitleStrategy } from './shared/i18n/title.strategy';
 import { ToastrModule } from 'ngx-toastr';
 import { FlatpickrDefaults } from 'angularx-flatpickr';
 import { ColorPickerModule } from 'ngx-color-picker';
@@ -17,6 +18,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+    { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
     provideHttpClient(withInterceptors([languageInterceptor])),
     AngularFireModule,
     AngularFireDatabaseModule,

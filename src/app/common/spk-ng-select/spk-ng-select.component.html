@@ -1,12 +1,12 @@
 <div class="d-flex flex-column gap-1">
   @if (label(); as lbl) {
   <label class="form-label mb-0" [for]="id()">
-    {{ lbl }}
+    {{ lbl | t }}
   </label>
   }
   <ng-select
-    [items]="options()"
-    [bindLabel]="bindLabel()"
+    [items]="localizedOptions()"
+    [bindLabel]="localizedBindLabel()"
     [bindValue]="bindValue()"
     [id]="id()"
     [ngClass]="mainClass()"
@@ -15,8 +15,10 @@
     [(ngModel)]="value"
     (ngModelChange)="handleSelectionChange($event)"
     [multiple]="multiple() || multi()"
-    [placeholder]="placeholder()"
-    [notFoundText]="notFoundText()"
+    [placeholder]="placeholder() | t"
+    [notFoundText]="notFoundText() | t"
+    [clearAllText]="'Clear all' | t"
+    [loadingText]="'Loading...' | t"
     [loading]="loading()"
     [disabled]="isDisabled()"
     [clearable]="clearable()"
@@ -38,7 +40,7 @@
   <div class="validationError mt-1">
     @for(msg of errorMessages ; track msg){
     <div >
-      {{ msg }}
+      {{ msg | t }}
     </div>
   }
   </div>

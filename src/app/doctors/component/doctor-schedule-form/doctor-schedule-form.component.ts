@@ -33,11 +33,12 @@ import SpkFlatpickrComponent from 'src/app/common/spk-flatpickr/spk-flatpickr.co
 import { DoctorVM } from '../../models/doctor-vm';
 import { timeRangeValidator } from 'src/app/common/validators/time.range.validator';
 import { dateRangeValidator } from 'src/app/common/validators/date.range.validator';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-doctor-schedule-form',
   standalone: true,
-  imports: [
+  imports: [TranslatePipe, 
     ReactiveFormsModule,
     SpkNgSelectComponent,
     NgClass,

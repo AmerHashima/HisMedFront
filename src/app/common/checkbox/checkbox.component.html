@@ -14,7 +14,7 @@
 </div> -->
 <div class="mb-3">
   @if (label()) {
-    <label class="form-label">{{ label() }}</label>
+    <label class="form-label">{{ label() | t }}</label>
   }
   @for( opt of options();track opt){
      <div class="form-check" >
@@ -28,7 +28,7 @@
       (blur)="onBlur()"
     />
     <label class="form-check-label" [for]="'multi-' + opt.value">
-      {{ opt.label }}
+      {{ opt.label | t }}
     </label>
   </div>
   }

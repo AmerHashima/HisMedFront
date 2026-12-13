@@ -25,7 +25,15 @@ export class DoctorSchedulesComponent {
   private router = inject(Router);
   doctorScheduleId:string='';
   // 🔹 state
-  schedules = computed(() => [...this.store.DoctorSchedules()]);
+  /** The schedules endpoint only returns English names, so the Arabic ones are taken from the loaded doctors. */
+  schedules = computed(() => {
+    const doctors = new Map(this.store.doctors().map(d => [d.oid, d]));
+    return this.store.DoctorSchedules().map(s => ({
+      ...s,
+      doctorNameAr: doctors.get(s.doctorId)?.doctorFullNameAr,
+      specialtyNameAr: doctors.get(s.doctorId)?.specialtyNameAr
+    }));
+  });
   total = computed(() => this.store.total());
   pageSize = computed(() => this.store.pageSize());
   loading = computed(() => this.store.loading());
@@ -36,9 +44,9 @@ export class DoctorSchedulesComponent {
   // 🔹 table columns
   columns = [
     { field: 'doctorName', header: 'Doctor Name', type: 'text' },
-    { field: 'branchName', header: 'Branch Number', type: 'text' },
-    { field: 'specialtyName', header: 'Speciality Name', type: 'text' },
-    { field: 'status', header: 'Status', type: 'text' },
+    { field: 'branchName', header: 'Branch Number', type: 'text', translate: true },
+    { field: 'specialtyName', header: 'Speciality Name', type: 'text', translate: true },
+    { field: 'status', header: 'Status', type: 'text', translate: true },
     {
       field: 'isActive',
       header: 'Active',

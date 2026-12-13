@@ -35,7 +35,7 @@
     <div class="header-element">
       <!-- Start::header-link -->
       <a
-        aria-label="Hide Sidebar"
+        [attr.aria-label]="'Hide Sidebar' | t"
         (click)="togglesidebar()"
         class="sidemenu-toggle header-link animated-arrow hor-toggle horizontal-navtoggle"
         data-bs-toggle="sidebar"
@@ -80,7 +80,7 @@
           </li>
         </ol>
       </nav> -->
-      <nav aria-label="breadcrumb" class="ps-2">
+      <nav [attr.aria-label]="'breadcrumb' | t" class="ps-2">
   <ol class="breadcrumb breadcrumb-style2 mb-0">
 
     <li

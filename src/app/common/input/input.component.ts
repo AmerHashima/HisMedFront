@@ -121,8 +121,11 @@ import {
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+
 @Component({
   selector: 'app-input',
+  imports: [TranslatePipe],
   templateUrl: './input.component.html',
   styleUrl: './input.component.scss',
 })

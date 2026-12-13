@@ -1,7 +1,9 @@
-import { AfterViewInit, Component, computed, ElementRef, input, Optional, output, Renderer2, Self, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, ElementRef, inject, input, Optional, output, Renderer2, Self, signal } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NgControl } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CommonModule } from '@angular/common';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 /**
  * The app's one shared dropdown (wraps ng-select). Searchable by default and works with
@@ -10,7 +12,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'spk-ng-select',
   standalone: true,
-  imports: [NgSelectModule, FormsModule, CommonModule],
+  imports: [NgSelectModule, FormsModule, CommonModule, TranslatePipe],
   templateUrl: './spk-ng-select.component.html',
   styleUrl: './spk-ng-select.component.scss',
 })
@@ -49,6 +51,27 @@ export class SpkNgSelectComponent<T = any> implements ControlValueAccessor, Afte
   // ────────────────────────────────────────────────
   // Outputs
   // ────────────────────────────────────────────────
+  private readonly i18n = inject(I18nService);
+
+  /** Lookups carry both names: `valueNameEn` / `valueNameAr`, `nameEn` / `nameAr`. */
+  localizedBindLabel = computed(() =>
+    this.i18n.isAr() ? this.bindLabel().replace(/En$/, 'Ar') : this.bindLabel()
+  );
+
+  /** Options whose label is guaranteed to exist in the current language (the bound value is never touched). */
+  localizedOptions = computed<any[]>(() => {
+    const options: any[] = this.options() ?? [];
+    if (!this.i18n.isAr()) return options;
+    const source = this.bindLabel();
+    const target = this.localizedBindLabel();
+    if (target === source && source === this.bindValue()) return options;
+    return options.map(option => {
+      if (option === null || typeof option !== 'object' || (target !== source && option[target])) return option;
+      const label = option[source];
+      return typeof label === 'string' ? { ...option, [target]: this.i18n.t(label) } : option;
+    });
+  });
+
   change = output<any>();
   selectedChange = output<any>();
 

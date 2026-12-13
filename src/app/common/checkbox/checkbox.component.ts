@@ -76,9 +76,11 @@ export interface CheckboxOption {
   value: string;   // or number if your IDs are numeric
 }
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+
 @Component({
   selector: 'app-checkbox',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './checkbox.component.html',
   styleUrl: './checkbox.component.scss',
   providers: [

@@ -1,6 +1,8 @@
 // src\app\common\file-upload\file-upload.component.ts
 import {
   Component,
+  effect,
+  inject,
   ViewChild,
   Input,
   forwardRef,
@@ -16,11 +18,17 @@ import * as FilePond from 'filepond';
 import { DecimalPipe } from '@angular/common';
 import { ButtonComponent } from '../button/button.component';
 import { FilePondFile, FilePondInitialFile } from 'filepond';
+// @ts-expect-error FilePond ships its locales without typings
+import pondArabic from 'filepond/locale/ar-ar.js';
+// @ts-expect-error FilePond ships its locales without typings
+import pondEnglish from 'filepond/locale/en-en.js';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-file-upload',
   standalone: true,
-  imports: [FilePondModule, DecimalPipe, ButtonComponent],
+  imports: [FilePondModule, DecimalPipe, ButtonComponent, TranslatePipe],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.scss',
   providers: [
@@ -48,8 +56,11 @@ export class FileUploadComponent implements ControlValueAccessor {
   private onChange: (value: File[]) => void = () => { };
   private onTouched: () => void = () => { };
 
+  private readonly i18n = inject(I18nService);
+
   constructor() {
-    this.updateOptions();
+    // Runs once on creation and again whenever the language changes.
+    effect(() => this.updateOptions());
   }
 
   ngOnChanges() {
@@ -90,8 +101,9 @@ export class FileUploadComponent implements ControlValueAccessor {
 
   private updateOptions() {
     this.pondOptions = {
+      ...(this.i18n.isAr() ? pondArabic : pondEnglish),
       allowMultiple: this.multiple,
-      labelIdle: this.label,
+      labelIdle: this.i18n.t(this.label),
       disabled: this.disabled
     };
   }

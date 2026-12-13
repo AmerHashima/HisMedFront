@@ -2,20 +2,20 @@
   <!-- ================= Welcome banner ================= -->
   <section class="his-hero">
     <div class="his-hero__text">
-      <span class="his-hero__date"><i class="ri-calendar-2-line"></i> {{ today | date: 'EEEE, d MMMM y' }}</span>
-      <h1>{{ greeting | t }}، {{ userName }}</h1>
+      <span class="his-hero__date"><i class="ri-calendar-2-line"></i> {{ i18n.date(today, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
+      <h1>{{ greeting | t }}{{ userName && (i18n.isAr() ? '، ' : ', ') + userName }}</h1>
       <p>
-        Here is what is happening across your hospital today
+        {{ 'Here is what is happening across your hospital today' | t }}
         @if (!loading && !apiError) {
-          — <strong>{{ kpi.todayAppts }}</strong> appointments scheduled and
-          <strong>{{ bedPct }}%</strong> of beds occupied.
+          — <strong>{{ kpi.todayAppts }}</strong> {{ 'appointments scheduled and' | t }}
+          <strong>{{ bedPct }}%</strong> {{ 'of beds occupied.' | t }}
         }
       </p>
     </div>
     <div class="his-hero__actions">
-      <a routerLink="/patients/create" class="his-action his-action--solid"><i class="ri-user-add-line"></i> New patient</a>
-      <a routerLink="/hospital/appointments" class="his-action"><i class="ri-calendar-event-line"></i> Appointments</a>
-      <a routerLink="/doctors/schedules" class="his-action"><i class="ri-time-line"></i> Doctor schedules</a>
+      <a routerLink="/patients/create" class="his-action his-action--solid"><i class="ri-user-add-line"></i> {{ 'New patient' | t }}</a>
+      <a routerLink="/hospital/appointments" class="his-action"><i class="ri-calendar-event-line"></i> {{ 'Appointments' | t }}</a>
+      <a routerLink="/doctors/schedules" class="his-action"><i class="ri-time-line"></i> {{ 'Doctor schedules' | t }}</a>
     </div>
     <svg class="his-hero__ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 40 H140 L155 40 L165 18 L178 66 L190 8 L202 52 L212 40 H330 L345 40 L355 22 L368 62 L380 12 L392 50 L402 40 H600" />
@@ -25,7 +25,7 @@
   @if (apiError) {
     <div class="his-banner-error" role="alert">
       <i class="ri-wifi-off-line"></i>
-      Could not reach the HIS API – live widgets are empty. Check that the backend is running.
+      {{ 'Could not reach the HIS API – live widgets are empty. Check that the backend is running.' | t }}
     </div>
   }
 
@@ -34,38 +34,38 @@
     <article class="his-kpi">
       <span class="his-kpi__icon ic-blue"><i class="ri-calendar-check-line"></i></span>
       <div class="his-kpi__body">
-        <span class="his-kpi__label">Today's appointments <em class="tag tag--live">Live</em></span>
+        <span class="his-kpi__label">{{ 'Today\'s appointments' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></span>
         <strong class="his-kpi__value">{{ loading ? '–' : kpi.todayAppts }}</strong>
-        <span class="his-kpi__meta">{{ kpi.todayDone }} completed · {{ kpi.todayPending }} waiting</span>
+        <span class="his-kpi__meta">{{ kpi.todayDone }} {{ 'completed ·' | t }} {{ kpi.todayPending }} {{ 'waiting' | t }}</span>
       </div>
     </article>
 
     <article class="his-kpi">
       <span class="his-kpi__icon ic-teal"><i class="ri-user-heart-line"></i></span>
       <div class="his-kpi__body">
-        <span class="his-kpi__label">Registered patients <em class="tag tag--live">Live</em></span>
+        <span class="his-kpi__label">{{ 'Registered patients' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></span>
         <strong class="his-kpi__value">{{ loading ? '–' : (kpi.patients | number) }}</strong>
-        <span class="his-kpi__meta">Across all branches</span>
+        <span class="his-kpi__meta">{{ 'Across all branches' | t }}</span>
       </div>
     </article>
 
     <article class="his-kpi">
       <span class="his-kpi__icon ic-violet"><i class="ri-stethoscope-line"></i></span>
       <div class="his-kpi__body">
-        <span class="his-kpi__label">Active doctors <em class="tag tag--live">Live</em></span>
+        <span class="his-kpi__label">{{ 'Active doctors' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></span>
         <strong class="his-kpi__value">{{ loading ? '–' : kpi.doctors }}</strong>
-        <span class="his-kpi__meta">{{ kpi.totalAppts }} appointments on record</span>
+        <span class="his-kpi__meta">{{ kpi.totalAppts }} {{ 'appointments on record' | t }}</span>
       </div>
     </article>
 
     <article class="his-kpi">
       <span class="his-kpi__icon ic-orange"><i class="ri-hotel-bed-line"></i></span>
       <div class="his-kpi__body">
-        <span class="his-kpi__label">Bed occupancy <em class="tag">Sample</em></span>
+        <span class="his-kpi__label">{{ 'Bed occupancy' | t }} <em class="tag">{{ 'Sample' | t }}</em></span>
         <strong class="his-kpi__value">{{ bedPct }}%</strong>
-        <span class="his-kpi__meta">{{ beds.occupied }} of {{ beds.total }} beds in use</span>
+        <span class="his-kpi__meta">{{ beds.occupied }} {{ 'of' | t }} {{ beds.total }} {{ 'beds in use' | t }}</span>
       </div>
-      <div class="his-kpi__meter" role="img" [attr.aria-label]="bedPct + '% of beds occupied'">
+      <div class="his-kpi__meter" role="img" [attr.aria-label]="bedPct + '% ' + ('of beds occupied.' | t)">
         <span [style.width.%]="bedPct"></span>
       </div>
     </article>
@@ -76,12 +76,12 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Patient visits <em class="tag">Sample data</em></h2>
-          <p>Outpatient and emergency visits, last 14 days</p>
+          <h2>{{ 'Patient visits' | t }} <em class="tag">{{ 'Sample data' | t }}</em></h2>
+          <p>{{ 'Outpatient and emergency visits, last 14 days' | t }}</p>
         </div>
-        <div class="his-seg" role="tablist" aria-label="View">
-          <button type="button" disabled title="Chart view is temporarily unavailable"><i class="ri-line-chart-line"></i> Chart</button>
-          <button type="button" [class.on]="showVisitsTable" (click)="showVisitsTable = true"><i class="ri-table-line"></i> Table</button>
+        <div class="his-seg" role="tablist" [attr.aria-label]="'View' | t">
+          <button type="button" disabled [title]="'Chart view is temporarily unavailable' | t"><i class="ri-line-chart-line"></i> {{ 'Chart' | t }}</button>
+          <button type="button" [class.on]="showVisitsTable" (click)="showVisitsTable = true"><i class="ri-table-line"></i> {{ 'Table' | t }}</button>
         </div>
       </header>
       @if (!showVisitsTable) {
@@ -102,9 +102,9 @@
       } @else {
         <div class="his-table-wrap his-table-wrap--scroll">
           <table class="his-table">
-            <thead><tr><th>Day</th><th class="num">Outpatient</th><th class="num">Emergency</th><th class="num">Total</th></tr></thead>
+            <thead><tr><th>{{ 'Day' | t }}</th><th class="num">{{ 'Outpatient' | t }}</th><th class="num">{{ 'Emergency' | t }}</th><th class="num">{{ 'Total' | t }}</th></tr></thead>
             <tbody>
-              @for (d of visitDays; track d; let i = $index) {
+              @for (d of visitDays(); track d; let i = $index) {
                 <tr>
                   <td>{{ d }}</td>
                   <td class="num">{{ visitSeries[0].data[i] }}</td>
@@ -121,20 +121,20 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Appointments by status <em class="tag tag--live">Live</em></h2>
-          <p>{{ kpi.totalAppts }} appointments on record</p>
+          <h2>{{ 'Appointments by status' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></h2>
+          <p>{{ kpi.totalAppts }} {{ 'appointments on record' | t }}</p>
         </div>
       </header>
       @if (loading) {
         <div class="his-skeleton" style="height: 14px"></div>
       } @else if (kpi.totalAppts === 0) {
-        <p class="his-empty">No appointments yet.</p>
+        <p class="his-empty">{{ 'No appointments yet.' | t }}</p>
       } @else {
-        <div class="his-stack" role="img" aria-label="Appointments by status">
+        <div class="his-stack" role="img" [attr.aria-label]="'Appointments by status' | t">
           @for (s of statusSlices; track s.key) {
             @if (s.count > 0) {
               <span class="his-stack__seg" [style.flex-grow]="s.count" [style.background]="s.color"
-                [attr.data-tip]="s.label + ': ' + s.count + ' (' + s.pct + '%)'"></span>
+                [attr.data-tip]="(s.label | t) + ': ' + s.count + ' (' + s.pct + '%)'"></span>
             }
           }
         </div>
@@ -157,15 +157,15 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Upcoming appointments <em class="tag tag--live">Live</em></h2>
-          <p>Next visits from today onwards</p>
+          <h2>{{ 'Upcoming appointments' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></h2>
+          <p>{{ 'Next visits from today onwards' | t }}</p>
         </div>
-        <a routerLink="/hospital/appointments" class="his-link">View all <i class="ri-arrow-right-s-line"></i></a>
+        <a routerLink="/hospital/appointments" class="his-link">{{ 'View all' | t }} <i class="ri-arrow-right-s-line"></i></a>
       </header>
       <div class="his-table-wrap">
         <table class="his-table">
           <thead>
-            <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Type</th><th>Status</th></tr>
+            <tr><th>{{ 'Time' | t }}</th><th>{{ 'Patient' | t }}</th><th>{{ 'Doctor' | t }}</th><th>{{ 'Type' | t }}</th><th>{{ 'Status' | t }}</th></tr>
           </thead>
           <tbody>
             @if (loading) {
@@ -176,22 +176,22 @@
               @for (a of upcoming; track a.id) {
                 <tr>
                   <td class="nowrap">
-                    <strong>{{ a.date | date: 'HH:mm' }}</strong>
-                    <small>{{ a.date | date: 'EEE d MMM' }}</small>
+                    <strong>{{ i18n.date(a.date, { hour: '2-digit', minute: '2-digit', hour12: false }) }}</strong>
+                    <small>{{ i18n.date(a.date, { weekday: 'short', day: 'numeric', month: 'short' }) }}</small>
                   </td>
                   <td>
-                    <strong>{{ a.patient }}</strong>
+                    <strong>{{ i18n.pick(a.patient, a.patientAr) }}</strong>
                     <small>{{ a.mrn }}</small>
                   </td>
                   <td>
-                    <strong>{{ a.doctor }}</strong>
-                    <small>{{ a.specialty }}</small>
+                    <strong>{{ i18n.pick(a.doctor, a.doctorAr) }}</strong>
+                    <small>{{ i18n.pick(a.specialty, a.specialtyAr) }}</small>
                   </td>
                   <td><span class="his-type">{{ a.type | t }}</span></td>
                   <td><span class="his-pill" [ngClass]="statusClass(a.status)">{{ a.status | t }}</span></td>
                 </tr>
               } @empty {
-                <tr><td colspan="5" class="his-empty">No upcoming appointments.</td></tr>
+                <tr><td colspan="5" class="his-empty">{{ 'No upcoming appointments.' | t }}</td></tr>
               }
             }
           </tbody>
@@ -202,8 +202,8 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Clinical alerts <em class="tag">Sample data</em></h2>
-          <p>Items that need attention</p>
+          <h2>{{ 'Clinical alerts' | t }} <em class="tag">{{ 'Sample data' | t }}</em></h2>
+          <p>{{ 'Items that need attention' | t }}</p>
         </div>
       </header>
       <ul class="his-alerts">
@@ -226,8 +226,8 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Ward occupancy <em class="tag">Sample data</em></h2>
-          <p>Occupied beds per ward · alert at {{ occupancyAlert }}%</p>
+          <h2>{{ 'Ward occupancy' | t }} <em class="tag">{{ 'Sample data' | t }}</em></h2>
+          <p>{{ 'Occupied beds per ward · alert at' | t }} {{ occupancyAlert }}%</p>
         </div>
       </header>
       <ul class="his-wards">
@@ -245,34 +245,34 @@
                 {{ wardPct(w) }}%
               </span>
             </div>
-            <div class="his-wards__track" [attr.data-tip]="w.occupied + ' of ' + w.total + ' beds'">
+            <div class="his-wards__track" [attr.data-tip]="w.occupied + ' ' + ('of' | t) + ' ' + w.total + ' ' + ('beds' | t)">
               <span class="bar" [style.width.%]="wardPct(w)"></span>
               <span class="ref" [style.left.%]="occupancyAlert"></span>
             </div>
           </li>
         }
       </ul>
-      <p class="his-note"><span class="ref-key"></span> Capacity alert {{ occupancyAlert }}%</p>
+      <p class="his-note"><span class="ref-key"></span> {{ 'Capacity alert' | t }} {{ occupancyAlert }}%</p>
     </article>
 
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Medical staff <em class="tag tag--live">Live</em></h2>
-          <p>{{ kpi.doctors }} active doctors</p>
+          <h2>{{ 'Medical staff' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></h2>
+          <p>{{ kpi.doctors }} {{ 'active doctors' | t }}</p>
         </div>
-        <a routerLink="/doctors" class="his-link">All <i class="ri-arrow-right-s-line"></i></a>
+        <a routerLink="/doctors" class="his-link">{{ 'All' | t }} <i class="ri-arrow-right-s-line"></i></a>
       </header>
       <ul class="his-people">
         @for (d of staff; track d.name) {
           <li>
             <span class="his-avatar" [ngClass]="'av-' + d.tone">{{ d.initials }}</span>
             <div>
-              <strong>{{ d.name }}</strong>
-              <small>{{ d.specialty }}@if (d.branch) { <span> · {{ d.branch }}</span> }</small>
+              <strong>{{ i18n.pick(d.name, d.nameAr) }}</strong>
+              <small>{{ i18n.pick(d.specialty, d.specialtyAr) }}@if (d.branch) { <span> · {{ d.branch | t }}</span> }</small>
             </div>
             @if (d.years !== null) {
-              <span class="his-people__meta">{{ d.years }} yrs</span>
+              <span class="his-people__meta">{{ d.years }} {{ 'yrs' | t }}</span>
             }
           </li>
         } @empty {
@@ -284,21 +284,21 @@
     <article class="his-card">
       <header class="his-card__head">
         <div>
-          <h2>Recent registrations <em class="tag tag--live">Live</em></h2>
-          <p>Newest patient files</p>
+          <h2>{{ 'Recent registrations' | t }} <em class="tag tag--live">{{ 'Live' | t }}</em></h2>
+          <p>{{ 'Newest patient files' | t }}</p>
         </div>
-        <a routerLink="/patients" class="his-link">All <i class="ri-arrow-right-s-line"></i></a>
+        <a routerLink="/patients" class="his-link">{{ 'All' | t }} <i class="ri-arrow-right-s-line"></i></a>
       </header>
       <ul class="his-people">
         @for (p of recentPatients; track p.mrn) {
           <li>
             <span class="his-avatar his-avatar--soft"><i [class]="p.gender === 'Female' ? 'ri-women-line' : 'ri-men-line'"></i></span>
             <div>
-              <strong>{{ p.name }}</strong>
-              <small>{{ p.mrn }}@if (p.age !== null) { <span> · {{ p.age }} y</span> }@if (p.branch) { <span> · {{ p.branch }}</span> }</small>
+              <strong>{{ i18n.pick(p.name, p.nameAr) }}</strong>
+              <small>{{ p.mrn }}@if (p.age !== null) { <span> · {{ '{n} y' | t: { n: p.age } }}</span> }@if (p.branch) { <span> · {{ p.branch | t }}</span> }</small>
             </div>
             @if (p.created) {
-              <span class="his-people__meta">{{ p.created | date: 'd MMM' }}</span>
+              <span class="his-people__meta">{{ i18n.date(p.created, { day: 'numeric', month: 'short' }) }}</span>
             }
           </li>
         } @empty {

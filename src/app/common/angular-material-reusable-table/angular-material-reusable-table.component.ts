@@ -114,8 +114,20 @@ export class ReusableMaterialTableComponent implements AfterViewInit {
   this.onAddNewDeatilsChange.emit();
   }
 
-  getCellValue(row: any, col: any): any {
+  /**
+   * Arabic variant of a cell: `nameEn` (or plain `doctorName`) reads `nameAr` (`doctorNameAr`) when the row has
+   * one and the table does not already list it as its own column; columns flagged `translate: true` (status, type, gender…) go through the dictionary.
+   */
+  private localizedValue(row: any, col: any): any {
     const value = row[col.field];
+    if (!this.i18n.isAr()) return value;
+    const arField = col.field.replace(/En$/, '') + 'Ar';
+    if (row[arField] && !this.columns.some(c => c.field === arField)) return row[arField];
+    return col.translate && typeof value === 'string' ? this.i18n.t(value) : value;
+  }
+
+  getCellValue(row: any, col: any): any {
+    const value = this.localizedValue(row, col);
     if (col.formatter) {
       return col.formatter(value, row);
     }
@@ -130,7 +142,7 @@ export class ReusableMaterialTableComponent implements AfterViewInit {
   }
 
   getBadgeLabel(value: boolean, col: any): string {
-    return value ? col.badge?.trueLabel : col.badge?.falseLabel;
+    return this.i18n.t(value ? col.badge?.trueLabel : col.badge?.falseLabel);
   }
 
   getBadgeClass(value: boolean, col: any): string {

@@ -9,6 +9,7 @@ import SYSTEM_AR from './ar.system.json';
 
 export type Lang = 'en' | 'ar';
 const STORAGE_KEY = 'his_lang';
+const DICTIONARIES: Record<Lang, Record<string, string>> = { ar: { ...SYSTEM_AR, ...AR }, en: EN };
 
 /** Locale used by date/number helpers that live outside Angular DI (e.g. booking.utils). */
 let currentLocale = 'en-GB';
@@ -23,6 +24,7 @@ export class I18nService {
   private readonly originalText = new WeakMap<Text, string>();
   private readonly renderedText = new WeakMap<Text, string>();
   private readonly originalAttributes = new WeakMap<Element, Map<string, string>>();
+  private readonly renderedAttributes = new WeakMap<Element, Map<string, string>>();
 
   readonly lang = signal<Lang>(this.readStored());
   readonly isAr = computed(() => this.lang() === 'ar');
@@ -64,8 +66,7 @@ export class I18nService {
   /** Translate English UI text. `{name}` placeholders are filled from params. */
   t(key: string, params?: Record<string, unknown>): string {
     if (key == null) return '';
-    const dictionary: Record<string, string> = this.lang() === 'ar' ? { ...SYSTEM_AR, ...AR } : EN;
-    let s = dictionary[key] ?? key;
+    let s = DICTIONARIES[this.lang()][key] ?? key;
     if (params) for (const [k, v] of Object.entries(params)) s = s.split(`{${k}}`).join(String(v ?? ''));
     return s;
   }
@@ -77,7 +78,8 @@ export class I18nService {
 
   date(value: string | Date | null | undefined, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) {
     if (!value) return '';
-    const d = typeof value === 'string' ? new Date(value) : value;
+    // Date-only strings are calendar days: parse them as local midnight, not UTC.
+    const d = typeof value === 'string' ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value) : value;
     return isNaN(d.getTime()) ? '' : d.toLocaleString(this.locale(), opts);
   }
 
@@ -117,7 +119,8 @@ export class I18nService {
       while ((node = walker.nextNode())) {
         const textNode = node as Text;
         const parent = textNode.parentElement;
-        if (!parent || ['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(parent.tagName)) continue;
+        // mat-icon text is a font ligature name ("edit", "delete"); translating it breaks the icon.
+        if (!parent || parent.closest('script, style, code, pre, mat-icon, [translate="no"]')) continue;
         const lastRendered = this.renderedText.get(textNode);
         if (!this.originalText.has(textNode) || (lastRendered !== undefined && textNode.data !== lastRendered)) {
           this.originalText.set(textNode, textNode.data);
@@ -136,12 +139,16 @@ export class I18nService {
         if (!originals) {
           originals = new Map<string, string>();
           this.originalAttributes.set(element, originals);
+          this.renderedAttributes.set(element, new Map<string, string>());
         }
+        const renderedValues = this.renderedAttributes.get(element)!;
         for (const attribute of ['placeholder', 'title', 'aria-label']) {
           const current = element.getAttribute(attribute);
           if (current == null) continue;
-          if (!originals.has(attribute)) originals.set(attribute, current);
+          // A value we did not write ourselves came from Angular: treat it as the new source text.
+          if (!originals.has(attribute) || current !== renderedValues.get(attribute)) originals.set(attribute, current);
           const translated = this.t(originals.get(attribute)!);
+          renderedValues.set(attribute, translated);
           if (current !== translated) element.setAttribute(attribute, translated);
         }
       }

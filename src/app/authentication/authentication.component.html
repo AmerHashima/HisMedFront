@@ -83,7 +83,7 @@
       @if (errorMessage) {
         <div class="his-alert" role="alert">
           <i class="ri-error-warning-line"></i>
-          <span>{{ errorMessage }}</span>
+          <span>{{ errorMessage | t }}</span>
           <button type="button" class="his-alert__close" (click)="clearError()" [attr.aria-label]="'Dismiss' | t">
             <i class="ri-close-line"></i>
           </button>

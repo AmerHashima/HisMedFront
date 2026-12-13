@@ -4,9 +4,11 @@ import {
 } from '@angular/forms';
 import { Optional, Self } from '@angular/core';
 import { NgControl } from '@angular/forms';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+
 @Component({
   selector: 'app-toggle-btn',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './toggle-btn.component.html',
   styleUrl: './toggle-btn.component.scss',
 })
@@ -81,7 +83,7 @@ export class ToggleBtnComponent implements ControlValueAccessor {
         case 'required':
           return `This field is required`;
         default:
-          return `${key} error`;
+          return 'Invalid value';
       }
     });
   }

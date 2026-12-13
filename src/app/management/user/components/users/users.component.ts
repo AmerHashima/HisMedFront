@@ -176,6 +176,7 @@ export class UsersComponent {
     {
       field: 'gender',
       header: 'Gender',
+      translate: true,
       type: 'text',
       formatter: (value?: string) => value || '-'
     },

@@ -13,10 +13,11 @@ import { InputComponent } from 'src/app/common/input/input.component';
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { ValidationErrorService } from 'src/app/common/service/validation-error.service';
 import { FileUploadComponent } from 'src/app/common/file-upload/file-upload.component';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-patient-form',
-  imports: [ButtonComponent, SpkFlatpickrComponent, SpkNgSelectComponent,
+  imports: [TranslatePipe, ButtonComponent, SpkFlatpickrComponent, SpkNgSelectComponent,
     InputComponent, AsyncPipe, ReactiveFormsModule, NgFor, NgIf, FileUploadComponent],
   templateUrl: './patient-form.component.html',
   styleUrl: './patient-form.component.scss'

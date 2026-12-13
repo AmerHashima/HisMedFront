@@ -8,10 +8,11 @@ import { ToggleBtnComponent } from 'src/app/common/toggle-btn/toggle-btn.compone
 import { ButtonComponent } from 'src/app/common/button/button.component';
 import { ReusableMaterialTableComponent } from 'src/app/common/angular-material-reusable-table/angular-material-reusable-table.component';
 import { ValidationErrorService } from 'src/app/common/service/validation-error.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-look-up-master-form',
-  imports: [InputComponent, ToggleBtnComponent, ButtonComponent, ReactiveFormsModule, ReusableMaterialTableComponent],
+  imports: [TranslatePipe, InputComponent, ToggleBtnComponent, ButtonComponent, ReactiveFormsModule, ReusableMaterialTableComponent],
   templateUrl: './look-up-master-form.component.html',
   styleUrl: './look-up-master-form.component.scss',
 })

@@ -46,7 +46,7 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h6 class="mb-0 fw-semibold">
-      {{ dayName() }}
+      {{ dayName() | t }}
     </h6>
   </div>
 
@@ -67,7 +67,7 @@
         <div class="d-flex align-items-center text-muted">
           <i class="bi bi-stopwatch"></i>
           <span class="ms-1">
-            {{ slot.slotDurationMinutes }} Minutes
+            {{ slot.slotDurationMinutes }} {{ 'Minutes' | t }}
           </span>
         </div>
       </div>

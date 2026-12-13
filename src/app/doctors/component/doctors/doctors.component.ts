@@ -208,7 +208,7 @@ export class DoctorsComponent {
     { field: 'username', header: 'Username', type: 'text' },
     { field: 'doctorFullName', header: 'Doctor Name', type: 'text' },
     { field: 'licenseNumber', header: 'license Number', type: 'text' },
-    { field: 'branchName', header: 'Branch', type: 'text' },
+    { field: 'branchName', header: 'Branch', type: 'text', translate: true },
     { field: 'specialtyNameEn', header: 'Speciality', type: 'text' },
     {
       field: 'isActive',

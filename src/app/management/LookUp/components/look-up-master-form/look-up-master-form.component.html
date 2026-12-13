@@ -67,7 +67,7 @@
   @if(lookupCode()){
   <div class="detailsTable rounded p-3">
     <div class='p-2 text-end'>
-             <span class="addDetail" (click)="handleAddNewDetails()">Add New Detail</span>
+             <span class="addDetail" (click)="handleAddNewDetails()">{{ 'Add New Detail' | t }}</span>
     </div>
       <app-reusable-material-table
       [columns]="columns"

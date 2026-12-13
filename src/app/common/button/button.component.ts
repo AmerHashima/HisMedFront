@@ -1,8 +1,10 @@
 import { Component, input } from '@angular/core';
 
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
+
 @Component({
   selector: 'app-button',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss'
 })

@@ -1,12 +1,13 @@
 import { Component, ElementRef, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
     selector: 'app-sign-up',
     standalone:true,
     templateUrl: './sign-up.component.html',
     styleUrls: ['./sign-up.component.scss'],
-    imports: [RouterLink]
+    imports: [TranslatePipe, RouterLink]
 })
 export class SignUpComponent implements OnInit {
   constructor(private elementRef: ElementRef) { }

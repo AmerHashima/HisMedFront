@@ -1,7 +1,10 @@
-import { Component, input, computed } from '@angular/core';
+import { Component, inject, input, computed } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 import { FlatpickrModule } from 'angularx-flatpickr';
 import { CommonModule } from '@angular/common';
+import { Arabic } from 'flatpickr/dist/l10n/ar';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 import { FormsModule } from '@angular/forms';
 import { Optional, Self } from '@angular/core';
 import { NgControl } from '@angular/forms';
@@ -11,7 +14,8 @@ import { NgControl } from '@angular/forms';
   imports: [
     FlatpickrModule,
     CommonModule,
-    FormsModule
+    FormsModule,
+    TranslatePipe
   ],
   templateUrl: './spk-flatpickr.component.html',
 })
@@ -38,6 +42,9 @@ export default class SpkFlatpickrComponent implements ControlValueAccessor {
   private onTouched: () => void = () => { };
 
   // ─── Computed / Helpers ───────────────────────────────────────────
+  private readonly i18n = inject(I18nService);
+  readonly calendarLocale = computed(() => (this.i18n.isAr() ? { ...Arabic, amPM: ['ص', 'م'] } : 'default'));
+
   // Optional: you can expose a computed class string if needed
   readonly inputClasses = computed(() => {
     const base = 'form-control form-control-lg';
@@ -126,7 +133,7 @@ export default class SpkFlatpickrComponent implements ControlValueAccessor {
         case 'invalidDateRange':
           return 'End date must be after start date';
         default:
-          return `${key} error`;
+          return 'Invalid value';
       }
     });
   }

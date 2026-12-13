@@ -1,12 +1,13 @@
 import { Component, OnInit, ElementRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
     selector: 'app-forgot-password',
     standalone:true,
     templateUrl: './forgot-password.component.html',
     styleUrls: ['./forgot-password.component.scss'],
-    imports: [RouterLink]
+    imports: [TranslatePipe, RouterLink]
 }) 
 export class ForgotPasswordComponent implements OnInit {
   constructor(private elementRef: ElementRef) {}

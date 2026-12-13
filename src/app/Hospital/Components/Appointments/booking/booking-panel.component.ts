@@ -258,6 +258,11 @@ export class BookingPanelComponent implements AfterViewInit {
     return this.i18n.pick(p.name, p.nameAr);
   }
 
+  bookedPatientName(a: AppointmentVM) {
+    const p = this.patient();
+    return p ? this.patientName(p) : a.patientName;
+  }
+
   // ---------- quick registration ----------
   private emptyReg() {
     const q = this.patientQuery?.() ?? '';

@@ -113,7 +113,7 @@ export class AuthenticationComponent implements OnInit, OnDestroy {
             localStorage.removeItem(REMEMBER_KEY);
           }
           const name = res.data.user?.fullName || res.data.user?.username || '';
-          this.toastr.success(`${this.i18n.t('Welcome back')}${name ? '، ' + name : ''}`, 'HisMed', {
+          this.toastr.success(`${this.i18n.t('Welcome back')}${name ? (this.i18n.isAr() ? '، ' : ', ') + name : ''}`, 'HisMed', {
             timeOut: 2500,
             positionClass: 'toast-top-right',
           });

@@ -16,7 +16,7 @@
   </div>
 
   @if (loadError()) {
-    <div class="alert alert-danger d-flex align-items-center gap-2"><i class="ri-error-warning-line fs-18"></i>{{ loadError() }}</div>
+    <div class="alert alert-danger d-flex align-items-center gap-2"><i class="ri-error-warning-line fs-18"></i>{{ (loadError() ?? '') | t }}</div>
   }
 
   <div class="his-book__grid">
@@ -25,8 +25,8 @@
       <div class="his-docs__filters">
         <div class="his-input-icon">
           <i class="ri-search-line"></i>
-          <input class="form-control" type="search" placeholder="Search doctor or specialty"
-            [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search doctors" />
+          <input class="form-control" type="search" [placeholder]="'Search doctor or specialty' | t"
+            [ngModel]="search()" (ngModelChange)="search.set($event)" [attr.aria-label]="'Search doctors' | t" />
         </div>
         <div class="his-docs__selects">
           <spk-ng-select
@@ -86,9 +86,9 @@
                   <span class="his-doc__main">
                     <span class="his-doc__name">{{ 'Doctor title' | t }} {{ doctorDisplayName(d) }}</span>
                     <span class="his-doc__meta"><i class="ri-hospital-line"></i> {{ d.branch | t }}</span>
-                    <span class="his-doc__days" aria-label="Working days">
+                    <span class="his-doc__days" [attr.aria-label]="'Working days' | t">
                       @for (dow of weekOrder; track dow) {
-                        <span class="his-doc__day" [class.on]="workDays(d).has(dow)" [title]="dayLabel(dow)">{{ dayLabel(dow) }}</span>
+                        <span class="his-doc__day" [class.on]="workDays(d).has(dow)" [title]="dayLabel(dow, 'long')">{{ dayLabel(dow, 'narrow') }}</span>
                       }
                       @if (d.blocks.length) { <span class="his-doc__hours">{{ hoursSummary(d) }}</span> }
                       @else { <span class="his-doc__hours text-muted">{{ 'No schedule' | t }}</span> }
@@ -105,7 +105,7 @@
           </div>
         } @empty {
           @if (!loading()) {
-            <div class="his-empty"><i class="ri-stethoscope-line"></i><span>No doctors match these filters.</span></div>
+            <div class="his-empty"><i class="ri-stethoscope-line"></i><span>{{ 'No doctors match these filters.' | t }}</span></div>
           }
         }
       </div>
@@ -130,10 +130,10 @@
       }
 
       <div class="his-cal__toolbar">
-        <div class="btn-group his-nav" role="group" aria-label="Navigate">
-          <button type="button" class="btn" (click)="prev()" aria-label="Previous"><i class="ri-arrow-left-s-line"></i></button>
+        <div class="btn-group his-nav" role="group" [attr.aria-label]="'Navigate' | t">
+          <button type="button" class="btn" (click)="prev()" [attr.aria-label]="'Previous' | t"><i class="ri-arrow-left-s-line"></i></button>
           <button type="button" class="btn" (click)="today()">{{ 'Today' | t }}</button>
-          <button type="button" class="btn" (click)="next()" aria-label="Next"><i class="ri-arrow-right-s-line"></i></button>
+          <button type="button" class="btn" (click)="next()" [attr.aria-label]="'Next' | t"><i class="ri-arrow-right-s-line"></i></button>
         </div>
         <h6 class="his-cal__range">{{ rangeTitle() }}
           @if (apptLoading()) { <span class="spinner-border spinner-border-sm text-primary ms-2" role="status"></span> }
@@ -149,7 +149,7 @@
         </div>
       </div>
 
-      <ul class="his-legend" aria-label="Legend">
+      <ul class="his-legend" [attr.aria-label]="'Legend' | t">
         <li><span class="his-legend__sw his-legend__sw--free"></span>{{ 'Available — click to book' | t }}</li>
         @for (k of ['Scheduled', 'Confirmed', 'Completed', 'No Show', 'Cancelled']; track k) {
           <li class="his-chip his-chip--{{ statusMeta[k].cls }}"><i [class]="statusMeta[k].icon"></i>{{ statusMeta[k].label | t }}</li>
@@ -200,9 +200,9 @@
         <span class="his-chip his-chip--lg his-chip--{{ m.cls }}"><i [class]="m.icon"></i>{{ m.label | t }}</span>
 
         <div class="his-pcard">
-          <span class="his-pcard__avatar">{{ initials(a.patientName) }}</span>
+          <span class="his-pcard__avatar">{{ initials(patientDisplayName(a)) }}</span>
           <div>
-            <strong>{{ a.patientName }}</strong>
+            <strong>{{ patientDisplayName(a) }}</strong>
             <span>{{ a.patientMRN }}</span>
           </div>
         </div>

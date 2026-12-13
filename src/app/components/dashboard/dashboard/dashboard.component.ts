@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NgApexchartsModule } from 'ng-apexcharts';
@@ -22,9 +22,12 @@ interface ApptRow {
   id: string;
   date: Date;
   patient: string;
+  patientAr: string;
   mrn: string;
   doctor: string;
+  doctorAr: string;
   specialty: string;
+  specialtyAr: string;
   type: string;
   status: string;
 }
@@ -75,7 +78,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private themeObserver?: MutationObserver;
 
   readonly today = new Date();
-  readonly userName = this.auth.getUser()?.fullName || this.auth.getUser()?.username || 'Doctor';
+  readonly userName = this.auth.getUser()?.fullName || this.auth.getUser()?.username || '';
   readonly greeting = this.buildGreeting();
 
   isDark = false;
@@ -86,8 +89,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   kpi = { patients: 0, doctors: 0, todayAppts: 0, todayDone: 0, todayPending: 0, totalAppts: 0 };
   upcoming: ApptRow[] = [];
   statusSlices: StatusSlice[] = [];
-  recentPatients: { name: string; mrn: string; age: number | null; gender: string; branch: string; created: Date | null }[] = [];
-  staff: { initials: string; name: string; specialty: string; branch: string; years: number | null; tone: number }[] = [];
+  recentPatients: { name: string; nameAr: string; mrn: string; age: number | null; gender: string; branch: string; created: Date | null }[] = [];
+  staff: { initials: string; name: string; nameAr: string; specialty: string; specialtyAr: string; branch: string; years: number | null; tone: number }[] = [];
 
   // ---------- SAMPLE ----------
   readonly wards: Ward[] = [
@@ -112,7 +115,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     { tone: 'good', icon: 'ri-checkbox-circle-line', label: 'Done', title: '12 discharges completed today', meta: 'Inpatient · 2 h ago' },
   ];
 
-  readonly visitDays = this.lastNDays(14);
+  readonly visitDays = computed(() => this.lastNDays(14, this.i18n.locale()));
   readonly visitSeries = [
     { name: 'Outpatient', data: [142, 156, 149, 171, 88, 64, 158, 167, 175, 162, 181, 97, 71, 169] },
     { name: 'Emergency', data: [38, 42, 35, 47, 51, 56, 40, 44, 39, 46, 43, 58, 61, 45] },
@@ -169,9 +172,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
           id: a.oid,
           date: this.parseApiDate(a.appointmentDate),
           patient: a.patientName || p?.fullNameEn || '—',
+          patientAr: p?.fullNameAr || '',
           mrn: a.patientMRN || p?.mrn || '',
           doctor: a.doctorName || (d ? `Dr. ${d.firstNameEn ?? ''} ${d.lastNameEn ?? ''}`.trim() : '—'),
+          doctorAr: this.doctorNameAr(d),
           specialty: a.specialtyName || d?.specialtyNameEn || '',
+          specialtyAr: d?.specialtyNameAr || '',
           type: a.appointmentType || 'Visit',
           status: a.status || 'Scheduled',
         };
@@ -202,6 +208,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         .slice(0, 5)
         .map((p) => ({
           name: p.fullNameEn || `${p.firstNameEn} ${p.lastNameEn}`,
+          nameAr: p.fullNameAr || `${p.firstNameAr ?? ''} ${p.lastNameAr ?? ''}`.trim(),
           mrn: p.mrn,
           age: p.age ?? null,
           // genderName is not populated by Patient/query, so fall back to the GENDER lookup id
@@ -216,7 +223,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
         return {
           initials: name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase(),
           name: `Dr. ${name}`,
+          nameAr: this.doctorNameAr(d),
           specialty: d.specialtyNameEn || '—',
+          specialtyAr: d.specialtyNameAr || '',
           branch: d.branchName || '',
           years: d.yearsOfExperience ?? null,
           tone: i % 5,
@@ -226,6 +235,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   // ================= helpers =================
+  private doctorNameAr(d: any): string {
+    const name = [d?.firstNameAr, d?.lastNameAr].filter(Boolean).join(' ');
+    return name && `د. ${name}`;
+  }
+
   statusKey(status: string): string {
     return (status || '').toLowerCase().replace(/[^a-z]/g, '');
   }
@@ -265,8 +279,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
   }
 
-  private lastNDays(n: number): string[] {
-    const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+  private lastNDays(n: number, locale: string): string[] {
+    const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
     return Array.from({ length: n }, (_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - (n - 1 - i));
@@ -281,7 +295,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const colors = (this.isDark ? SLOTS.dark : SLOTS.light).slice(0, 2);
 
     this.visitsChart = {
-      series: this.visitSeries,
+      series: this.visitSeries.map((s) => ({ ...s, name: this.i18n.t(s.name) })),
       chart: {
         type: 'area',
         height: 300,
@@ -303,7 +317,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         padding: { left: 8, right: 8 },
       },
       xaxis: {
-        categories: this.visitDays,
+        categories: this.visitDays(),
         axisBorder: { show: false },
         axisTicks: { show: false },
         crosshairs: { show: true, stroke: { color: c.text, width: 1, dashArray: 0 } },

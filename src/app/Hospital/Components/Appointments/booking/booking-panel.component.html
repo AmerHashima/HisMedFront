@@ -15,7 +15,7 @@
     <div class="bp__body bp-done">
       <div class="bp-done__icon"><i class="ri-check-line"></i></div>
       <h4>{{ 'Appointment booked' | t }}</h4>
-      <p>{{ '{patient} is booked with {doctor}.' | t: { patient: s.patientName, doctor: doctorName(s.doctorId, s.doctorName) } }}</p>
+      <p>{{ '{patient} is booked with {doctor}.' | t: { patient: bookedPatientName(s), doctor: doctorName(s.doctorId, s.doctorName) } }}</p>
       <div class="bp-done__card">
         <div><i class="ri-calendar-line"></i><span>{{ fmtDateTime(s.appointmentDate) }}</span></div>
         <div><i class="ri-stethoscope-line"></i><span>{{ doctorName(s.doctorId, s.doctorName) }} · {{ i18n.pick(doctor()?.specialty, doctor()?.specialtyAr) }}</span></div>
@@ -24,7 +24,7 @@
         <div><i [class]="statusMeta(s.status).icon"></i><span>{{ statusMeta(s.status).label | t }} · {{ 'MRN' | t }} {{ s.patientMRN }}</span></div>
       </div>
       <div class="bp-done__actions">
-        <button type="button" class="btn btn-primary" (click)="bookAnother()"><i class="ri-repeat-line"></i> {{ 'Another time for {name}' | t: { name: s.patientName.split(' ')[0] } }}</button>
+        <button type="button" class="btn btn-primary" (click)="bookAnother()"><i class="ri-repeat-line"></i> {{ 'Another time for {name}' | t: { name: bookedPatientName(s).split(' ')[0] } }}</button>
         <button type="button" class="btn btn-light" (click)="newBooking()"><i class="ri-user-add-line"></i> {{ 'Book a different patient' | t }}</button>
         <button type="button" class="btn btn-link" (click)="close()">{{ 'Done' | t }}</button>
       </div>
@@ -128,7 +128,7 @@
                 </select>
               </label>
             </div>
-            @if (regError()) { <div class="bp-error"><i class="ri-error-warning-line"></i>{{ regError() }}</div> }
+            @if (regError()) { <div class="bp-error"><i class="ri-error-warning-line"></i>{{ regError() | t }}</div> }
             <div class="bp-reg__foot">
               <button type="button" class="btn btn-primary btn-sm" (click)="saveRegister()" [disabled]="regSaving()">
                 @if (regSaving()) { <span class="spinner-border spinner-border-sm me-1"></span> }
@@ -243,7 +243,7 @@
           <span>{{ (patient() ? 'Pick a free time above' : 'Start with the patient') | t }}</span>
         }
       </div>
-      @if (error()) { <div class="bp-error bp-error--foot"><i class="ri-error-warning-line"></i>{{ error() }}</div> }
+      @if (error()) { <div class="bp-error bp-error--foot"><i class="ri-error-warning-line"></i>{{ error() | t }}</div> }
       <div class="bp__foot-actions">
         <button type="button" class="btn btn-light" (click)="close()">{{ 'Cancel' | t }}</button>
         <button type="button" class="btn btn-primary" (click)="book()" [disabled]="!canBook()">

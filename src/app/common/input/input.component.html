@@ -1,6 +1,6 @@
 <!-- <div class="d-flex flex-column gap-1">
   @if (label()) {
-    <label class="form-label mb-0">{{ label() }}</label>
+    <label class="form-label mb-0">{{ label() | t }}</label>
   }
 
   <div class="input-group"       [class.is-invalid]="showErrors()">
@@ -12,7 +12,7 @@
     <input
       class="form-control form-control-lg"
       [type]="type()"
-      [placeholder]="placeholder()"
+      [placeholder]="placeholder() | t"
       [disabled]="isDisabled()"
       [value]="value()"
       (input)="onInput($event)"
@@ -29,7 +29,7 @@
 
 <div class="d-flex flex-column gap-1">
   @if (label()) {
-    <label class="form-label mb-0">{{ label() }}</label>
+    <label class="form-label mb-0">{{ label() | t }}</label>
   }
 
   <div class="input-group" [class.is-invalid]="showErrors()">
@@ -41,7 +41,7 @@
     <input
       class="form-control form-control-lg"
       [type]="type()"
-      [placeholder]="placeholder()"
+      [placeholder]="placeholder() | t"
       [disabled]="isDisabled()"
       [value]="value()"
       (input)="onInput($event)"
@@ -51,7 +51,7 @@
 
   @if (showErrors()) {
     <div class="invalid-feedback d-block">
-      {{ errorMessage() }}
+      {{ errorMessage() | t }}
     </div>
   }
 </div>

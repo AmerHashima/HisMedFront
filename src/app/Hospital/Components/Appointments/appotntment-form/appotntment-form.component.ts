@@ -59,9 +59,9 @@ export class AppotntmentFormComponent implements OnInit {
     return this.i18n.pick(doctor.specialty, doctor.specialtyAr);
   }
 
-  dayLabel(day: number): string {
+  dayLabel(day: number, weekday: 'long' | 'narrow'): string {
     const date = new Date(2026, 0, 4 + day);
-    return this.i18n.date(date, { weekday: 'short' });
+    return this.i18n.date(date, { weekday });
   }
 
   patientDisplayName(appointment: AppointmentVM): string {
@@ -116,7 +116,7 @@ export class AppotntmentFormComponent implements OnInit {
     const sp = new Set(this.specialtyFilter());
     const br = new Set(this.branchFilter());
     return this.doctors().filter((d) =>
-      (!q || d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q)) &&
+      (!q || [d.name, d.nameAr, d.specialty, d.specialtyAr].some((v) => v?.toLowerCase().includes(q))) &&
       (!sp.size || sp.has(d.specialty)) &&
       (!br.size || br.has(d.branch) || d.blocks.some((b) => br.has(b.branchName))));
   });
@@ -229,6 +229,7 @@ export class AppotntmentFormComponent implements OnInit {
       this.appointments();
       this.exceptions();
       this.showCancelled();
+      this.i18n.lang(); // re-render headers, events and the range title when the language changes
       const bounds = this.timeBounds(doctor);
       untracked(() => queueMicrotask(() => this.refreshCalendar(doctor, bounds)));
     });
@@ -338,7 +339,7 @@ export class AppotntmentFormComponent implements OnInit {
         if (req !== this.apptRequest) return;
         this.loadedRange = '';
         this.apptLoading.set(false);
-        this.toastr.error('Could not load appointments for this period.');
+        this.toastr.error(this.i18n.t('Could not load appointments for this period.'));
       },
     });
   }
@@ -391,7 +392,9 @@ export class AppotntmentFormComponent implements OnInit {
   private refreshCalendar(doctor: DoctorVM | null, bounds: { min: string; max: string; slot: string; scroll: string; rowPx: number }) {
     const api = this.calendar?.getApi();
     if (!api) return;
+    const locale = this.i18n.isAr() ? arLocale : 'en';
     api.batchRendering(() => {
+      if (api.getOption('locale') !== locale) api.setOption('locale', locale);
       if (api.getOption('slotMinTime') !== bounds.min) api.setOption('slotMinTime', bounds.min);
       if (api.getOption('slotMaxTime') !== bounds.max) api.setOption('slotMaxTime', bounds.max);
       if (api.getOption('slotDuration') !== bounds.slot) api.setOption('slotDuration', bounds.slot);
@@ -401,6 +404,7 @@ export class AppotntmentFormComponent implements OnInit {
       api.setOption('dayHeaderContent', (arg: DayHeaderContentArg) => this.renderDayHeader(arg));
     });
     this.rowPx.set(bounds.rowPx);
+    this.rangeTitle.set(api.view.title);
     api.refetchEvents();
     if (doctor) api.scrollToTime(bounds.scroll);
   }
@@ -430,7 +434,7 @@ export class AppotntmentFormComponent implements OnInit {
         const blocks = d.blocks.filter((b) => b.dow === day.getDay());
         const st = x.start ?? (blocks.length ? blocks[0].start : '00:00:00');
         const en = x.end ?? (blocks.length ? blocks[blocks.length - 1].end : '23:59:00');
-        events.push({ start: `${ds}T${st}`, end: `${ds}T${en}`, display: 'background', classNames: ['his-ev-exc'], title: `${x.type}${x.reason ? ' · ' + x.reason : ''}` });
+        events.push({ start: `${ds}T${st}`, end: `${ds}T${en}`, display: 'background', classNames: ['his-ev-exc'], title: `${this.i18n.t(x.type)}${x.reason ? ' · ' + x.reason : ''}` });
         events.push({ start: `${ds}T${st}`, end: `${ds}T${en}`, classNames: ['his-ev', 'his-ev--exc'], extendedProps: { kind: 'exc', exc: x }, editable: false });
       }
     }
@@ -455,7 +459,7 @@ export class AppotntmentFormComponent implements OnInit {
       if (!works) badge = `<span class="his-dh__badge his-dh__badge--off">${this.i18n.t('Off')}</span>`;
       else if (free) badge = `<span class="his-dh__badge his-dh__badge--free">${free} ${this.i18n.t('free')}</span>`;
       else if (past) badge = `<span class="his-dh__badge his-dh__badge--full">${this.i18n.t('Past')}</span>`;
-      else if (exc.length) badge = `<span class="his-dh__badge his-dh__badge--exc">${escapeHtml(exc[0].type)}</span>`;
+      else if (exc.length) badge = `<span class="his-dh__badge his-dh__badge--exc">${escapeHtml(this.i18n.t(exc[0].type))}</span>`;
       else badge = `<span class="his-dh__badge his-dh__badge--full">${this.i18n.t('Full')}</span>`;
     }
     return {
@@ -472,7 +476,7 @@ export class AppotntmentFormComponent implements OnInit {
     }
     if (kind === 'exc') {
       const x = arg.event.extendedProps['exc'] as ScheduleException;
-      return { html: `<div class="his-ev__exc"><i class="ri-forbid-2-line"></i><span><b>${escapeHtml(x.type)}</b>${x.reason ? ' · ' + escapeHtml(x.reason) : ''}</span></div>` };
+      return { html: `<div class="his-ev__exc"><i class="ri-forbid-2-line"></i><span><b>${escapeHtml(this.i18n.t(x.type))}</b>${x.reason ? ' · ' + escapeHtml(x.reason) : ''}</span></div>` };
     }
     const a = arg.event.extendedProps['appt'] as AppointmentVM | undefined;
     if (!a) return { html: '' }; // background (blocked-time) shading has no content of its own
@@ -526,7 +530,7 @@ export class AppotntmentFormComponent implements OnInit {
       api?.scrollToTime(`${pad(Math.max(0, first.start.getHours() - 1))}:00:00`);
       this.openBooking(first);
     }
-    else this.toastr.info('No free slots in the next 60 days for this doctor.');
+    else this.toastr.info(this.i18n.t('No free slots in the next 60 days for this doctor.'));
   }
 
   /** First free slot from today on. Booked slots are only known for the loaded range; the API rejects a clash anyway. */
@@ -570,12 +574,12 @@ export class AppotntmentFormComponent implements OnInit {
     const s = this.rangeStart(), e = this.rangeEnd();
     const t = new Date(a.appointmentDate).getTime();
     if (s && e && t >= s.getTime() && t < e.getTime()) this.appointments.update((list) => [...list, a]);
-    this.toastr.success(`${a.patientName} · ${fmtDateTime(a.appointmentDate)}`, 'Appointment booked');
+    this.toastr.success(`${this.patientDisplayName(a)} · ${fmtDateTime(a.appointmentDate)}`, this.i18n.t('Appointment booked'));
   }
 
   onPatientCreated(p: PatientVM) {
     this.patients.update((list) => [p, ...list]);
-    this.toastr.success(`${p.name} · ${p.mrn}`, 'Patient registered');
+    this.toastr.success(`${this.i18n.pick(p.name, p.nameAr)} · ${p.mrn}`, this.i18n.t('Patient registered'));
   }
 
   /** Closing the panel: show the doctor/week of what was just booked so the user sees it on the calendar. */
@@ -604,11 +608,11 @@ export class AppotntmentFormComponent implements OnInit {
         const updated = { ...a, status };
         this.appointments.update((list) => list.map((x) => (x.oid === a.oid ? updated : x)));
         this.details.set(updated);
-        this.toastr.success(`Marked as ${statusMeta(status).label.toLowerCase()}.`, a.patientName);
+        this.toastr.success(this.i18n.t('Marked as {status}.', { status: this.i18n.t(statusMeta(status).label).toLowerCase() }), this.patientDisplayName(a));
       },
       error: (err) => {
         this.saving.set(false);
-        this.toastr.error(err?.error?.message || 'Could not update the appointment.');
+        this.toastr.error(this.i18n.t(err?.error?.message || 'Could not update the appointment.'));
       },
     });
   }

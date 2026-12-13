@@ -68,6 +68,7 @@ export function mapApiDoctorToDoctorVM(api: ApiDocor): DoctorVM {
 
     username: api.username,
     doctorFullName: api.doctorFullName,
+    doctorFullNameAr: [api.firstNameAr, api.lastNameAr].filter(Boolean).join(' '),
     specialtyNameEn: api.specialtyNameEn,
     specialtyNameAr: api.specialtyNameAr,
     departmentName: api.departmentName,

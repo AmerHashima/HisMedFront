@@ -4,14 +4,13 @@ import { ApiResponse, ApiSearchResponse } from 'src/app/common/Models/api-respon
 import ApiService from 'src/app/shared/services/api.service';
 import { RequestWrapper } from 'src/app/common/Models/request';
 import { APIAppointment, Appointment } from '../models/appointment';
-import { I18nService } from 'src/app/shared/i18n/i18n.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AppointmentService {
 
-  constructor(private apiService: ApiService, private i18n: I18nService) { }
+  constructor(private apiService: ApiService) { }
 
   getAppointments(): Observable<APIAppointment[]> {
     return forkJoin({
@@ -27,13 +26,16 @@ export class AppointmentService {
         const patientEn = patient?.fullNameEn || [patient?.firstNameEn, patient?.lastNameEn].filter(Boolean).join(' ');
         const patientAr = patient?.fullNameAr || [patient?.firstNameAr, patient?.lastNameAr].filter(Boolean).join(' ');
         const doctorEn = doctor?.fullNameEn || [doctor?.firstNameEn, doctor?.lastNameEn].filter(Boolean).join(' ');
-        const doctorAr = doctor?.fullNameAr || [doctor?.firstNameAr, doctor?.lastNameAr].filter(Boolean).join(' ');
+        const doctorAr = [doctor?.firstNameAr, doctor?.lastNameAr].filter(Boolean).join(' ') || doctor?.fullNameAr;
         return {
           ...a,
-          patientName: a.patientName || this.i18n.pick(patientEn, patientAr),
+          patientName: a.patientName || patientEn || patientAr,
+          patientNameAr: patientAr,
           patientMRN: a.patientMRN || patient?.mrn || '',
-          doctorName: a.doctorName || this.i18n.pick(doctorEn, doctorAr),
-          specialtyName: a.specialtyName || this.i18n.pick(doctor?.specialtyNameEn, doctor?.specialtyNameAr),
+          doctorName: a.doctorName || doctorEn || doctorAr,
+          doctorNameAr: doctorAr,
+          specialtyName: a.specialtyName || doctor?.specialtyNameEn || doctor?.specialtyNameAr,
+          specialtyNameAr: doctor?.specialtyNameAr,
           branchName: a.branchName || doctor?.branchName || '',
         };
       });

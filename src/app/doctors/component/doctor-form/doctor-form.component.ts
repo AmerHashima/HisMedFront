@@ -8,7 +8,7 @@ import { InputComponent } from 'src/app/common/input/input.component';
 import { UsersStore } from 'src/app/management/user/userStore/userStore';
 import { SpkNgSelectComponent } from 'src/app/common/spk-ng-select/spk-ng-select.component';
 import { LookupService } from 'src/app/common/service/lookup.service';
-import { AsyncPipe, DatePipe, KeyValuePipe } from '@angular/common';
+import { AsyncPipe, KeyValuePipe } from '@angular/common';
 import { HospitalBranchService } from 'src/app/Hospital/Services/hospital-branch.service';
 import { SpecialityService } from 'src/app/Hospital/Services/speciality.service';
 import { ValidationErrorService } from 'src/app/common/service/validation-error.service';
@@ -21,11 +21,13 @@ import { DoctorVM } from '../../models/doctor-vm';
 import { Filter, RequestWrapper } from 'src/app/common/Models/request';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { Router } from '@angular/router';
+import { I18nService } from 'src/app/shared/i18n/i18n.service';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-doctor-form',
-  imports: [ButtonComponent, ToggleBtnComponent, InputComponent,DoctorScheduleFormComponent,KeyValuePipe,
-    DatePipe,SpkNgSelectComponent, SpkFlatpickrComponent ,ReactiveFormsModule, AsyncPipe,
+  imports: [TranslatePipe, ButtonComponent, ToggleBtnComponent, InputComponent,DoctorScheduleFormComponent,KeyValuePipe,
+    SpkNgSelectComponent, SpkFlatpickrComponent ,ReactiveFormsModule, AsyncPipe,
     WorkingDayCardComponent],
   templateUrl: './doctor-form.component.html',
   styleUrl: './doctor-form.component.scss',
@@ -39,6 +41,7 @@ export class DoctorFormComponent {
   editScheduleEmitter = output<string>();
   shared=inject(SharedService);
   private router = inject(Router);
+  readonly i18n = inject(I18nService);
   fb = inject(FormBuilder);
   store = inject(DoctorStore);
   userStore = inject(UsersStore);
@@ -397,7 +400,7 @@ export class DoctorFormComponent {
     this.editScheduleEmitter.emit(period.oid);
   }
   deletePeriod(period: any) {
-    if (!confirm('Are you sure you want to delete this period?')) return;
+    if (!confirm(this.i18n.t('Are you sure you want to delete this period?'))) return;
 
     const allDetails = Object.values(period.days)
       .flat()

@@ -158,11 +158,11 @@ export class AllBranchesComponent {
   // 🔹 columns
   columns = [
     { field: 'code', header: 'Code', type: 'text' },
-    { field: 'name', header: 'Name', type: 'text' },
+    { field: 'name', header: 'Name', type: 'text', translate: true },
     { field: 'address', header: 'Address', type: 'text' },
-    { field: 'city', header: 'City', type: 'text' },
-    { field: 'country', header: 'Country', type: 'text' },
-    { field: 'state', header: 'State', type: 'text' },
+    { field: 'city', header: 'City', type: 'text', translate: true },
+    { field: 'country', header: 'Country', type: 'text', translate: true },
+    { field: 'state', header: 'State', type: 'text', translate: true },
     {
       field: 'isActive',
       header: 'Status',

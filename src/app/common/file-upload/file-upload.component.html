@@ -25,10 +25,10 @@
 
         @if (getFiles().length > 0){
         <div class="mt-3">
-          <h5>Selected files ({{ getFiles().length }}):</h5>
+          <h5>{{ 'Selected files' | t }} ({{ getFiles().length }}):</h5>
           <ul>
             @for(file of getFiles() ; track file){
-            <li>{{ file.filename }} ({{ file.fileSize | number }} bytes)</li>
+            <li>{{ file.filename }} ({{ file.fileSize | number }} {{ 'bytes' | t }})</li>
             }
           </ul>
         </div>

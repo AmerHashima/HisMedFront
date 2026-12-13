@@ -4,6 +4,7 @@ import { Doctor } from "./doctor";
 export interface DoctorVM extends Doctor {
   username: string;
   doctorFullName: string;
+  doctorFullNameAr: string;
 
   specialtyNameEn: string;
   specialtyNameAr: string;

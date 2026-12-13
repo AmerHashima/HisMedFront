@@ -1,12 +1,13 @@
 import { Component, ElementRef, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
     selector: 'app-error404',
     standalone:true,
     templateUrl: './error404.component.html',
     styleUrls: ['./error404.component.scss'],
-    imports: [RouterLink]
+    imports: [TranslatePipe, RouterLink]
 })
 export class Error404Component implements OnInit {
   constructor(private elementRef: ElementRef) {}

@@ -25,7 +25,7 @@
         placeholder=""
         icon="fa-solid fa-user"
         [errorMessages]="{
-          required: 'Username is required',
+          required: 'Identity value is required',
           backendError: apiFieldErrors['username'],
         }"
       />
@@ -73,7 +73,7 @@
     <div class="col-lg-3">
       <app-input
         formControlName="firstNameEn"
-        label="First Name"
+        label="First Name (EN)"
         type="text"
         placeholder="John"
         icon="fa-solid fa-user"
@@ -88,7 +88,7 @@
     <div class="col-lg-3">
       <app-input
         formControlName="middleNameEn"
-        label="Middle Name"
+        label="Middle Name (EN)"
         type="text"
         placeholder="John"
         icon="fa-solid fa-user"
@@ -103,7 +103,7 @@
     <div class="col-lg-3">
       <app-input
         formControlName="lastNameEn"
-        label="Last Name"
+        label="Last Name (EN)"
         type="text"
         placeholder="John"
         icon="fa-solid fa-user"
@@ -118,9 +118,9 @@
     <div class="col-lg-3">
       <app-input
         formControlName="firstNameAr"
-        label="First Name"
+        label="First Name (AR)"
         type="text"
-        placeholder="John"
+        placeholder="محمد"
         icon="fa-solid fa-user"
         [errorMessages]="{
           required: 'First Name is required',
@@ -133,9 +133,9 @@
     <div class="col-lg-3">
       <app-input
         formControlName="middleNameAr"
-        label="Middle Name"
+        label="Middle Name (AR)"
         type="text"
-        placeholder="John"
+        placeholder="أحمد"
         icon="fa-solid fa-user"
         [errorMessages]="{
           required: 'Middle Name is required',
@@ -148,9 +148,9 @@
     <div class="col-lg-3">
       <app-input
         formControlName="lastNameAr"
-        label="Last Name"
+        label="Last Name (AR)"
         type="text"
-        placeholder="John"
+        placeholder="العلي"
         icon="fa-solid fa-user"
         [errorMessages]="{
           required: 'Last Name is required',
@@ -202,7 +202,7 @@
         bindLabel="valueNameEn"
         bindValue="oid"
         [multiple]="false"
-        placeholder="Choose Status"
+        placeholder="Choose nationality"
         selectClass="form-control"
       />
     </div>
@@ -214,7 +214,7 @@
         bindLabel="valueNameEn"
         bindValue="oid"
         [multiple]="false"
-        placeholder="Choose Status"
+        placeholder="Choose blood group"
         selectClass="form-control"
       />
     </div>
@@ -234,9 +234,9 @@
 
   <div class="card custom-card">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h6 class="mb-0">Addresses</h6>
+      <h6 class="mb-0">{{ 'Addresses' | t }}</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" (click)="showAddresses = !showAddresses">
-        {{ showAddresses ? 'Collapse' : 'Expand' }}
+        {{ (showAddresses ? 'Collapse' : 'Expand') | t }}
       </button>
     </div>
     <div class="card-body" *ngIf="showAddresses" formArrayName="addresses">
@@ -273,18 +273,18 @@
           <div class="col-lg-3"><app-input formControlName="additionalNumber" label="Additional Number" type="text" placeholder="Additional Number" /></div>
         </div>
         <div class="d-flex justify-content-end mt-2">
-          <button type="button" class="btn btn-sm btn-danger" (click)="removeAddress(i)">Remove</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeAddress(i)">{{ 'Remove' | t }}</button>
         </div>
       </div>
-      <button type="button" class="btn btn-sm btn-primary" (click)="addAddress()">Add Address</button>
+      <button type="button" class="btn btn-sm btn-primary" (click)="addAddress()">{{ 'Add Address' | t }}</button>
     </div>
   </div>
 
   <div class="card custom-card">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h6 class="mb-0">Contacts</h6>
+      <h6 class="mb-0">{{ 'Contacts' | t }}</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" (click)="showContacts = !showContacts">
-        {{ showContacts ? 'Collapse' : 'Expand' }}
+        {{ (showContacts ? 'Collapse' : 'Expand') | t }}
       </button>
     </div>
     <div class="card-body" *ngIf="showContacts" formArrayName="contacts">
@@ -308,18 +308,18 @@
           <div class="col-lg-3"><app-input formControlName="email" label="Email" type="email" placeholder="user@example.com" /></div>
         </div>
         <div class="d-flex justify-content-end mt-2">
-          <button type="button" class="btn btn-sm btn-danger" (click)="removeContact(i)">Remove</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeContact(i)">{{ 'Remove' | t }}</button>
         </div>
       </div>
-      <button type="button" class="btn btn-sm btn-primary" (click)="addContact()">Add Contact</button>
+      <button type="button" class="btn btn-sm btn-primary" (click)="addContact()">{{ 'Add Contact' | t }}</button>
     </div>
   </div>
 
   <div class="card custom-card">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h6 class="mb-0">Attachments</h6>
+      <h6 class="mb-0">{{ 'Attachments' | t }}</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" (click)="showAttachments = !showAttachments">
-        {{ showAttachments ? 'Collapse' : 'Expand' }}
+        {{ (showAttachments ? 'Collapse' : 'Expand') | t }}
       </button>
     </div>
     <div class="card-body" *ngIf="showAttachments" formArrayName="attachments">
@@ -351,18 +351,18 @@
           <div class="col-lg-3"><app-input formControlName="fileSize" label="File Size" type="number" placeholder="0" /></div>
         </div>
         <div class="d-flex justify-content-end mt-2">
-          <button type="button" class="btn btn-sm btn-danger" (click)="removeAttachment(i)">Remove</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeAttachment(i)">{{ 'Remove' | t }}</button>
         </div>
       </div>
-      <button type="button" class="btn btn-sm btn-primary" (click)="addAttachment()">Add Attachment</button>
+      <button type="button" class="btn btn-sm btn-primary" (click)="addAttachment()">{{ 'Add Attachment' | t }}</button>
     </div>
   </div>
 
   <div class="card custom-card">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h6 class="mb-0">Insurances</h6>
+      <h6 class="mb-0">{{ 'Insurances' | t }}</h6>
       <button type="button" class="btn btn-sm btn-outline-primary" (click)="showInsurances = !showInsurances">
-        {{ showInsurances ? 'Collapse' : 'Expand' }}
+        {{ (showInsurances ? 'Collapse' : 'Expand') | t }}
       </button>
     </div>
     <div class="card-body" *ngIf="showInsurances" formArrayName="insurances">
@@ -403,10 +403,10 @@
           </div>
         </div>
         <div class="d-flex justify-content-end mt-2">
-          <button type="button" class="btn btn-sm btn-danger" (click)="removeInsurance(i)">Remove</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeInsurance(i)">{{ 'Remove' | t }}</button>
         </div>
       </div>
-      <button type="button" class="btn btn-sm btn-primary" (click)="addInsurance()">Add Insurance</button>
+      <button type="button" class="btn btn-sm btn-primary" (click)="addInsurance()">{{ 'Add Insurance' | t }}</button>
     </div>
   </div>
 

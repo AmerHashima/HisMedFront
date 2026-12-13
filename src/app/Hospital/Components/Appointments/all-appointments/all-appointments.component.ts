@@ -158,10 +158,10 @@ export class AllAppointmentsComponent {
     { field: 'patientMRN', header: 'Patient MRN', type: 'text' },
     { field: 'patientName', header: 'Patient Name', type: 'text' },
     { field: 'doctorName', header: 'Doctor Name', type: 'text' },
-    { field: 'specialtyName', header: 'Specialty Name', type: 'text' },
+    { field: 'specialtyName', header: 'Specialty Name', type: 'text', translate: true },
     { field: 'appointmentDate', header: 'Appointment Date', type: 'date', format: 'medium' },
-    { field: 'appointmentType', header: 'Appointment Type', type: 'text' },
-    { field: 'branchName', header: 'Branch Name', type: 'text' },
+    { field: 'appointmentType', header: 'Appointment Type', type: 'text', translate: true },
+    { field: 'branchName', header: 'Branch Name', type: 'text', translate: true },
     { field: 'actions', header: 'Actions', type: 'buttons' }
   ];
 

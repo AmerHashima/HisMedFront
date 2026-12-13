@@ -31,6 +31,9 @@ export function mapApiAppointmentToAppointmentVM(api: APIAppointment): Appointme
     patientMRN: api.patientMRN,
     doctorName: api.doctorName,
     specialtyName: api.specialtyName,
+    patientNameAr: api.patientNameAr,
+    doctorNameAr: api.doctorNameAr,
+    specialtyNameAr: api.specialtyNameAr,
     branchName: api.branchName,
 
     createdAt: api.createdAt,

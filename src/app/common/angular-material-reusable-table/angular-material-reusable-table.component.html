@@ -32,7 +32,8 @@
     </th>
 
     <!-- Cell -->
-    <td mat-cell *matCellDef="let row; let rowIndex = index">
+    <!-- Cells localize themselves below; keep the document translator away from record data. -->
+    <td mat-cell translate="no" *matCellDef="let row; let rowIndex = index">
       <!-- Make first column clickable -->
       <ng-container *ngIf="colIndex === 0">
         <span

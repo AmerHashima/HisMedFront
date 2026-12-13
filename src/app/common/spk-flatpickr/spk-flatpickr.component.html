@@ -2,7 +2,7 @@
 <div class="custom-card mb-0">
   <div class="form-group mb-0" >
     @if (label(); as lbl) {
-      <label class="form-label mb-1">{{ lbl }}</label>
+      <label class="form-label mb-1">{{ lbl | t }}</label>
     }
 
     <div class="input-group" [class.validBorderError]="showErrors">
@@ -23,7 +23,8 @@
         [inline]="inline()"
         [mode]="mode()"
         [dateFormat]="dateFormat()"
-        [placeholder]="placeholder()"
+        [placeholder]="placeholder() | t"
+        [locale]="calendarLocale()"
 
         (ngModelChange)="onValueChange($event)"
 
@@ -35,7 +36,7 @@
   <div class="validationError">
     @for(msg of errorMessagesList ; track msg){
     <div >
-      {{ msg }}
+      {{ msg | t }}
     </div>
   }
   </div>

@@ -10,14 +10,14 @@
     (blur)="onBlur()"
   />
   <label class="form-check-label" [for]="id()">
-    {{ label() }}
+    {{ label() | t }}
   </label>
 </div>
    @if(showErrors){
   <div class="validationError">
     @for(msg of errorMessagesList ; track msg){
     <div >
-      {{ msg }}
+      {{ msg | t }}
     </div>
   }
   </div>
