@@ -129,12 +129,13 @@ import { Sort } from '@angular/material/sort';
 import { ReusableMaterialTableComponent } from 'src/app/common/angular-material-reusable-table/angular-material-reusable-table.component';
 import { BranchStore } from 'src/app/Hospital/Store/Branch/branch.store';
 import { BreadcrumbService } from 'src/app/shared/services/breadcrumb.service';
+import { BranchSettingsComponent } from '../branch-settings/branch-settings.component';
 import { BranchFormComponent } from '../branch-form/branch-form.component';
 
 @Component({
   selector: 'app-all-branches',
   standalone: true,
-  imports: [ReusableMaterialTableComponent, BranchFormComponent],
+  imports: [ReusableMaterialTableComponent, BranchFormComponent, BranchSettingsComponent],
   templateUrl: './all-branches.component.html',
   styleUrl: './all-branches.component.scss'
 })

@@ -489,10 +489,11 @@
 
 
 // src\app\shared\services\nav.service.ts
-import { Injectable, OnDestroy } from '@angular/core';
+import { effect, inject, Injectable, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, fromEvent, Subject } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
+import { PermissionService } from '../auth/permission.service';
 import { NAV_MENU_ITEMS } from '../data/nav-menu-items.data';
 import type { Menu } from '../models/menu.model';
 export type { Menu } from '../models/menu.model';
@@ -510,12 +511,19 @@ export class NavService implements OnDestroy {
   public megaMenuCollapse = window.innerWidth < this.megaMenuBreakpoint;
   public collapseSidebar = window.innerWidth < this.sidebarBreakpoint;
 
-  readonly MENUITEMS: Menu[] = this.createMenuItems();
-  readonly items = new BehaviorSubject<Menu[]>(this.MENUITEMS);
+  private readonly permissions = inject(PermissionService);
+  private shownFor = this.permissions.codes();
+  readonly items = new BehaviorSubject<Menu[]>(this.createMenuItems());
 
   constructor(private router: Router) {
     this.initializeResizeHandling();
     this.initializeRouteHandling();
+    effect(() => {
+      const codes = this.permissions.codes();
+      if (codes === this.shownFor) return;
+      this.shownFor = codes;
+      this.items.next(this.createMenuItems());
+    });
   }
 
   private initializeResizeHandling(): void {
@@ -552,7 +560,14 @@ export class NavService implements OnDestroy {
   }
 
   private createMenuItems(): Menu[] {
-    return JSON.parse(JSON.stringify(NAV_MENU_ITEMS));
+    const allowed = (items: Menu[]): Menu[] => items
+      .filter((item) => this.permissions.has(item.permission))
+      .map((item) => (item.children ? { ...item, children: allowed(item.children) } : { ...item }))
+      .filter((item) => !item.children || item.children.length > 0);
+
+    // A section title with nothing left under it is dropped too.
+    return allowed(NAV_MENU_ITEMS).filter((item, index, items) =>
+      !item.headTitle || (!!items[index + 1] && !items[index + 1].headTitle));
   }
 
   ngOnDestroy(): void {

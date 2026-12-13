@@ -13,4 +13,6 @@ export interface Menu {
     open?: boolean;
     items?: any;
     selected?: boolean;
+    /** Hidden unless the user has this permission. */
+    permission?: string;
 }

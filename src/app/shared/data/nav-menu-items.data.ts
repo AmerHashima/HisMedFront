@@ -1,4 +1,5 @@
 ﻿// src\app\shared\data\nav-menu-items.data.ts
+import { PERMISSIONS } from '../auth/permissions';
 import type { Menu } from '../models/menu.model';
 
 // Sidebar icons use the Remix Icon font (already bundled via icons.css).
@@ -26,13 +27,14 @@ export const NAV_MENU_ITEMS: Menu[] = [
     dirchange: false,
     active: false,
     children: [
-      { title: 'Patient registry', path: '/patients', type: 'link', dirchange: false, active: false },
-      { title: 'Register patient', path: '/patients/create', type: 'link', dirchange: false, active: false },
+      { title: 'Patient registry', path: '/patients', permission: PERMISSIONS.patientsView, type: 'link', dirchange: false, active: false },
+      { title: 'Register patient', path: '/patients/create', permission: PERMISSIONS.patientsCreate, type: 'link', dirchange: false, active: false },
     ],
   },
   {
     title: 'Appointments',
     path: '/hospital/appointments',
+    permission: PERMISSIONS.appointmentsView,
     icon: icon('ri-calendar-check-line'),
     type: 'link',
     dirchange: false,
@@ -49,24 +51,26 @@ export const NAV_MENU_ITEMS: Menu[] = [
     dirchange: false,
     active: false,
     children: [
-      { title: 'Doctors directory', path: '/doctors', type: 'link', dirchange: false, active: false },
-      { title: 'Schedules', path: '/doctors/schedules', type: 'link', dirchange: false, active: false },
-      { title: 'Schedule exceptions', path: '/doctors/exceptions', type: 'link', dirchange: false, active: false },
+      { title: 'Doctors directory', path: '/doctors', permission: PERMISSIONS.doctorsView, type: 'link', dirchange: false, active: false },
+      { title: 'Schedules', path: '/doctors/schedules', permission: PERMISSIONS.schedulesView, type: 'link', dirchange: false, active: false },
+      { title: 'Schedule exceptions', path: '/doctors/exceptions', permission: PERMISSIONS.schedulesView, type: 'link', dirchange: false, active: false },
     ],
   },
 
   // ───────────── Hospital setup ─────────────
   { headTitle: 'Hospital setup' },
   {
-    title: 'Facilities',
+    title: 'Facilities & branches',
     path: '/hospital/branches',
     icon: icon('ri-hospital-line'),
     type: 'sub',
     dirchange: false,
     active: false,
     children: [
-      { title: 'Branches', path: '/hospital/branches', type: 'link', dirchange: false, active: false },
-      { title: 'Specialities', path: '/hospital/specialities', type: 'link', dirchange: false, active: false },
+      { title: 'Facilities', path: '/hospital/facilities', permission: PERMISSIONS.facilitiesView, type: 'link', dirchange: false, active: false },
+      { title: 'Branches', path: '/hospital/branches', permission: PERMISSIONS.branchesView, type: 'link', dirchange: false, active: false },
+      { title: 'Departments', path: '/hospital/departments', permission: PERMISSIONS.departmentsView, type: 'link', dirchange: false, active: false },
+      { title: 'Specialities', path: '/hospital/specialities', permission: PERMISSIONS.specialtiesView, type: 'link', dirchange: false, active: false },
     ],
   },
   {
@@ -77,8 +81,13 @@ export const NAV_MENU_ITEMS: Menu[] = [
     dirchange: false,
     active: false,
     children: [
-      { title: 'Users & roles', path: '/users', type: 'link', dirchange: false, active: false },
-      { title: 'Lookups', path: '/looks-up', type: 'link', dirchange: false, active: false },
+      { title: 'Users', path: '/users', permission: PERMISSIONS.usersView, type: 'link', dirchange: false, active: false },
+      { title: 'Roles & permissions', path: '/roles', permission: PERMISSIONS.rolesView, type: 'link', dirchange: false, active: false },
+      { title: 'Lookups', path: '/looks-up', permission: PERMISSIONS.lookupsView, type: 'link', dirchange: false, active: false },
+      { title: 'Countries & cities', path: '/settings/geography', permission: PERMISSIONS.geographyView, type: 'link', dirchange: false, active: false },
+      { title: 'Currencies', path: '/settings/currencies', permission: PERMISSIONS.currenciesView, type: 'link', dirchange: false, active: false },
+      { title: 'Tax codes', path: '/settings/tax-codes', permission: PERMISSIONS.taxCodesView, type: 'link', dirchange: false, active: false },
+      { title: 'Document numbering', path: '/settings/numbering', permission: PERMISSIONS.numberSequencesView, type: 'link', dirchange: false, active: false },
     ],
   },
 ];

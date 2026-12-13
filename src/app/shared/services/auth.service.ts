@@ -1,10 +1,12 @@
 // src\app\shared\services\auth.service.ts
-import { Injectable, NgZone } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, NgZone } from '@angular/core';
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { AngularFirestoreDocument } from '@angular/fire/compat/firestore';
+import { catchError, finalize, map, Observable, of, shareReplay, throwError, timer } from 'rxjs';
 export interface User {
   uid: string;
   email: string;
@@ -166,6 +168,8 @@ export class AuthService {
       });
   }
 
+  private readonly http = inject(HttpClient);
+  private renewal?: Observable<string | null>;
   private TOKEN_KEY = 'auth_token';
   private REFRESH_TOKEN_KEY = 'auth_refresh_token';
   private TOKEN_EXPIRES_KEY = 'auth_token_expires';
@@ -214,10 +218,67 @@ export class AuthService {
     }
   }
 
-  logout() {
+  /**
+   * A usable access token in place of the rejected one, or null when the user has to sign in again.
+   * Requests that fail together share one renewal, because a refresh token works only once.
+   */
+  renewToken(rejected: string | null): Observable<string | null> {
+    const current = this.getToken();
+    if (current && current !== rejected) return of(current);
+    if (this.renewal) return this.renewal;
+
+    const refreshToken = localStorage.getItem(this.REFRESH_TOKEN_KEY);
+    if (!refreshToken) return of(null);
+
+    this.renewal = this.http
+      .post<{ data: { token: string; refreshToken: string; expires: string; user: LoggedInUser } }>(
+        `${environment.baseUrl}/Auth/refresh`,
+        { refreshToken }
+      )
+      .pipe(
+        map(({ data }) => {
+          this.setSession(data.token, data.refreshToken, data.expires);
+          this.setUser(data.user);
+          return data.token;
+        }),
+        catchError((error) => {
+          // A network or server fault does not mean the session is over.
+          if (error.status !== 400 && error.status !== 401) return throwError(() => error);
+          // Another tab may have used the same refresh token a moment ago and be about to store its result.
+          return timer(500).pipe(
+            map(() => {
+              const latest = this.getToken();
+              return latest && latest !== rejected ? latest : null;
+            })
+          );
+        }),
+        finalize(() => (this.renewal = undefined)),
+        shareReplay(1)
+      );
+    return this.renewal;
+  }
+
+  /** Forgets the session on this device and returns to the sign-in page. */
+  endSession(): void {
+    if (!this.hasToken()) return;
+    const returnUrl = this.router.getCurrentNavigation()?.initialUrl.toString() ?? this.router.url;
     this.removeToken();
     this.setUser(null);
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login'], { queryParams: { returnUrl } });
+  }
+
+  logout() {
+    const leave = () => {
+      this.removeToken();
+      this.setUser(null);
+      this.router.navigate(['/login']);
+    };
+    const token = this.getToken();
+    if (!token) return leave();
+    this.http
+      .post(`${environment.baseUrl}/Auth/logout`, null, { headers: { Authorization: `Bearer ${token}` } })
+      .pipe(catchError(() => of(null)))
+      .subscribe(leave);
   }
 
 }

@@ -5,6 +5,8 @@ import { PagesRoutingModule } from 'src/app/components/pages/pages.routes';
 import { DOCTOR_ROUTES } from 'src/app/doctors/doctor.routes';
 import { HOSPITAL_ROUTES } from 'src/app/Hospital/hospital.routes';
 import LOOKUP_ROUTES from 'src/app/management/LookUp/lookup.routes';
+import { ROLES_ROUTES } from 'src/app/management/roles/roles.routes';
+import { SETTINGS_ROUTES } from 'src/app/management/settings/settings.routes';
 import { USERS_ROUTES } from 'src/app/management/user/user.routes';
 import { PATIENTS_ROUTES } from 'src/app/patients/patient.routes';
 
@@ -17,6 +19,8 @@ export const Full_Content_Routes: Routes = [
       ...PagesRoutingModule.routes,
       ...MenuLevelsRoutingModule.routes,
       ...USERS_ROUTES,
+      ...ROLES_ROUTES,
+      ...SETTINGS_ROUTES,
       ...PATIENTS_ROUTES,
       ...DOCTOR_ROUTES,
       ...HOSPITAL_ROUTES,

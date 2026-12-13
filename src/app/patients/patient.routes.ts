@@ -1,5 +1,6 @@
 // src\app\patients\patient.routes.ts
 import { Routes } from '@angular/router';
+import { PERMISSIONS } from 'src/app/shared/auth/permissions';
 import { PatientsComponent } from '../patients/component/patients/patients.component';
 
 export const PATIENTS_ROUTES: Routes = [
@@ -8,7 +9,7 @@ export const PATIENTS_ROUTES: Routes = [
     loadComponent: () =>
       import('./component/patients-layout/patients-layout.component')
         .then(m => m.PatientsLayoutComponent),
-    data: { breadcrumb: 'Patients' },
+    data: { breadcrumb: 'Patients', permission: PERMISSIONS.patientsView },
     children: [
       {
         path: '',
@@ -21,7 +22,7 @@ export const PATIENTS_ROUTES: Routes = [
         loadComponent: () =>
           import('./component/create-patient/create-patient.component')
             .then(m => m.CreatePatientComponent),
-        data: { breadcrumb: 'Add Patient' },
+        data: { breadcrumb: 'Add Patient', permission: PERMISSIONS.patientsCreate },
 
       },
     ],

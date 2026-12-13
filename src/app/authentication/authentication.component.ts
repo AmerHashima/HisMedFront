@@ -3,11 +3,12 @@ import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { finalize } from 'rxjs';
 import ApiService from '../shared/services/api.service';
 import { AuthService, LoggedInUser } from '../shared/services/auth.service';
+import { PermissionService } from '../shared/auth/permission.service';
 import { ApiResponse } from '../common/Models/api-response';
 import { I18nService } from '../shared/i18n/i18n.service';
 import { TranslatePipe } from '../shared/i18n/t.pipe';
@@ -31,7 +32,9 @@ const REMEMBER_KEY = 'his_remember_username';
 export class AuthenticationComponent implements OnInit, OnDestroy {
   private readonly api = inject(ApiService);
   private readonly auth = inject(AuthService);
+  private readonly permissions = inject(PermissionService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
   private readonly toastr = inject(ToastrService);
   readonly i18n = inject(I18nService);
@@ -107,6 +110,7 @@ export class AuthenticationComponent implements OnInit, OnDestroy {
           }
           this.auth.setSession(res.data.token, res.data.refreshToken, res.data.expires);
           this.auth.setUser(res.data.user);
+          this.permissions.reset();
           if (rememberMe) {
             localStorage.setItem(REMEMBER_KEY, (username as string).trim());
           } else {
@@ -117,7 +121,8 @@ export class AuthenticationComponent implements OnInit, OnDestroy {
             timeOut: 2500,
             positionClass: 'toast-top-right',
           });
-          void this.router.navigateByUrl('/dashboard', { replaceUrl: true }).then((navigated) => {
+          const target = this.targetAfterSignIn();
+          void this.router.navigateByUrl(target, { replaceUrl: true }).then((navigated) => {
             if (!navigated) {
               window.location.assign('/dashboard');
             }
@@ -129,6 +134,12 @@ export class AuthenticationComponent implements OnInit, OnDestroy {
           this.errorMessage = this.describeError(err);
         },
       });
+  }
+
+  /** The page the session ended on; only pages of this app are accepted. */
+  private targetAfterSignIn(): string {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
+    return /^\/(?![/\\]|login|$)/.test(returnUrl) ? returnUrl : '/dashboard';
   }
 
   private describeError(err: HttpErrorResponse): string {

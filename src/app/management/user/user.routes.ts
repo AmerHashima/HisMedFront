@@ -1,5 +1,6 @@
 // src\app\management\user\user.routes.ts
 import { Routes } from '@angular/router';
+import { PERMISSIONS } from 'src/app/shared/auth/permissions';
 
 export const USERS_ROUTES: Routes = [
   {
@@ -7,7 +8,7 @@ export const USERS_ROUTES: Routes = [
     loadComponent: () =>
       import('./components/users-layout/users-layout.component')
         .then(m => m.UsersLayoutComponent),
-    data: { breadcrumb: 'Users' },
+    data: { breadcrumb: 'Users', permission: PERMISSIONS.usersView },
     children: [
       {
         path: '',

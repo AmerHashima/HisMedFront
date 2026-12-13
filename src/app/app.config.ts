@@ -5,6 +5,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { routes } from "./app.routes"
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { languageInterceptor } from './shared/i18n/language.interceptor';
+import { sessionInterceptor } from './shared/auth/session.interceptor';
 import { TranslatedTitleStrategy } from './shared/i18n/title.strategy';
 import { ToastrModule } from 'ngx-toastr';
 import { FlatpickrDefaults } from 'angularx-flatpickr';
@@ -19,7 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
-    provideHttpClient(withInterceptors([languageInterceptor])),
+    provideHttpClient(withInterceptors([languageInterceptor, sessionInterceptor])),
     AngularFireModule,
     AngularFireDatabaseModule,
     AngularFireAuthModule,

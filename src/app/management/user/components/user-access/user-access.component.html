@@ -1,0 +1,57 @@
+<div class="row mx-1">
+  @if (canSetBranches) {
+    <div class="col-lg-6">
+      <div class="card custom-card">
+        <div class="card-header"><h5 class="card-title mb-0">{{ 'Branches' | t }}</h5></div>
+        <div class="card-body">
+          @if (!loaded()) {
+            <p class="text-muted mb-0">{{ 'Loading...' | t }}</p>
+          } @else if (allBranches()) {
+            <p class="mb-0">{{ 'This role works in all branches' | t }}</p>
+          } @else {
+            @for (branch of branches(); track branch.oid) {
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [id]="'user-branch-' + branch.oid"
+                  [checked]="assigned().has(branch.oid)" (change)="toggle(branch.oid, $any($event.target).checked)" />
+                <label class="form-check-label" [for]="'user-branch-' + branch.oid">{{ i18n.pick(branch.name, branch.nameAr) }}</label>
+              </div>
+            }
+            <label class="form-label mt-3" for="user-default-branch">{{ 'Default branch' | t }}</label>
+            <select id="user-default-branch" class="form-select" (change)="defaultBranch.set($any($event.target).value)">
+              @for (branch of assignedBranches(); track branch.oid) {
+                <option [value]="branch.oid" [selected]="branch.oid === defaultBranch()">{{ i18n.pick(branch.name, branch.nameAr) }}</option>
+              }
+            </select>
+            <div class="text-end mt-3">
+              <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="saveBranches()">{{ 'Save branches' | t }}</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  @if (canResetPassword || canSignOut) {
+    <div class="col-lg-6">
+      <div class="card custom-card">
+        <div class="card-header"><h5 class="card-title mb-0">{{ 'Sign-in' | t }}</h5></div>
+        <div class="card-body">
+          @if (canResetPassword) {
+            <form (submit)="$event.preventDefault(); resetPassword(newPassword)">
+              <label class="form-label" for="user-new-password">{{ 'New password' | t }}</label>
+              <div class="d-flex gap-2">
+                <input #newPassword id="user-new-password" class="form-control" type="password" autocomplete="new-password" [class.is-invalid]="!!passwordError()" />
+                <button type="submit" class="btn btn-primary text-nowrap" [disabled]="saving()">{{ 'Change password' | t }}</button>
+              </div>
+              @if (passwordError()) {
+                <div class="invalid-feedback d-block">{{ passwordError() }}</div>
+              }
+            </form>
+          }
+          @if (canSignOut) {
+            <button type="button" class="btn btn-outline-danger mt-3" [disabled]="saving()" (click)="signOut()">{{ 'Sign out from all devices' | t }}</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

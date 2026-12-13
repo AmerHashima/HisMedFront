@@ -1,0 +1,62 @@
+<div class="p-3 row">
+  <div class="col-lg-3">
+    <div class="card custom-card">
+      <div class="card-header"><h5 class="card-title mb-0">{{ 'Roles' | t }}</h5></div>
+      <div class="list-group list-group-flush">
+        @for (role of roles(); track role.oid) {
+          <button type="button" class="list-group-item list-group-item-action" [class.active]="role.oid === selected()?.oid" (click)="select(role)">
+            {{ role.name | t }}
+          </button>
+        }
+      </div>
+      @if (canCreate) {
+        <form class="card-footer d-flex gap-2" (submit)="$event.preventDefault(); create(roleName)">
+          <input #roleName class="form-control" type="text" dir="auto" maxlength="50" [placeholder]="'New role' | t" [attr.aria-label]="'New role' | t" />
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ 'Add' | t }}</button>
+        </form>
+      }
+    </div>
+  </div>
+
+  <div class="col-lg-9">
+    @if (selected(); as role) {
+      <div class="card custom-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <h5 class="card-title mb-0">{{ role.name | t }}</h5>
+          @if (canAssign && loaded() && !isAdministrator()) {
+            <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="save()">{{ 'Save permissions' | t }}</button>
+          }
+        </div>
+        <div class="card-body">
+          @if (!loaded()) {
+            <p class="text-muted mb-0">{{ 'Loading...' | t }}</p>
+          } @else {
+            @if (isAdministrator()) {
+              <div class="alert alert-info">{{ 'This role always has every permission' | t }}</div>
+            }
+            <div class="row gy-4">
+              @for (group of groups(); track group.module) {
+                @let count = grantedIn(group.codes);
+                <fieldset class="col-md-6 col-xl-4" [disabled]="!canAssign || isAdministrator()">
+                  <div class="form-check border-bottom pb-2 mb-2">
+                    <input class="form-check-input" type="checkbox" [id]="'group-' + group.module"
+                      [checked]="count === group.codes.length" [indeterminate]="count > 0 && count < group.codes.length"
+                      (change)="toggle(group.codes, $any($event.target).checked)" />
+                    <label class="form-check-label fw-semibold" [for]="'group-' + group.module">{{ group.title | t }}</label>
+                  </div>
+                  @for (item of group.items; track item.code) {
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" [id]="item.code" [checked]="granted().has(item.code)"
+                        (change)="toggle([item.code], $any($event.target).checked)" />
+                      <label class="form-check-label" [for]="item.code">{{ i18n.pick(item.nameEn, item.nameAr) }}</label>
+                    </div>
+                  }
+                </fieldset>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

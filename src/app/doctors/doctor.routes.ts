@@ -1,5 +1,6 @@
 import { DoctorsComponent } from './component/doctors/doctors.component';
 import { Routes } from '@angular/router';
+import { PERMISSIONS } from 'src/app/shared/auth/permissions';
 
 export const DOCTOR_ROUTES: Routes = [
   {
@@ -7,7 +8,7 @@ export const DOCTOR_ROUTES: Routes = [
     loadComponent: () =>
       import('./component/doctors-layout/doctors-layout.component')
         .then(m => m.DoctorsLayoutComponent),
-    data: { breadcrumb: 'Doctors' },
+    data: { breadcrumb: 'Doctors', permission: PERMISSIONS.doctorsView },
     children: [
       {
         path: '',
@@ -24,7 +25,7 @@ export const DOCTOR_ROUTES: Routes = [
       // },
       {
         path: 'schedules',
-        data: { breadcrumb: 'Schedules' },
+        data: { breadcrumb: 'Schedules', permission: PERMISSIONS.schedulesView },
         children: [
           {
             path: '',
@@ -46,7 +47,7 @@ export const DOCTOR_ROUTES: Routes = [
 
       {
         path: 'exceptions',
-        data: { breadcrumb: 'Exceptions' },
+        data: { breadcrumb: 'Exceptions', permission: PERMISSIONS.schedulesView },
         children: [
 
           {

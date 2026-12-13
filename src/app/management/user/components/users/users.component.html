@@ -19,5 +19,8 @@
   </div>
   <div>
     <app-user-form [hidden]="!hidden()" (cancalEvent)="onCancal()" [oid]="oid"/>
+    @if (hidden() && oid) {
+      <app-user-access [userId]="oid" />
+    }
   </div>
 </div>

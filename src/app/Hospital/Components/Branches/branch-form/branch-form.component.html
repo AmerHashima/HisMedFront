@@ -32,6 +32,32 @@
     </div>
     <div class="col-lg-3">
       <app-input
+        formControlName="nameAr"
+        label="Arabic name"
+        type="text"
+        placeholder=""
+        icon="bi bi-card-text"
+        [errorMessages]="{
+          maxlength: 'This value is too long',
+          backendError: apiFieldErrors['nameAr'],
+        }"
+      />
+    </div>
+    <div class="col-lg-3">
+      <app-input
+        formControlName="phoneNumber"
+        label="Phone Number"
+        type="text"
+        placeholder=""
+        icon="bi bi-telephone"
+        [errorMessages]="{
+          maxlength: 'This value is too long',
+          backendError: apiFieldErrors['phoneNumber'],
+        }"
+      />
+    </div>
+    <div class="col-lg-3">
+      <app-input
         formControlName="address"
         label="Address"
         type="text"

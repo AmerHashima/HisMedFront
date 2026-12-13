@@ -1,0 +1,109 @@
+<div class="card custom-card">
+  <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <h5 class="card-title mb-0">{{ config().title | t }}</h5>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <input class="form-control w-auto" type="search" [placeholder]="'Search' | t" [attr.aria-label]="'Search' | t"
+        [value]="search()" (input)="onSearch($any($event.target).value)" />
+      <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" [id]="config().url + '-inactive'" [checked]="includeInactive()" (change)="toggleInactive()" />
+        <label class="form-check-label" [for]="config().url + '-inactive'">{{ 'Show inactive' | t }}</label>
+      </div>
+      @if (canManage()) {
+        <button type="button" class="btn btn-primary" (click)="open(null)"><i class="ri-add-line me-1"></i>{{ 'Add' | t }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="card-body">
+    @if (editing() !== undefined) {
+      <form class="border rounded p-3 mb-3" [formGroup]="form" (ngSubmit)="save()">
+        <div class="row gy-3">
+          @for (field of inputs(); track field.key) {
+            @let error = errorOf(field);
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" [for]="config().url + '-' + field.key">
+                {{ field.label | t }}@if (field.required) {<span class="text-danger"> *</span>}
+              </label>
+              @if (field.type === 'select') {
+                <select class="form-select" [id]="config().url + '-' + field.key" [formControlName]="field.key" [class.is-invalid]="!!error">
+                  <option [ngValue]="null">{{ (field.emptyLabel ?? 'Choose') | t }}</option>
+                  @for (option of field.options?.(); track option.value) {
+                    <option [ngValue]="option.value">{{ i18n.pick(option.en, option.ar) }}</option>
+                  }
+                </select>
+              } @else if (field.type === 'number') {
+                <input class="form-control" type="number" step="any" min="0" [id]="config().url + '-' + field.key"
+                  [formControlName]="field.key" [class.is-invalid]="!!error" />
+              } @else {
+                <input class="form-control" type="text" dir="auto" [id]="config().url + '-' + field.key"
+                  [formControlName]="field.key" [class.is-invalid]="!!error" />
+              }
+              @if (error) {
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              }
+            </div>
+          }
+          <div class="col-md-6 col-lg-3 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" [id]="config().url + '-active'" formControlName="isActive" />
+              <label class="form-check-label" [for]="config().url + '-active'">{{ 'Active' | t }}</label>
+            </div>
+          </div>
+        </div>
+        @if (formError()) {
+          <div class="alert alert-danger mt-3 mb-0" role="alert">{{ formError() }}</div>
+        }
+        <div class="d-flex justify-content-end gap-2 mt-3">
+          <button type="button" class="btn btn-outline-primary" (click)="close()">{{ 'Cancel' | t }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ 'Save' | t }}</button>
+        </div>
+      </form>
+    }
+
+    <div class="table-responsive">
+      <table class="table table-hover text-nowrap mb-0">
+        <thead>
+          <tr>
+            @for (field of columns(); track field.key) {
+              <th scope="col">{{ field.label | t }}</th>
+            }
+            <th scope="col">{{ 'Status' | t }}</th>
+            @if (canManage()) { <th scope="col"></th> }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr>
+              @for (field of columns(); track field.key) {
+                <!-- Data, not interface text: the page translator must leave it alone. -->
+                <td translate="no">{{ display(row, field) }}</td>
+              }
+              <td>
+                <span class="badge" [class.bg-success]="row.isActive" [class.bg-danger]="!row.isActive">{{ (row.isActive ? 'Active' : 'Inactive') | t }}</span>
+              </td>
+              @if (canManage()) {
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="open(row)">{{ 'Edit' | t }}</button>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td class="text-center text-muted py-4" [attr.colspan]="columns().length + 2">
+                {{ (loading() ? 'Loading...' : failed() ? 'Could not load the data' : 'No records found') | t }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (pages() > 1) {
+      <div class="d-flex align-items-center justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="page() === 1" (click)="goTo(page() - 1)">{{ 'Previous' | t }}</button>
+        <span>{{ page() }} / {{ pages() }}</span>
+        <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="page() === pages()" (click)="goTo(page() + 1)">{{ 'Next' | t }}</button>
+      </div>
+    }
+  </div>
+</div>

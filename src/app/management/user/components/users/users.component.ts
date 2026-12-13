@@ -141,13 +141,14 @@ import { ReusableMaterialTableComponent } from
   'src/app/common/angular-material-reusable-table/angular-material-reusable-table.component';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
+import { UserAccessComponent } from '../user-access/user-access.component';
 import { UserFormComponent } from '../user-form/user-form.component';
 import { BreadcrumbService } from 'src/app/shared/services/breadcrumb.service';
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [ReusableMaterialTableComponent, UserFormComponent],
+  imports: [ReusableMaterialTableComponent, UserFormComponent, UserAccessComponent],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss'
 })

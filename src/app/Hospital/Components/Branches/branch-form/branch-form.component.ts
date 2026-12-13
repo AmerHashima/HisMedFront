@@ -28,6 +28,8 @@ export class BranchFormComponent {
   form = this.fb.group({
     code: ['', Validators.required],
     name: ['', Validators.required],
+    nameAr: ['', Validators.maxLength(100)],
+    phoneNumber: ['', Validators.maxLength(20)],
     address: ['', Validators.required],
     city: ['', Validators.required],
     state: [''],
@@ -39,6 +41,8 @@ export class BranchFormComponent {
   private backendErrorKeyMap: Record<string, string[]> = {
     code: ['code'],
     name: ['name'],
+    nameAr: ['nameAr', 'NameAr'],
+    phoneNumber: ['phoneNumber', 'PhoneNumber'],
     address: ['address'],
     city: ['city'],
     country: ['country'],
@@ -69,6 +73,8 @@ export class BranchFormComponent {
         this.form.patchValue({
           code: branch.code,
           name: branch.name,
+          nameAr: branch.nameAr,
+          phoneNumber: branch.phoneNumber,
           state: branch.state?branch.state : null,
           country: branch.country,
           city: branch.city,
@@ -131,6 +137,8 @@ export class BranchFormComponent {
       ...(this.oid() ? { oid: this.oid() } : {}),
       code: v.code!,
       name: v.name!,
+      nameAr: v.nameAr?.trim() || null,
+      phoneNumber: v.phoneNumber?.trim() || null,
       address: v.address!,
       city: v.city!,
       state: v.state?v.state:null,

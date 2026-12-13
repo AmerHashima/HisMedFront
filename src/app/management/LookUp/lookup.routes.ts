@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { PERMISSIONS } from 'src/app/shared/auth/permissions';
 import { CreateNewLookupmasterComponent } from './components/create-new-lookupmaster/create-new-lookupmaster.component';
 import { CreateLookUpMasterDetailsComponent } from './components/create-look-up-master-details/create-look-up-master-details.component';
 
@@ -8,7 +9,7 @@ const LOOKUP_ROUTES: Routes = [
     loadComponent: () =>
       import('./components/lookup-layout/lookup-layout.component')
         .then(m => m.LookupLayoutComponent),
-    data: { breadcrumb: 'LookUps' },
+    data: { breadcrumb: 'LookUps', permission: PERMISSIONS.lookupsView },
     children:[
       {
         path: '',
